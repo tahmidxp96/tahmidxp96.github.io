@@ -1049,3 +1049,42 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; }
 }
 .vz-swipe { display: none; font-size: .6rem; color: var(--shoot); margin-bottom: 8px; }
 @media (max-width: 860px) { .vz-swipe { display: block; } }
+
+/* ---------- Shobdo Vandar: glitching words ---------- */
+.proj__visual--glyph { overflow: hidden; }
+.glyph-drift { position: absolute; inset: 0; pointer-events: none; }
+.glyph-drift i {
+  position: absolute; left: var(--x); top: var(--y); font-style: normal; font-family: var(--serif);
+  font-size: calc(28px * var(--s)); color: var(--paper); opacity: .12; filter: blur(var(--b));
+  animation: glyph-drift var(--t) ease-in-out var(--dl) infinite alternate;
+}
+.glyph-drift i[lang="bn"] { font-family: "Noto Serif Bengali", var(--serif); }
+@keyframes glyph-drift {
+  0% { transform: translate(0, 0); opacity: .06; filter: blur(var(--b)); }
+  50% { opacity: .2; }
+  100% { transform: translate(14px, -22px); opacity: .1; filter: blur(calc(var(--b) * .3)); }
+}
+.glyph-stage { position: relative; display: grid; justify-items: center; gap: 10px; z-index: 1; }
+.glyph { position: relative; display: inline-block; min-height: 1.2em; white-space: nowrap; }
+.glyph.is-en { font-family: var(--serif); font-style: italic; letter-spacing: -.02em; }
+.glyph::before {
+  content: attr(data-text); position: absolute; left: 0; top: 0; right: 0; color: var(--shoot);
+  clip-path: inset(0 0 100% 0); pointer-events: none; mix-blend-mode: screen;
+}
+.glyph.is-glitch { animation: glyph-shake .42s steps(2) 1; }
+.glyph.is-glitch::before { animation: glyph-slice .42s steps(3) 1; }
+@keyframes glyph-shake { 0% { transform: translate(0); filter: blur(0); } 25% { transform: translate(-3px, 1px) skewX(-6deg); filter: blur(1.5px); } 50% { transform: translate(4px, -1px); } 75% { transform: translate(-2px, 0) skewX(4deg); filter: blur(.6px); } 100% { transform: none; filter: none; } }
+@keyframes glyph-slice { 0% { clip-path: inset(20% 0 55% 0); transform: translate(-6px); } 33% { clip-path: inset(60% 0 10% 0); transform: translate(5px); } 66% { clip-path: inset(5% 0 80% 0); transform: translate(-3px); } 100% { clip-path: inset(0 0 100% 0); transform: none; } }
+.glyph-trans { font-size: .66rem; color: var(--paper-dim); letter-spacing: .12em; }
+.glyph-trans b { color: var(--shoot); font-weight: 500; }
+.glyph-trans [lang="bn"] { font-family: var(--mono); }
+.glyph .scr { color: var(--shoot); opacity: .8; }
+@media (hover: none), (max-width: 860px) {
+  .glyph-drift i:nth-child(n+8) { display: none; }
+  .glyph-drift i { filter: none; opacity: .1; animation-duration: calc(var(--t) * 1.4); }
+  @keyframes glyph-drift { 0% { transform: translate(0, 0); } 100% { transform: translate(10px, -16px); } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .glyph-drift i { animation: none; }
+  .glyph.is-glitch, .glyph.is-glitch::before { animation: none; }
+}
