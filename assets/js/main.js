@@ -1,0 +1,549 @@
+/* Tahmid Hassan Khan · Portfolio interactions
+   Vanilla JS, no dependencies. */
+(() => {
+  "use strict";
+
+  const root = document.documentElement;
+  const body = document.body;
+  const $ = (s, c = document) => c.querySelector(s);
+  const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
+  const reduceMQ = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const fineMQ = window.matchMedia("(hover: hover) and (pointer: fine)");
+  let reduced = reduceMQ.matches;
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* ignore */ } }
+  };
+
+  root.classList.remove("no-js");
+  if (reduced) root.classList.add("reduced");
+  else root.classList.add("smooth");
+
+  /* ------------------------------------------------------------------
+     Seeded random so the generated landscape is identical every visit
+     ------------------------------------------------------------------ */
+  let seed = 7;
+  const rand = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+  const NS = "http://www.w3.org/2000/svg";
+
+  function buildScene() {
+    const stars = $("[data-stars]");
+    if (stars) {
+      let html = "";
+      for (let i = 0; i < 90; i++) {
+        const x = rand() * 1440, y = rand() * 420, r = rand() * 1.1 + .25, o = (rand() * .6 + .15) * (1 - y / 520);
+        html += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(2)}" opacity="${o.toFixed(2)}"/>`;
+      }
+      stars.innerHTML = html;
+    }
+    const reeds = $("[data-reeds]");
+    if (reeds) {
+      let d = "";
+      for (let row = 0; row < 3; row++) {
+        const baseY = [714, 762, 814][row];
+        const h = [10, 14, 18][row];
+        for (let x = 6; x < 1440; x += 9 + rand() * 7) {
+          const y = baseY + Math.sin(x / 240) * 4;
+          const hh = h * (.6 + rand() * .6);
+          d += `M${x.toFixed(1)} ${y.toFixed(1)} q${(rand() * 4 - 2).toFixed(1)} ${(-hh / 2).toFixed(1)} ${(rand() * 6 - 3).toFixed(1)} ${(-hh).toFixed(1)} `;
+        }
+      }
+      const p = document.createElementNS(NS, "path");
+      p.setAttribute("d", d);
+      p.setAttribute("stroke", "#2E3B26");
+      p.setAttribute("stroke-width", "1.3");
+      p.setAttribute("fill", "none");
+      p.setAttribute("stroke-linecap", "round");
+      reeds.appendChild(p);
+    }
+    const grass = $("[data-grass]");
+    if (grass) {
+      let d = "";
+      for (let x = -10; x < 1460; x += 4 + rand() * 6) {
+        const y = 852 + Math.sin(x / 300) * 6;
+        const h = 22 + rand() * 46;
+        const lean = (rand() - .5) * 26;
+        const w = 1.5 + rand() * 2.5;
+        d += `M${(x - w).toFixed(1)} ${y.toFixed(1)} Q${(x + lean * .4).toFixed(1)} ${(y - h * .6).toFixed(1)} ${(x + lean).toFixed(1)} ${(y - h).toFixed(1)} Q${(x + lean * .3 + w).toFixed(1)} ${(y - h * .5).toFixed(1)} ${(x + w).toFixed(1)} ${y.toFixed(1)}Z `;
+      }
+      const p = document.createElementNS(NS, "path");
+      p.setAttribute("d", d);
+      p.setAttribute("fill", "#0E1611");
+      grass.appendChild(p);
+    }
+    const rice = $(".rig__rice");
+    if (rice) {
+      for (let x = 262; x < 532; x += 14) {
+        const h = 26 + rand() * 18;
+        const l = document.createElementNS(NS, "line");
+        l.setAttribute("x1", x); l.setAttribute("y1", 352);
+        l.setAttribute("x2", x + (rand() * 6 - 3)); l.setAttribute("y2", 352 - h);
+        l.style.animationDelay = `${(-rand() * 4).toFixed(2)}s`;
+        rice.appendChild(l);
+      }
+    }
+  }
+
+  /* ------------------------------------------------------------------
+     Sound: synthesised with Web Audio, so there are no files to load.
+     Off by default. The AudioContext is only created after the visitor
+     turns sound on, which satisfies browser autoplay rules.
+     ------------------------------------------------------------------ */
+  const Sound = {
+    ctx: null, master: null, on: false, lastHover: 0,
+    ensure() {
+      if (this.ctx) return this.ctx;
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      this.ctx = new AC();
+      this.master = this.ctx.createGain();
+      this.master.gain.value = .9;
+      const comp = this.ctx.createDynamicsCompressor();
+      this.master.connect(comp).connect(this.ctx.destination);
+      return this.ctx;
+    },
+    tone({ f1, f2 = f1, dur = .08, type = "sine", vol = .05, delay = 0, q }) {
+      if (!this.on || !this.ctx) return;
+      const c = this.ctx, t = c.currentTime + delay;
+      const o = c.createOscillator(), g = c.createGain();
+      o.type = type;
+      o.frequency.setValueAtTime(f1, t);
+      o.frequency.exponentialRampToValueAtTime(f2, t + dur);
+      g.gain.setValueAtTime(0, t);
+      g.gain.linearRampToValueAtTime(vol, t + .006);
+      g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+      let node = o;
+      if (q) {
+        const bp = c.createBiquadFilter();
+        bp.type = "bandpass"; bp.frequency.value = f1; bp.Q.value = q;
+        node = o.connect(bp);
+      }
+      node.connect(g).connect(this.master);
+      o.start(t); o.stop(t + dur + .02);
+    },
+    hover() {
+      const now = performance.now();
+      if (now - this.lastHover < 70) return;
+      this.lastHover = now;
+      this.tone({ f1: 2400, f2: 1800, dur: .045, vol: .018 });
+    },
+    // a water droplet: fast upward pitch sweep with a quick decay
+    click() {
+      this.tone({ f1: 520, f2: 1500, dur: .09, vol: .07 });
+      this.tone({ f1: 1500, f2: 1100, dur: .14, vol: .02, delay: .05 });
+    },
+    chime() {
+      this.tone({ f1: 660, dur: .5, vol: .045, type: "triangle" });
+      this.tone({ f1: 990, dur: .7, vol: .035, type: "triangle", delay: .09 });
+      this.tone({ f1: 1320, dur: .8, vol: .02, type: "sine", delay: .18 });
+    },
+    tick() { this.tone({ f1: 3200, f2: 2600, dur: .02, vol: .012 }); }
+  };
+
+  function initSound() {
+    const btn = $(".sound-toggle");
+    if (!btn) return;
+    const label = $(".sound-toggle__text b", btn);
+    const set = (on, silent) => {
+      if (on) {
+        const ctx = Sound.ensure();
+        if (!ctx) return;
+        if (ctx.state === "suspended") ctx.resume();
+      }
+      Sound.on = on;
+      btn.setAttribute("aria-pressed", String(on));
+      btn.setAttribute("aria-label", on ? "Turn sound off" : "Turn sound on");
+      if (label) label.textContent = on ? "on" : "off";
+      store.set("th-sound", on ? "1" : "0");
+      if (on && !silent) Sound.chime();
+    };
+    btn.addEventListener("click", () => set(!Sound.on));
+
+    // Remembered preference: wait for the first gesture before starting audio.
+    if (store.get("th-sound") === "1") {
+      const arm = () => { set(true, true); window.removeEventListener("pointerdown", arm); window.removeEventListener("keydown", arm); };
+      window.addEventListener("pointerdown", arm, { once: true });
+      window.addEventListener("keydown", arm, { once: true });
+      btn.setAttribute("aria-pressed", "true");
+      if (label) label.textContent = "on";
+    }
+
+    const targets = "a, button, [data-sound], .chips li, .job";
+    document.addEventListener("pointerover", (e) => {
+      if (e.pointerType !== "mouse") return;
+      const t = e.target.closest(targets);
+      if (t && !t.contains(e.relatedTarget)) Sound.hover();
+    });
+    document.addEventListener("click", (e) => {
+      if (e.target.closest(".sound-toggle")) return;
+      if (e.target.closest(targets)) Sound.click();
+    });
+  }
+
+  /* ------------------------------------------------------------------
+     Custom cursor (mouse / trackpad only)
+     ------------------------------------------------------------------ */
+  const pointer = { x: innerWidth / 2, y: innerHeight / 2, nx: 0, ny: 0 };
+  function initCursor() {
+    if (!fineMQ.matches) return;
+    const cursor = $(".cursor");
+    if (!cursor) return;
+    root.classList.add("has-cursor");
+    const dot = $(".cursor__dot", cursor);
+    const ring = $(".cursor__ring", cursor);
+    const label = $(".cursor__label", cursor);
+    const pos = { x: pointer.x, y: pointer.y };
+    let shown = false;
+
+    window.addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse") return;
+      pointer.x = e.clientX; pointer.y = e.clientY;
+      if (!shown) { pos.x = e.clientX; pos.y = e.clientY; shown = true; cursor.classList.remove("is-hidden"); }
+    }, { passive: true });
+    document.addEventListener("mouseleave", () => cursor.classList.add("is-hidden"));
+    window.addEventListener("pointerdown", () => cursor.classList.add("is-down"));
+    window.addEventListener("pointerup", () => cursor.classList.remove("is-down"));
+
+    document.addEventListener("pointerover", (e) => {
+      const lab = e.target.closest("[data-cursor]");
+      const hov = e.target.closest("a, button, .chips li, [data-tilt]");
+      if (lab) { label.textContent = lab.dataset.cursor; cursor.classList.add("is-label"); cursor.classList.remove("is-hover"); }
+      else if (hov) { cursor.classList.add("is-hover"); cursor.classList.remove("is-label"); }
+      else { cursor.classList.remove("is-hover", "is-label"); }
+    });
+
+    const loop = () => {
+      const k = reduced ? 1 : .18;
+      pos.x = lerp(pos.x, pointer.x, k);
+      pos.y = lerp(pos.y, pointer.y, k);
+      dot.style.transform = `translate3d(${pointer.x}px, ${pointer.y}px, 0)`;
+      ring.style.transform = `translate3d(${pos.x}px, ${pos.y}px, 0)`;
+      requestAnimationFrame(loop);
+    };
+    cursor.classList.add("is-hidden");
+    requestAnimationFrame(loop);
+  }
+
+  /* ------------------------------------------------------------------
+     Magnetic elements + tilt card
+     ------------------------------------------------------------------ */
+  function initMagnetic() {
+    if (!fineMQ.matches || reduced) return;
+    $$("[data-magnetic]").forEach((el) => {
+      const strength = el.classList.contains("contact__email") ? .22 : .35;
+      el.style.transition = "transform .6s cubic-bezier(.22,1,.36,1)";
+      el.addEventListener("pointermove", (e) => {
+        const r = el.getBoundingClientRect();
+        const x = e.clientX - (r.left + r.width / 2);
+        const y = e.clientY - (r.top + r.height / 2);
+        el.style.transition = "transform .25s cubic-bezier(.22,1,.36,1)";
+        el.style.transform = `translate(${x * strength}px, ${y * strength}px)`;
+      });
+      el.addEventListener("pointerleave", () => {
+        el.style.transition = "transform .8s cubic-bezier(.22,1,.36,1)";
+        el.style.transform = "";
+      });
+    });
+    $$("[data-tilt]").forEach((el) => {
+      el.addEventListener("pointermove", (e) => {
+        const r = el.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+        el.style.transform = `perspective(900px) rotateX(${(.5 - py) * 7}deg) rotateY(${(px - .5) * 9}deg)`;
+        el.style.setProperty("--mx", `${px * 100}%`);
+        el.style.setProperty("--my", `${py * 100}%`);
+      });
+      el.addEventListener("pointerleave", () => { el.style.transform = ""; });
+    });
+  }
+
+  /* ------------------------------------------------------------------
+     Split headings into words for staggered reveals
+     ------------------------------------------------------------------ */
+  function splitWords() {
+    $$("[data-split]").forEach((el) => {
+      let i = 0;
+      const walk = (node) => {
+        Array.from(node.childNodes).forEach((child) => {
+          if (child.nodeType === 3) {
+            const parts = child.textContent.split(/(\s+)/);
+            const frag = document.createDocumentFragment();
+            parts.forEach((p) => {
+              if (!p) return;
+              if (/^\s+$/.test(p)) { frag.appendChild(document.createTextNode(" ")); return; }
+              const w = document.createElement("span"); w.className = "w";
+              const inner = document.createElement("span"); inner.textContent = p;
+              inner.style.setProperty("--i", i++);
+              w.appendChild(inner); frag.appendChild(w);
+            });
+            child.replaceWith(frag);
+          } else if (child.nodeType === 1) {
+            walk(child);
+          }
+        });
+      };
+      walk(el);
+      el.setAttribute("aria-label", el.textContent.replace(/\s+/g, " ").trim());
+    });
+  }
+
+  /* ------------------------------------------------------------------
+     Reveal on scroll + count-up numbers
+     ------------------------------------------------------------------ */
+  function initReveals() {
+    const items = $$("[data-reveal], [data-split]");
+    const counters = $$("[data-countup]");
+    if (reduced || !("IntersectionObserver" in window)) {
+      items.forEach((el) => el.classList.add("is-in"));
+      counters.forEach((el) => { el.textContent = el.dataset.countup; });
+      return;
+    }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        en.target.classList.add("is-in");
+        io.unobserve(en.target);
+      });
+    }, { rootMargin: "0px 0px -10% 0px", threshold: .12 });
+    items.forEach((el) => { if (!el.closest(".hero")) io.observe(el); });
+
+    const cio = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        const el = en.target, end = +el.dataset.countup, t0 = performance.now(), dur = 1400;
+        const step = (t) => {
+          const p = clamp((t - t0) / dur, 0, 1);
+          el.textContent = Math.round(end * (1 - Math.pow(1 - p, 4)));
+          if (p < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+        cio.unobserve(el);
+      });
+    }, { threshold: .6 });
+    counters.forEach((el) => cio.observe(el));
+  }
+
+  /* ------------------------------------------------------------------
+     Scroll engine: parallax, progress bar, nav state, drift elements
+     ------------------------------------------------------------------ */
+  function initScroll() {
+    const hero = $("[data-hero]");
+    const layers = $$(".hero__scene .layer");
+    const drifts = $$("[data-drift]");
+    const bar = $(".progress span");
+    const nav = $("[data-nav]");
+    const meta = $(".hero__meta");
+    const scrollCue = $(".hero__scroll");
+    let lastY = scrollY, ticking = false;
+    const mouse = { x: 0, y: 0 };
+
+    if (fineMQ.matches) {
+      window.addEventListener("pointermove", (e) => {
+        pointer.nx = (e.clientX / innerWidth) * 2 - 1;
+        pointer.ny = (e.clientY / innerHeight) * 2 - 1;
+      }, { passive: true });
+    }
+
+    const update = () => {
+      const y = scrollY;
+      const h = hero ? hero.offsetHeight : innerHeight;
+      const docH = document.documentElement.scrollHeight - innerHeight;
+      if (bar) bar.style.transform = `scaleX(${docH > 0 ? y / docH : 0})`;
+
+      if (nav) {
+        nav.classList.toggle("is-scrolled", y > 40);
+        const menuOpen = root.classList.contains("menu-open");
+        nav.classList.toggle("is-hidden", !menuOpen && y > h * .6 && y > lastY + 2);
+        if (y < lastY - 2) nav.classList.remove("is-hidden");
+      }
+      lastY = y;
+
+      if (!reduced) {
+        mouse.x = lerp(mouse.x, pointer.nx, .06);
+        mouse.y = lerp(mouse.y, pointer.ny, .06);
+        if (y < h * 1.1) {
+          layers.forEach((l) => {
+            const d = parseFloat(l.dataset.depth || 0);
+            // distant layers lag behind the scroll, so nearer hills rise over the title
+            const sy = y * (1 - d) * .62;
+            const mx = mouse.x * d * -18, my = mouse.y * d * -8;
+            l.style.transform = `translate3d(${mx.toFixed(2)}px, ${(sy + my).toFixed(2)}px, 0)`;
+          });
+          if (meta) {
+            const p = clamp(y / (h * .5), 0, 1);
+            meta.style.opacity = String(1 - p);
+            meta.style.transform = `translate3d(0, ${y * .25}px, 0)`;
+            if (scrollCue) scrollCue.style.opacity = String(1 - clamp(y / (h * .2), 0, 1));
+          }
+        }
+        drifts.forEach((el) => {
+          const r = el.parentElement.getBoundingClientRect();
+          const prog = (innerHeight - r.top) / (innerHeight + r.height);
+          const s = parseFloat(el.dataset.drift);
+          if (el.classList.contains("experience__bgword")) el.style.transform = `translate3d(${(prog * s * 1400).toFixed(1)}px, 0, 0)`;
+          else el.style.transform = `translate3d(0, ${((prog - .5) * s * 600).toFixed(1)}px, 0)`;
+        });
+      }
+    };
+
+    const loop = () => {
+      update();
+      requestAnimationFrame(loop);
+    };
+    if (reduced) {
+      window.addEventListener("scroll", () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => { update(); ticking = false; });
+      }, { passive: true });
+      update();
+    } else {
+      requestAnimationFrame(loop);
+    }
+  }
+
+  /* ------------------------------------------------------------------
+     Featured project: scroll-linked steps drive the system diagram
+     ------------------------------------------------------------------ */
+  function initRig() {
+    const rig = $(".rig");
+    if (!rig) return;
+    const steps = $$(".step");
+    const parts = $$(".rig__part", rig);
+    const water = $(".rig__water", rig);
+    const moistEl = $("[data-moisture]", rig);
+    const valveEl = $("[data-valve]", rig);
+    let moisture = 42, open = false, current = "";
+
+    const activate = (key) => {
+      if (key === current) return;
+      current = key;
+      steps.forEach((s) => s.classList.toggle("is-active", s.dataset.step === key));
+      parts.forEach((p) => p.classList.toggle("is-active", p.dataset.part === key));
+      Sound.tick();
+    };
+    activate(steps[0] ? steps[0].dataset.step : "");
+
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((en) => { if (en.isIntersecting) activate(en.target.dataset.step); });
+      }, { rootMargin: "-45% 0px -45% 0px", threshold: 0 });
+      steps.forEach((s) => io.observe(s));
+    }
+
+    // Simulated sensor loop: soil dries, valve opens, field floods, valve closes.
+    let visible = false;
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver((en) => { visible = en[0].isIntersecting; }).observe(rig);
+    }
+    setInterval(() => {
+      if (!visible) return;
+      if (open) moisture = Math.min(78, moisture + 4 + Math.random() * 2);
+      else moisture = Math.max(28, moisture - 1 - Math.random() * 1.5);
+      if (!open && moisture <= 32) open = true;
+      if (open && moisture >= 74) open = false;
+      rig.classList.toggle("is-open", open);
+      if (moistEl) moistEl.textContent = Math.round(moisture);
+      if (valveEl) valveEl.textContent = open ? "Open" : "Closed";
+      if (water) water.setAttribute("y", (352 - (moisture - 28) * 1.3).toFixed(1));
+    }, reduced ? 2000 : 600);
+  }
+
+  /* ------------------------------------------------------------------
+     Navigation: mobile menu, active link
+     ------------------------------------------------------------------ */
+  function initNav() {
+    const toggle = $(".menu-toggle");
+    const menu = $("#menu");
+    if (toggle && menu) {
+      const setOpen = (open) => {
+        root.classList.toggle("menu-open", open);
+        toggle.setAttribute("aria-expanded", String(open));
+        toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        if (open) menu.hidden = false;
+        body.style.overflow = open ? "hidden" : "";
+      };
+      toggle.addEventListener("click", () => setOpen(!root.classList.contains("menu-open")));
+      $$("a", menu).forEach((a) => a.addEventListener("click", () => setOpen(false)));
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(false); });
+      window.addEventListener("resize", () => { if (innerWidth > 860) setOpen(false); });
+    }
+
+    const links = $$(".nav__links a");
+    const map = new Map(links.map((a) => [a.getAttribute("href").slice(1), a]));
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((en) => {
+          if (!en.isIntersecting) return;
+          links.forEach((a) => a.classList.remove("is-active"));
+          const a = map.get(en.target.id);
+          if (a) a.classList.add("is-active");
+        });
+      }, { rootMargin: "-40% 0px -55% 0px" });
+      $$("main section[id]").forEach((s) => io.observe(s));
+    }
+  }
+
+  /* ------------------------------------------------------------------
+     Clock (Asia/Dhaka) + year
+     ------------------------------------------------------------------ */
+  function initClock() {
+    const els = $$("[data-clock]");
+    const fmt = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Dhaka" });
+    const tick = () => { const t = fmt.format(new Date()); els.forEach((e) => { e.textContent = t; }); };
+    tick(); setInterval(tick, 15000);
+    const y = $("[data-year]"); if (y) y.textContent = new Date().getFullYear();
+  }
+
+  /* ------------------------------------------------------------------
+     Loader
+     ------------------------------------------------------------------ */
+  function runLoader(done) {
+    const loader = $(".loader");
+    if (!loader || reduced) { if (loader) loader.remove(); done(); return; }
+    body.classList.add("is-loading");
+    const count = $("[data-count]", loader);
+    const bar = $(".loader__bar span", loader);
+    const t0 = performance.now(), dur = 1300;
+    const step = (t) => {
+      const p = clamp((t - t0) / dur, 0, 1);
+      const e = 1 - Math.pow(1 - p, 3);
+      count.textContent = Math.round(e * 100);
+      bar.style.transform = `scaleX(${e})`;
+      if (p < 1) requestAnimationFrame(step);
+      else {
+        loader.classList.add("is-done");
+        body.classList.remove("is-loading");
+        setTimeout(done, 250);
+        setTimeout(() => loader.remove(), 1200);
+      }
+    };
+    requestAnimationFrame(step);
+  }
+
+  /* ------------------------------------------------------------------ */
+  buildScene();
+  splitWords();
+  initClock();
+  initNav();
+  initSound();
+  initCursor();
+  initMagnetic();
+  initScroll();
+  initRig();
+
+  const start = () => {
+    root.classList.add("is-ready");
+    $$(".hero [data-reveal]").forEach((el, i) => setTimeout(() => el.classList.add("is-in"), 500 + i * 120));
+    initReveals();
+  };
+  if (document.fonts && document.fonts.ready) {
+    Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1500))]).then(() => runLoader(start));
+  } else {
+    runLoader(start);
+  }
+
+  reduceMQ.addEventListener && reduceMQ.addEventListener("change", (e) => { reduced = e.matches; });
+})();
