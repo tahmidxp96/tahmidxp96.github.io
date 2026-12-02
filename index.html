@@ -1,1209 +1,625 @@
-<!DOCTYPE html>
-<html lang="en">
-
+<!doctype html>
+<html lang="en" class="no-js">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Md. Tahmid Hassan Khan - Portfolio</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
-    <style>
-        html {
-            scroll-behavior: smooth;
-            scroll-padding-top: 100px;
-        }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #0a0a0a;
-            color: #1a375e;
-            scrollbar-width: none;
-            /* For Firefox */
-            -ms-overflow-style: none;
-            /* For Internet Explorer and Edge */
-        }
-
-        body::-webkit-scrollbar {
-            display: none;
-            /* For Chrome, Safari, and Opera */
-        }
-
-        .glass-effect {
-            background: rgba(30, 30, 30, 0.5);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            transition: all 0.3s ease;
-        }
-
-        .glass-effect:hover {
-            background: rgba(40, 40, 40, 0.7);
-            transform: translateY(-8px) scale(1.02);
-            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
-            border-color: rgba(255, 255, 255, 0.2);
-        }
-
-        .liquid-bg {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-            overflow: hidden;
-        }
-
-        .liquid-bg::before,
-        .liquid-bg::after {
-            content: '';
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(100px);
-            opacity: 0.2;
-        }
-
-        .liquid-bg::before {
-            background: radial-gradient(circle, #22c55e, transparent 60%);
-            width: 500px;
-            height: 500px;
-            top: -150px;
-            left: -150px;
-            animation: moveLiquid 20s infinite alternate;
-        }
-
-        .liquid-bg::after {
-            background: radial-gradient(circle, #3b82f6, transparent 60%);
-            width: 600px;
-            height: 600px;
-            bottom: -200px;
-            right: -200px;
-            animation: moveLiquid2 25s infinite alternate;
-        }
-
-        @keyframes moveLiquid {
-            from {
-                transform: translate(0, 0) scale(1) rotate(0deg);
-            }
-
-            to {
-                transform: translate(200px, 150px) scale(1.3) rotate(20deg);
-            }
-        }
-
-        @keyframes moveLiquid2 {
-            from {
-                transform: translate(0, 0) scale(1) rotate(0deg);
-            }
-
-            to {
-                transform: translate(-200px, -150px) scale(0.7) rotate(-30deg);
-            }
-        }
-
-        .nav-link {
-            transition: color 0.3s, text-shadow 0.3s;
-        }
-
-        .nav-link:hover {
-            color: #22c55e;
-            text-shadow: 0 0 15px rgba(34, 197, 94, 0.8);
-        }
-
-        .skill-tag {
-            background-color: rgba(34, 197, 94, 0.15);
-            border: 1px solid rgba(34, 197, 94, 0.4);
-            transition: all 0.2s ease;
-        }
-
-        .skill-tag:hover {
-            background-color: rgba(34, 197, 94, 0.3);
-            transform: scale(1.05);
-        }
-
-        .section-header {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.75rem;
-            margin-bottom: 3rem;
-        }
-
-        /* Scroll Animations */
-        .reveal {
-            opacity: 0;
-            transform: translateY(40px);
-            transition: opacity 0.8s ease-out, transform 0.6s ease-out;
-        }
-
-        .reveal.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* Modal Styles */
-        .modal {
-            transition: opacity 0.3s ease-in-out;
-        }
-
-        .modal-content {
-            transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out;
-            transform: scale(0.95);
-            opacity: 0;
-        }
-
-        .modal-active {
-            opacity: 1 !important;
-            pointer-events: auto !important;
-        }
-
-        .modal-active .modal-content {
-            transform: scale(1) !important;
-            opacity: 1 !important;
-        }
-
-        /* Custom Scrollbar for Modal */
-        .modal-content::-webkit-scrollbar {
-            width: 10px;
-        }
-
-        .modal-content::-webkit-scrollbar-track {
-            background: transparent;
-            /* Make track invisible */
-        }
-
-        .modal-content::-webkit-scrollbar-thumb {
-            background-color: #22c55e;
-            border-radius: 5px;
-            border: 3px solid transparent;
-            /* Creates padding for a floating effect */
-            background-clip: content-box;
-        }
-
-        .modal-content::-webkit-scrollbar-thumb:hover {
-            background-color: #16a34a;
-        }
-
-        /* Firefox Scrollbar */
-        .modal-content {
-            scrollbar-width: thin;
-            scrollbar-color: #22c55e transparent;
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tahmid Hassan Khan · Agricultural Engineer</title>
+  <meta name="description" content="Md. Tahmid Hassan Khan is an agricultural engineer working on smart irrigation, water efficiency and data-driven field operations in Bangladesh.">
+  <meta name="theme-color" content="#0E1611">
+  <meta property="og:title" content="Tahmid Hassan Khan · Agricultural Engineer">
+  <meta property="og:description" content="Smart irrigation, water efficiency and data-driven field operations.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tahmidxp96.github.io/">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@500&display=swap&text=%E0%A6%B6%E0%A6%AC%E0%A7%8D%E0%A6%A6%20%E0%A6%AD%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%E0%A6%BE%E0%A6%B0" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
 </head>
+<body>
+  <!-- Preloader -->
+  <div class="loader" aria-hidden="true">
+    <div class="loader__inner">
+      <span class="loader__name">Tahmid Hassan Khan</span>
+      <span class="loader__count"><span data-count>0</span>%</span>
+    </div>
+    <div class="loader__bar"><span></span></div>
+  </div>
 
-<body class="antialiased">
+  <!-- Custom cursor (fine pointers only) -->
+  <div class="cursor" aria-hidden="true">
+    <div class="cursor__ring"><span class="cursor__label"></span></div>
+    <div class="cursor__dot"></div>
+  </div>
 
-    <div class="liquid-bg"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="progress" aria-hidden="true"><span></span></div>
 
-    <!-- Header / Navigation -->
-    <header
-        class="fixed top-0 left-0 right-0 z-20 glass-effect mx-4 mt-4 rounded-2xl overflow-hidden transition-all duration-300 ease-in-out shadow-lg">
-        <div class="container mx-auto px-6 py-3 flex justify-between items-center">
-            <a href="#about" class="text-xl font-bold tracking-tighter">Tahmid H. Khan</a>
-            <nav class="hidden md:flex space-x-8 text-sm font-medium text-slate-300">
-                <a href="#about" class="nav-link">About</a>
-                <a href="#competencies" class="nav-link">Competencies</a>
-                <a href="#experience" class="nav-link">Experience</a>
-                <a href="#projects" class="nav-link">Projects</a>
-                <a href="#publications" class="nav-link">Publications</a>
-                <a href="#contact" class="nav-link">Contact</a>
-            </nav>
-            <button id="mobile-menu-button" class="md:hidden p-2 rounded-md">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
-                    stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
-                </svg>
-            </button>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- Header -->
+  <header class="nav" data-nav>
+    <a href="#top" class="nav__brand" data-magnetic data-sound aria-label="Back to top">
+      <span class="nav__mark">T<em>h</em></span>
+      <span class="nav__brand-text">Tahmid Hassan Khan</span>
+    </a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="#about" data-sound>About</a>
+      <a href="#work" data-sound>Work</a>
+      <a href="#projects" data-sound>Projects</a>
+      <a href="#experience" data-sound>Experience</a>
+      <a href="#research" data-sound>Research</a>
+      <a href="#contact" data-sound>Contact</a>
+    </nav>
+    <div class="nav__actions">
+      <button class="sound-toggle" type="button" aria-pressed="false" aria-label="Turn sound on" data-magnetic data-cursor="Sound">
+        <span class="sound-toggle__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="sound-toggle__text">Sound <b>off</b></span>
+      </button>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile menu -->
+  <div class="menu" id="menu" hidden>
+    <nav class="menu__links" aria-label="Mobile">
+      <a href="#about"><span>01</span>About</a>
+      <a href="#work"><span>02</span>Work</a>
+      <a href="#projects"><span>03</span>Projects</a>
+      <a href="#experience"><span>04</span>Experience</a>
+      <a href="#research"><span>05</span>Research</a>
+      <a href="#contact"><span>06</span>Contact</a>
+    </nav>
+    <div class="menu__foot">
+      <a href="mailto:tahmidxp96@gmail.com">tahmidxp96@gmail.com</a>
+      <span>Mymensingh, Bangladesh</span>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="top" data-hero>
+      <div class="hero__scene" aria-hidden="true">
+        <svg class="layer layer--sky" data-depth="0.05" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#0E1611"/>
+              <stop offset=".42" stop-color="#22301F"/>
+              <stop offset=".66" stop-color="#7A5B36"/>
+              <stop offset=".78" stop-color="#D79A57"/>
+              <stop offset="1" stop-color="#E9C08A"/>
+            </linearGradient>
+            <radialGradient id="sunglow" cx=".5" cy=".5" r=".5">
+              <stop offset="0" stop-color="#FFE3AE" stop-opacity=".9"/>
+              <stop offset=".35" stop-color="#F2B66B" stop-opacity=".35"/>
+              <stop offset="1" stop-color="#F2B66B" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="1440" height="900" fill="url(#sky)"/>
+          <circle cx="1010" cy="610" r="300" fill="url(#sunglow)"/>
+          <circle cx="1010" cy="610" r="62" fill="#FBE2B0"/>
+        </svg>
+        <svg class="layer layer--stars" data-depth="0.08" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice"><g data-stars></g></svg>
+        <svg class="layer layer--far" data-depth="0.16" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice">
+          <path fill="#4A5338" opacity=".85" d="M0 590 C 140 545 260 520 400 548 S 640 600 800 560 S 1080 500 1220 530 S 1380 570 1440 556 V900 H0Z"/>
+        </svg>
+        <div class="layer layer--title" data-depth="0.38">
+          <div class="hero__title-wrap">
+            <p class="hero__eyebrow mono"><span class="dot"></span>Agricultural Engineer · Bangladesh</p>
+            <h1 class="hero__title">
+              <span class="line"><span>Tahmid</span></span>
+              <span class="line line--indent"><span><em>Hassan</em> Khan</span></span>
+            </h1>
+          </div>
         </div>
-        <div id="mobile-menu" class="hidden md:hidden px-6 pb-4 flex flex-col space-y-2 text-sm">
-            <a href="#about" class="nav-link text-center py-1">About</a>
-            <a href="#competencies" class="nav-link text-center py-1">Competencies</a>
-            <a href="#experience" class="nav-link text-center py-1">Experience</a>
-            <a href="#projects" class="nav-link text-center py-1">Projects</a>
-            <a href="#publications" class="nav-link text-center py-1">Publications</a>
-            <a href="#contact" class="nav-link text-center py-1">Contact</a>
+        <svg class="layer layer--mid" data-depth="0.5" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice">
+          <path fill="#2B3424" d="M0 660 C 180 620 330 628 500 650 S 820 640 980 618 S 1280 640 1440 628 V900 H0Z"/>
+          <g fill="#1F281B">
+            <path d="M120 652 q8 -40 16 0z M150 650 q6 -30 12 0z M1180 630 q10 -52 20 0z M1212 632 q7 -36 14 0z M1236 634 q6 -26 12 0z"/>
+          </g>
+        </svg>
+        <svg class="layer layer--terrace" data-depth="0.72" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice">
+          <path fill="#1B2418" d="M0 712 C 240 690 480 700 720 712 S 1200 700 1440 690 V900 H0Z"/>
+          <path fill="none" stroke="#E7B572" stroke-opacity=".55" stroke-width="1.4" d="M0 722 C 240 700 480 710 720 722 S 1200 710 1440 700"/>
+          <path fill="#172014" d="M0 760 C 260 742 520 752 760 764 S 1220 748 1440 744 V900 H0Z"/>
+          <path fill="none" stroke="#E7B572" stroke-opacity=".38" stroke-width="1.2" d="M0 770 C 260 752 520 762 760 774 S 1220 758 1440 754"/>
+          <path fill="#131B11" d="M0 812 C 300 796 600 806 860 816 S 1260 800 1440 798 V900 H0Z"/>
+          <path fill="none" stroke="#E7B572" stroke-opacity=".24" stroke-width="1" d="M0 822 C 300 806 600 816 860 826 S 1260 810 1440 808"/>
+          <g data-reeds></g>
+        </svg>
+        <svg class="layer layer--front" data-depth="1" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice">
+          <path fill="#0E1611" d="M0 852 C 260 838 520 846 780 856 S 1240 840 1440 836 V900 H0Z"/>
+          <g data-grass></g>
+        </svg>
+      </div>
+
+      <div class="hero__meta">
+        <p class="hero__lede" data-reveal>Engineering water for the fields that feed us. I design smart irrigation systems and use field data to make farming more precise and more sustainable.</p>
+        <div class="hero__coords mono" data-reveal>
+          <span>24.7471° N, 90.4203° E</span>
+          <span>Mymensingh <b data-clock>--:--</b> BST</span>
         </div>
-    </header>
+      </div>
+      <a href="#about" class="hero__scroll mono" data-sound data-cursor="Scroll">
+        <span>Scroll</span><i></i>
+      </a>
+    </section>
 
-    <main class="container mx-auto px-6 py-24 pt-32">
+    <!-- MARQUEE -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Precision Agriculture</span><span class="sep">✳</span>
+        <span><em>Smart Irrigation</em></span><span class="sep">✳</span>
+        <span>Water Quality</span><span class="sep">✳</span>
+        <span><em>IoT &amp; Embedded</em></span><span class="sep">✳</span>
+        <span>Environmental Engineering</span><span class="sep">✳</span>
+        <span><em>Resource-Efficient Systems</em></span><span class="sep">✳</span>
+        <span>Precision Agriculture</span><span class="sep">✳</span>
+        <span><em>Smart Irrigation</em></span><span class="sep">✳</span>
+        <span>Water Quality</span><span class="sep">✳</span>
+        <span><em>IoT &amp; Embedded</em></span><span class="sep">✳</span>
+        <span>Environmental Engineering</span><span class="sep">✳</span>
+        <span><em>Resource-Efficient Systems</em></span><span class="sep">✳</span>
+      </div>
+    </div>
 
-        <!-- Hero Section -->
-        <section id="about" class="min-h-[80vh] flex flex-col justify-center items-center text-center reveal">
-            <h2 class="text-5xl md:text-7xl font-black mb-4 tracking-tighter">Md. Tahmid Hassan Khan</h2>
-            <p class="text-xl md:text-2xl text-green-400 font-medium mb-8">Agricultural Engineer | IoT Specialist |
-                Sustainable Farming Advocate</p>
-            <p class="max-w-3xl text-slate-300 leading-relaxed">
-                A dedicated Agricultural Engineer focused on automation and data-driven decision-making to foster
-                sustainable agriculture. My work involves developing IoT systems and innovative machinery to enhance
-                resource efficiency and promote environmental stewardship. I am passionate about creating smart,
-                sustainable solutions for real-world agricultural challenges.
-            </p>
-            <div class="mt-12 flex flex-wrap justify-center gap-4">
-                <a href="mailto:tahmidxp96@gmail.com"
-                    class="bg-green-600 hover:bg-green-500 text-white font-bold py-3 px-8 rounded-full transition-all flex items-center gap-2 text-lg">
-                    Contact Me
-                </a>
-                <!-- NOTE: Update this href to the path of your CV file in your GitHub repo. -->
-                <a href="Tahmid_Khan_CV.pdf" download="Tahmid_Khan_CV.pdf"
-                    class="bg-gray-700 hover:bg-gray-600 text-white font-bold py-3 px-8 rounded-full transition-all flex items-center gap-2 text-lg">
-                    Download CV
-                </a>
+    <!-- ABOUT -->
+    <section class="section about" id="about">
+      <div class="container">
+        <header class="section__head">
+          <span class="section__index mono">01</span>
+          <span class="section__label mono">About</span>
+        </header>
+        <p class="about__statement" data-split>
+          I work where <em>soil, water</em> and <em>data</em> meet. From microcontrollers wired into a rice paddy to quality systems that span whole regions, I build tools that help farmers use less and grow better.
+        </p>
+        <div class="about__grid">
+          <div class="about__copy" data-reveal>
+            <p>I'm an agricultural engineer with research and project experience in automated irrigation, water efficiency and data-driven field operations. I trained in Farm Power and Machinery at Bangladesh Agricultural University, where my thesis put a microcontroller-based irrigation system into a working rice field.</p>
+            <p>Today I'm a Stewardship Officer at BAT Bangladesh, coordinating leaf quality, compliance and ESG assurance across regional operations. My research interests are precision agriculture, smart irrigation, environmental engineering, water quality monitoring and resource-efficient agricultural systems.</p>
+          </div>
+          <dl class="stats">
+            <div class="stat" data-reveal>
+              <dt class="mono">Years in industry</dt>
+              <dd><span data-countup="2">0</span><sup>+</sup></dd>
             </div>
-        </section>
+            <div class="stat" data-reveal>
+              <dt class="mono">Open-source projects</dt>
+              <dd><span data-countup="3">0</span></dd>
+            </div>
+            <div class="stat" data-reveal>
+              <dt class="mono">Publications &amp; posters</dt>
+              <dd><span data-countup="3">0</span></dd>
+            </div>
+            <div class="stat" data-reveal>
+              <dt class="mono">SAIYN Idea Competition</dt>
+              <dd>Top <span data-countup="3">0</span></dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
 
-        <!-- Core Competencies Section -->
-        <section id="competencies" class="py-20 reveal">
-            <div class="text-center mb-12">
-                <h3 class="text-4xl font-bold tracking-tight">Core Competencies</h3>
-                <p class="text-slate-400 mt-2">Pioneering the future of agriculture through technology and
-                    sustainability.</p>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-                <div class="glass-effect p-8 rounded-3xl text-center">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none"
-                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                        class="mx-auto mb-4 text-green-400">
-                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                        <path d="m12 14 4-2"></path>
-                        <path d="m12 14-4-2"></path>
-                        <path d="m12 14-4 2"></path>
-                        <path d="m12 14 4 2"></path>
-                        <path d="m12 14-4-2-4 2"></path>
-                        <path d="m12 14 4-2 4 2"></path>
-                    </svg>
-                    <h4 class="text-2xl font-bold mb-2">Sustainable Tech</h4>
-                    <p class="text-slate-300">Developing solar-powered, water-efficient systems that minimize
-                        environmental impact and promote renewable energy in farming.</p>
-                </div>
-                <div class="glass-effect p-8 rounded-3xl text-center">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none"
-                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                        class="mx-auto mb-4 text-green-400">
-                        <path d="M12 20V10"></path>
-                        <path d="M18 20V4"></path>
-                        <path d="M6 20V16"></path>
-                    </svg>
-                    <h4 class="text-2xl font-bold mb-2">Data-Driven Insights</h4>
-                    <p class="text-slate-300">Leveraging field and lab data to drive decision-making, optimize resource
-                        allocation, and improve crop quality from seed to harvest.</p>
-                </div>
-                <div class="glass-effect p-8 rounded-3xl text-center">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none"
-                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                        class="mx-auto mb-4 text-green-400">
-                        <rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect>
-                        <rect x="9" y="9" width="6" height="6"></rect>
-                        <line x1="9" y1="1" x2="9" y2="4"></line>
-                        <line x1="15" y1="1" x2="15" y2="4"></line>
-                        <line x1="9" y1="20" x2="9" y2="23"></line>
-                        <line x1="15" y1="20" x2="15" y2="23"></line>
-                        <line x1="20" y1="9" x2="23" y2="9"></line>
-                        <line x1="20" y1="14" x2="23" y2="14"></line>
-                        <line x1="1" y1="9" x2="4" y2="9"></line>
-                        <line x1="1" y1="14" x2="4" y2="14"></line>
-                    </svg>
-                    <h4 class="text-2xl font-bold mb-2">Automation & IoT</h4>
-                    <p class="text-slate-300">Engineering automated systems with ESP32 microcontrollers and IoT
-                        platforms for precise, remote management of agricultural operations.</p>
-                </div>
-            </div>
-        </section>
+    <!-- FEATURED PROJECT -->
+    <section class="section work" id="work">
+      <div class="container">
+        <header class="section__head">
+          <span class="section__index mono">02</span>
+          <span class="section__label mono">Featured work</span>
+        </header>
+        <div class="work__intro">
+          <h2 class="display" data-split>Solar-powered <em>automated irrigation</em> for rice fields</h2>
+          <p class="work__meta mono" data-reveal>Research Fellow · Bangladesh Institute of Nuclear Agriculture · 2021 to 2024</p>
+        </div>
 
-        <!-- Experience Section -->
-        <section id="experience" class="py-20 reveal">
-            <div class="section-header">
-                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
-                    <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
-                </svg>
-                <h3 class="text-3xl font-bold tracking-tight">Research & Work Experience</h3>
-            </div>
-            <div class="space-y-8 max-w-4xl mx-auto">
-                <div class="glass-effect p-6 rounded-2xl">
-                    <div class="flex flex-col sm:flex-row justify-between sm:items-center mb-2 gap-2 sm:gap-0">
-                        <h4 class="font-bold text-xl text-green-300">Leaf Quality Officer</h4>
-                        <span class="text-sm text-slate-400">Aug 2024 - Present</span>
-                    </div>
-                    <p class="text-md font-medium text-slate-200 mb-4">British American Tobacco (BAT) Bangladesh</p>
-                    <ul class="space-y-3 text-slate-300">
-                        <li class="flex items-start gap-3"><svg xmlns="http://www.w3.org/2000/svg" width="20"
-                                height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                stroke-linecap="round" stroke-linejoin="round"
-                                class="mt-1 text-green-400 flex-shrink-0">
-                                <path
-                                    d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z">
-                                </path>
-                            </svg><span>Streamlined manual quality processes and automated key tasks to boost efficiency
-                                and accuracy.</span></li>
-                        <li class="flex items-start gap-3"><svg xmlns="http://www.w3.org/2000/svg" width="20"
-                                height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                stroke-linecap="round" stroke-linejoin="round"
-                                class="mt-1 text-green-400 flex-shrink-0">
-                                <path d="M12 20V10"></path>
-                                <path d="M18 20V4"></path>
-                                <path d="M6 20V16"></path>
-                            </svg><span>Analyzed field/lab samples to reduce waste and advance sustainable supply
-                                chains.</span></li>
-                        <li class="flex items-start gap-3"><svg xmlns="http://www.w3.org/2000/svg" width="20"
-                                height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                stroke-linecap="round" stroke-linejoin="round"
-                                class="mt-1 text-green-400 flex-shrink-0">
-                                <polyline points="16 18 22 12 16 6"></polyline>
-                                <polyline points="8 6 2 12 8 18"></polyline>
-                            </svg><span>Managed cross-functional IT projects, enhancing operational technology and data
-                                infrastructure.</span></li>
-                        <li class="flex items-start gap-3"><svg xmlns="http://www.w3.org/2000/svg" width="20"
-                                height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                stroke-linecap="round" stroke-linejoin="round"
-                                class="mt-1 text-green-400 flex-shrink-0">
-                                <path d="M12 12v.01"></path>
-                                <path d="M16.24 7.76v.01"></path>
-                                <path d="M19.07 10.93v.01"></path>
-                                <path d="M19.07 13.07v.01"></path>
-                                <path d="M16.24 16.24v.01"></path>
-                                <path d="M12 16.99v.01"></path>
-                                <path d="M7.76 16.24v.01"></path>
-                                <path d="M4.93 13.07v.01"></path>
-                                <path d="M4.93 10.93v.01"></path>
-                                <path d="M7.76 7.76v.01"></path>
-                            </svg><span>Served as Acting Maintenance Lead at the Green Leaf Threshing plant, overseeing
-                                equipment uptime.</span></li>
-                        <li class="flex items-start gap-3"><svg xmlns="http://www.w3.org/2000/svg" width="20"
-                                height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                stroke-linecap="round" stroke-linejoin="round"
-                                class="mt-1 text-green-400 flex-shrink-0">
-                                <path
-                                    d="M15.5 2H8.6c-.4 0-.8.2-1.1.5-.3.3-.5.7-.5 1.1V21c0 .4.2.8.5 1.1.3.3.7.5 1.1.5h7.8c.4 0 .8-.2 1.1-.5.3-.3.5-.7.5-1.1V6.5L15.5 2z">
-                                </path>
-                                <path d="M15 2v5h5"></path>
-                                <path d="M10 16s-1.5-2-3-2-3 2-3 2"></path>
-                                <path d="M10 12s-1.5-2-3-2-3 2-3 2"></path>
-                            </svg><span>Prepared comprehensive documentation for internal audits, ensuring compliance
-                                with quality standards.</span></li>
-                    </ul>
-                </div>
-                <div class="glass-effect p-6 rounded-2xl">
-                    <div class="flex flex-col sm:flex-row justify-between sm:items-center mb-2 gap-2 sm:gap-0">
-                        <h4 class="font-bold text-xl text-green-300">Research Fellow</h4>
-                        <span class="text-sm text-slate-400">Oct 2021 - Jul 2024</span>
-                    </div>
-                    <p class="text-md font-medium text-slate-200 mb-4">Bangladesh Institute of Nuclear Agriculture</p>
-                    <ul class="space-y-3 text-slate-300">
-                        <li class="flex items-start gap-3"><svg xmlns="http://www.w3.org/2000/svg" width="20"
-                                height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                stroke-linecap="round" stroke-linejoin="round"
-                                class="mt-1 text-green-400 flex-shrink-0">
-                                <circle cx="12" cy="12" r="5"></circle>
-                                <line x1="12" y1="1" x2="12" y2="3"></line>
-                                <line x1="12" y1="21" x2="12" y2="23"></line>
-                                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-                                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-                                <line x1="1" y1="12" x2="3" y2="12"></line>
-                                <line x1="21" y1="12" x2="23" y2="12"></line>
-                                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-                                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-                            </svg><span>Developed a <span class="font-semibold text-white">solar-powered</span>
-                                automated irrigation system, promoting renewable energy in agriculture.</span></li>
-                        <li class="flex items-start gap-3"><svg xmlns="http://www.w3.org/2000/svg" width="20"
-                                height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                stroke-linecap="round" stroke-linejoin="round"
-                                class="mt-1 text-green-400 flex-shrink-0">
-                                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
-                            </svg><span>Engineered the system for significant <span
-                                    class="font-semibold text-white">water efficiency</span>, conserving a critical
-                                natural resource.</span></li>
-                        <li class="flex items-start gap-3"><svg xmlns="http://www.w3.org/2000/svg" width="20"
-                                height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                stroke-linecap="round" stroke-linejoin="round"
-                                class="mt-1 text-green-400 flex-shrink-0">
-                                <rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect>
-                                <rect x="9" y="9" width="6" height="6"></rect>
-                                <line x1="9" y1="1" x2="9" y2="4"></line>
-                                <line x1="15" y1="1" x2="15" y2="4"></line>
-                                <line x1="9" y1="20" x2="9" y2="23"></line>
-                                <line x1="15" y1="20" x2="15" y2="23"></line>
-                                <line x1="20" y1="9" x2="23" y2="9"></line>
-                                <line x1="20" y1="14" x2="23" y2="14"></line>
-                                <line x1="1" y1="9" x2="4" y2="9"></line>
-                                <line x1="1" y1="14" x2="4" y2="14"></line>
-                            </svg><span>Utilized ESP32 microcontrollers and Blynk IoT for precise, remote resource
-                                management.</span></li>
-                    </ul>
-                </div>
-            </div>
-        </section>
+        <div class="work__layout">
+          <div class="work__sticky">
+            <figure class="rig" aria-label="Diagram of the irrigation system: a solar panel powers an ESP32 controller, which reads soil moisture sensors, talks to valve nodes over ESP-NOW, and reports to a phone through Blynk.">
+              <div class="rig__readout mono">
+                <span>Soil moisture <b data-moisture>42</b>%</span>
+                <span>Valve <b data-valve>Closed</b></span>
+                <span>Link <b>ESP-NOW</b></span>
+              </div>
+              <svg viewBox="0 0 560 420" class="rig__svg" role="img" aria-hidden="true">
+                <defs>
+                  <pattern id="soil" width="8" height="8" patternUnits="userSpaceOnUse">
+                    <circle cx="2" cy="2" r=".9" fill="#5B4A33"/>
+                    <circle cx="6" cy="6" r=".7" fill="#4A3C29"/>
+                  </pattern>
+                  <clipPath id="fieldclip"><rect x="250" y="268" width="290" height="92" rx="4"/></clipPath>
+                </defs>
+                <!-- ground -->
+                <rect x="0" y="360" width="560" height="60" fill="url(#soil)" opacity=".9"/>
+                <line x1="0" y1="360" x2="560" y2="360" stroke="currentColor" stroke-opacity=".25"/>
 
-        <!-- Projects Section -->
-        <section id="projects" class="py-20 reveal">
-            <div class="section-header">
-                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M3 9L12 2l9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-                    <polyline points="9 22 9 12 15 12 15 22"></polyline>
-                </svg>
-                <h3 class="text-3xl font-bold tracking-tight">Key Projects & Thesis</h3>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-                <div id="thesis-project"
-                    class="glass-effect p-6 rounded-2xl flex flex-col cursor-pointer relative group">
-                    <div
-                        class="absolute top-4 right-4 h-8 w-8 bg-white/10 rounded-full flex items-center justify-center transition-all duration-300 group-hover:bg-green-500 group-hover:rotate-90">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <line x1="12" y1="5" x2="12" y2="19"></line>
-                            <line x1="5" y1="12" x2="19" y2="12"></line>
-                        </svg>
-                    </div>
-                    <h4 class="font-bold text-xl text-green-300 mb-2">Thesis: Automated Irrigation for Sustainable
-                        Farming</h4>
-                    <p class="text-slate-300 flex-grow">
-                        Designed and field-tested a smart irrigation system using ESP32 and solar power. This project
-                        demonstrated significant water savings and reduced reliance on manual labor, proving how
-                        targeted technology can lead to more sustainable and productive agriculture.
-                    </p>
-                    <div class="mt-4 text-green-400 flex items-center gap-2 text-sm font-medium">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path>
-                            <path d="M22 12A10 10 0 0 0 12 2v10z"></path>
-                        </svg>
-                        <span>Resource Efficiency</span>
-                    </div>
-                </div>
-                <div id="silage-project"
-                    class="glass-effect p-6 rounded-2xl flex flex-col cursor-pointer relative group">
-                    <div
-                        class="absolute top-4 right-4 h-8 w-8 bg-white/10 rounded-full flex items-center justify-center transition-all duration-300 group-hover:bg-green-500 group-hover:rotate-90">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <line x1="12" y1="5" x2="12" y2="19"></line>
-                            <line x1="5" y1="12" x2="19" y2="12"></line>
-                        </svg>
-                    </div>
-                    <h4 class="font-bold text-xl text-green-300 mb-2">All-in-one Silage Machine</h4>
-                    <p class="text-slate-300 flex-grow">
-                        A prize-winning design concept for streamlining the silage production process. This innovation
-                        aims to reduce post-harvest loss and improve feed quality for livestock, contributing to a more
-                        sustainable and efficient agricultural cycle.
-                    </p>
-                    <div class="mt-4 text-green-400 flex items-center gap-2 text-sm font-medium">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path
-                                d="M11 20A7 7 0 0 1 4 13V6a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v7a7 7 0 0 1-7 7h-2zm-1-11v2a3 3 0 0 0 6 0v-2">
-                            </path>
-                        </svg>
-                        <span>Circular Agriculture Innovation</span>
-                    </div>
-                </div>
-            </div>
-        </section>
+                <!-- solar -->
+                <g class="rig__part" data-part="power">
+                  <g transform="translate(40 120)">
+                    <polygon points="0,60 110,40 130,90 20,110" fill="#1C2A22" stroke="#D8F26B" stroke-width="1.2"/>
+                    <g stroke="#D8F26B" stroke-opacity=".45" stroke-width=".8">
+                      <line x1="36" y1="57" x2="56" y2="105"/><line x1="73" y1="50" x2="93" y2="98"/>
+                      <line x1="10" y1="85" x2="120" y2="65"/>
+                    </g>
+                    <line x1="65" y1="100" x2="65" y2="240" stroke="currentColor" stroke-opacity=".5" stroke-width="2"/>
+                  </g>
+                  <rect x="80" y="300" width="50" height="34" rx="3" fill="#1C2A22" stroke="currentColor" stroke-opacity=".5"/>
+                  <text x="105" y="321" text-anchor="middle" class="rig__tag">LOG</text>
+                </g>
 
-        <!-- Publications Section -->
-        <section id="publications" class="py-20 reveal">
-            <div class="section-header">
-                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
-                    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
-                </svg>
-                <h3 class="text-3xl font-bold tracking-tight">Publications & Conferences</h3>
-            </div>
-            <div class="space-y-6 max-w-4xl mx-auto">
-                <div id="publication-project" class="glass-effect p-6 rounded-xl cursor-pointer relative group">
-                    <div
-                        class="absolute top-4 right-4 h-8 w-8 bg-white/10 rounded-full flex items-center justify-center transition-all duration-300 group-hover:bg-green-500 group-hover:rotate-90">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <line x1="12" y1="5" x2="12" y2="19"></line>
-                            <line x1="5" y1="12" x2="19" y2="12"></line>
-                        </svg>
-                    </div>
-                    <p class="font-semibold text-slate-200 pr-10">Khan, M. T. H., et al. (2025, February). <span
-                            class="text-green-400">Automated irrigation for rice fields: A sustainable
-                            solution...</span> [Conference poster]. 1st International Conference on Agricultural
-                        Machinery and Bioresource Engineering (ICAMBE).</p>
-                </div>
-                <div id="drip-publication" class="glass-effect p-6 rounded-xl cursor-pointer relative group">
-                    <div
-                        class="absolute top-4 right-4 h-8 w-8 bg-white/10 rounded-full flex items-center justify-center transition-all duration-300 group-hover:bg-green-500 group-hover:rotate-90">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <line x1="12" y1="5" x2="12" y2="19"></line>
-                            <line x1="5" y1="12" x2="19" y2="12"></line>
-                        </svg>
-                    </div>
-                    <p class="font-semibold text-slate-200 pr-10">Hasan, M. A., et al. (2024). <span
-                            class="text-green-400">Technical evaluation of low-head drip irrigation system.</span>
-                        Global Research in Environment and Sustainability, 2(1), 19-28.</p>
-                </div>
-                <div id="covid-publication" class="glass-effect p-6 rounded-xl cursor-pointer relative group">
-                    <div
-                        class="absolute top-4 right-4 h-8 w-8 bg-white/10 rounded-full flex items-center justify-center transition-all duration-300 group-hover:bg-green-500 group-hover:rotate-90">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <line x1="12" y1="5" x2="12" y2="19"></line>
-                            <line x1="5" y1="12" x2="19" y2="12"></line>
-                        </svg>
-                    </div>
-                    <p class="font-semibold text-slate-200 pr-10">Hassan, R., et al. (2020). <span
-                            class="text-green-400">Prediction of Epidemics Trend of COVID-19 in Bangladesh.</span>
-                        Frontiers in Public Health, 8.</p>
-                </div>
-            </div>
-        </section>
+                <!-- controller -->
+                <g class="rig__part" data-part="decide">
+                  <rect x="196" y="140" width="96" height="66" rx="6" fill="#16211A" stroke="#D8F26B" stroke-width="1.2"/>
+                  <rect x="222" y="158" width="44" height="30" rx="2" fill="#0E1611" stroke="#D8F26B" stroke-opacity=".5"/>
+                  <text x="244" y="177" text-anchor="middle" class="rig__tag rig__tag--accent">ESP32</text>
+                  <g stroke="#D8F26B" stroke-opacity=".5">
+                    <line x1="204" y1="150" x2="204" y2="196"/><line x1="284" y1="150" x2="284" y2="196"/>
+                  </g>
+                  <path d="M130 316 H170 V190 H196" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-dasharray="3 4"/>
+                </g>
 
-        <!-- Skills & Education Section -->
-        <section id="skills" class="py-20 reveal">
-            <div class="section-header">
-                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path
-                        d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z">
-                    </path>
-                </svg>
-                <h3 class="text-3xl font-bold tracking-tight">Skills & Education</h3>
-            </div>
-            <div class="max-w-4xl mx-auto space-y-12">
-                <div>
-                    <h4 class="font-semibold text-lg text-green-300 mb-4 flex items-center gap-2"><svg
-                            xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <polyline points="16 18 22 12 16 6"></polyline>
-                            <polyline points="8 6 2 12 8 18"></polyline>
-                        </svg>Programming & Development</h4>
-                    <div class="flex flex-wrap gap-3">
-                        <span class="skill-tag text-sm font-medium px-4 py-1 rounded-full">Python</span>
-                        <span class="skill-tag text-sm font-medium px-4 py-1 rounded-full">C/C++</span>
-                        <span class="skill-tag text-sm font-medium px-4 py-1 rounded-full">R</span>
-                        <span class="skill-tag text-sm font-medium px-4 py-1 rounded-full">LaTeX</span>
-                    </div>
-                </div>
-                <div>
-                    <h4 class="font-semibold text-lg text-green-300 mb-4 flex items-center gap-2"><svg
-                            xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect>
-                            <rect x="9" y="9" width="6" height="6"></rect>
-                            <line x1="9" y1="1" x2="9" y2="4"></line>
-                            <line x1="15" y1="1" x2="15" y2="4"></line>
-                            <line x1="9" y1="20" x2="9" y2="23"></line>
-                            <line x1="15" y1="20" x2="15" y2="23"></line>
-                            <line x1="20" y1="9" x2="23" y2="9"></line>
-                            <line x1="20" y1="14" x2="23" y2="14"></line>
-                            <line x1="1" y1="9" x2="4" y2="9"></line>
-                            <line x1="1" y1="14" x2="4" y2="14"></line>
-                        </svg>IoT & Embedded Platforms</h4>
-                    <div class="flex flex-wrap gap-3">
-                        <span class="skill-tag text-sm font-medium px-4 py-1 rounded-full">Arduino IDE</span>
-                        <span class="skill-tag text-sm font-medium px-4 py-1 rounded-full">Blynk</span>
-                        <span class="skill-tag text-sm font-medium px-4 py-1 rounded-full">ESP8266/ESP32</span>
-                        <span class="skill-tag text-sm font-medium px-4 py-1 rounded-full">ESP-NOW</span>
-                    </div>
-                </div>
-                <div>
-                    <h4 class="font-semibold text-lg text-green-300 mb-4 flex items-center gap-2"><svg
-                            xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <line x1="18" y1="20" x2="18" y2="10"></line>
-                            <line x1="12" y1="20" x2="12" y2="4"></line>
-                            <line x1="6" y1="20" x2="6" y2="14"></line>
-                        </svg>Data & Design</h4>
-                    <div class="flex flex-wrap gap-3">
-                        <span class="skill-tag text-sm font-medium px-4 py-1 rounded-full">MS Excel</span>
-                        <span class="skill-tag text-sm font-medium px-4 py-1 rounded-full">GraphPad Prism</span>
-                        <span class="skill-tag text-sm font-medium px-4 py-1 rounded-full">Fusion 30</span>
-                        <span class="skill-tag text-sm font-medium px-4 py-1 rounded-full">Adobe Creative Suite</span>
-                        <span class="skill-tag text-sm font-medium px-4 py-1 rounded-full">Cinema4D</span>
-                    </div>
-                </div>
-                <div class="pt-8 border-t border-gray-700">
-                    <h4 class="font-semibold text-lg text-green-300 mb-4 flex items-center gap-2">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path
-                                d="M21.42 10.72l-9-4.5a1 1 0 0 0-.84 0l-9 4.5a1 1 0 0 0 0 1.79l9 4.5a1 1 0 0 0 .84 0l9-4.5a1 1 0 0 0 0-1.79Z" />
-                            <path d="M12 22V12" />
-                        </svg>
-                        Education
-                    </h4>
-                    <div class="glass-effect p-6 rounded-2xl">
-                        <div class="flex flex-col sm:flex-row justify-between sm:items-center mb-2 gap-2 sm:gap-0">
-                            <h5 class="font-bold text-lg text-slate-100">Bachelor of Science in Agricultural Engineering
-                            </h5>
-                            <span class="text-sm text-slate-400">Jan 2017 - Aug 2024</span>
-                        </div>
-                        <p class="text-md font-medium text-slate-300 mb-4">Bangladesh Agricultural University (BAU),
-                            Mymensingh</p>
-                        <ul class="list-disc list-inside text-slate-400 text-sm">
-                            <li>Major: Farm Power and Machinery</li>
-                            <li>Thesis: Design and Development of a Microcontroller-Based Automated Irrigation for Rice
-                                Field</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </section>
+                <!-- signal -->
+                <g class="rig__part rig__signal" data-part="talk">
+                  <path d="M300 160 a24 24 0 0 1 0 34" />
+                  <path d="M312 148 a40 40 0 0 1 0 58" />
+                  <path d="M324 136 a56 56 0 0 1 0 82" />
+                </g>
 
-        <!-- Hobbies Section -->
-        <section id="hobbies" class="py-20 reveal">
-            <div class="section-header">
-                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
-                </svg>
-                <h3 class="text-3xl font-bold text-center tracking-tight">Hobbies & Interests</h3>
-            </div>
-            <div class="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-3 gap-6">
-                <div class="glass-effect p-4 rounded-2xl text-center flex flex-col items-center justify-center">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none"
-                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                        class="mb-3 text-green-400">
-                        <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
-                        <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
-                    </svg>
-                    <h4 class="font-semibold text-slate-200">Reading Books</h4>
-                </div>
-                <div class="glass-effect p-4 rounded-2xl text-center flex flex-col items-center justify-center">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none"
-                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                        class="mb-3 text-green-400">
-                        <path d="M16.8 3.8 19 2l-2 2.2" />
-                        <path d="M14 6.1 18 2" />
-                        <path d="M12 8.5 18 2.5" />
-                        <path d="m10 11 8-8" />
-                        <path d="m8 13.5 8-8" />
-                        <path d="M6 16.5 13 9.5" />
-                        <path d="M6.5 19.5 13 13H.5s.5 3.5 3.5 6.5 6.5 3.5 6.5 3.5Z" />
-                    </svg>
-                    <h4 class="font-semibold text-slate-200">Playing Guitar</h4>
-                </div>
-                <div class="glass-effect p-4 rounded-2xl text-center flex flex-col items-center justify-center">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none"
-                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                        class="mb-3 text-green-400">
-                        <path d="M17.28 9.05a5.5 5.5 0 1 0-10.56 0"></path>
-                        <path d="M12 14.5s4-2 4-5.5"></path>
-                        <path d="M12 14.5s-4-2-4-5.5"></path>
-                        <path d="M12 22v-7.5"></path>
-                        <path d="M9 14.5c-3.33-1.5-4-5-4-5.5"></path>
-                        <path d="M15 14.5c3.33-1.5 4-5 4-5.5"></path>
-                    </svg>
-                    <h4 class="font-semibold text-slate-200">Photography</h4>
-                </div>
-                <div class="glass-effect p-4 rounded-2xl text-center flex flex-col items-center justify-center">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none"
-                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                        class="mb-3 text-green-400">
-                        <rect x="2" y="6" width="20" height="12" rx="2"></rect>
-                        <path d="M6 12h4"></path>
-                        <path d="M14 12h4"></path>
-                    </svg>
-                    <h4 class="font-semibold text-slate-200">Watching Movies</h4>
-                </div>
-                <div class="glass-effect p-4 rounded-2xl text-center flex flex-col items-center justify-center">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none"
-                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                        class="mb-3 text-green-400">
-                        <path d="M2.5 16.1A3.6 3.6 0 0 1 2 12.5a3.6 3.6 0 0 1 .5-2.1"></path>
-                        <path d="M4.2 18.9A3.6 3.6 0 0 1 4 15.3a3.6 3.6 0 0 1 .2-1.4"></path>
-                        <path d="M6.3 21a3.6 3.6 0 0 1-.4-2.3 3.6 3.6 0 0 1 .4-2.3"></path>
-                        <path d="M8.8 22.5a3.6 3.6 0 0 1-.4-2.7 3.6 3.6 0 0 1 .4-2.7"></path>
-                        <path d="M11.7 23.2a3.6 3.6 0 0 1-.2-2.9 3.6 3.6 0 0 1 .2-2.9"></path>
-                        <path d="M14.5 23.4a3.6 3.6 0 0 1 0-3.2"></path>
-                        <path d="M17.3 22.5a3.6 3.6 0 0 1 .4-2.7 3.6 3.6 0 0 1-.4-2.7"></path>
-                        <path d="M19.7 21a3.6 3.6 0 0 1 .4-2.3 3.6 3.6 0 0 1-.4-2.3"></path>
-                        <path d="M21.8 18.9a3.6 3.6 0 0 1 .2-1.4 3.6 3.6 0 0 1-.2-1.4"></path>
-                        <path d="M21.5 16.1A3.6 3.6 0 0 1 22 12.5a3.6 3.6 0 0 1-.5 2.1"></path>
-                        <path d="M12 2.6c-5 0-8 5.5-8 9.9 0 4.4 3 9.9 8 9.9s8-5.5 8-9.9c0-4.4-3-9.9-8-9.9Z"></path>
-                    </svg>
-                    <h4 class="font-semibold text-slate-200">Travelling</h4>
-                </div>
-                <div class="glass-effect p-4 rounded-2xl text-center flex flex-col items-center justify-center">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none"
-                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                        class="mb-3 text-green-400">
-                        <path d="M18.5 8.5a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1h-13a1 1 0 0 1-1-1v-5a1 1 0 0 1 1-1h13Z" />
-                        <path d="M5.5 12H4a2 2 0 0 0 0 4h2" />
-                        <path d="M18.5 12H20a2 2 0 0 1 0 4h-2" />
-                        <path d="M12 15.5V14" />
-                        <path d="M12 9.5V8" />
-                    </svg>
-                    <h4 class="font-semibold text-slate-200">Computer Gaming</h4>
-                </div>
-            </div>
-        </section>
+                <!-- sensor -->
+                <g class="rig__part" data-part="sense">
+                  <line x1="300" y1="300" x2="300" y2="392" stroke="#D8F26B" stroke-width="2"/>
+                  <rect x="290" y="286" width="20" height="16" rx="3" fill="#16211A" stroke="#D8F26B"/>
+                  <circle cx="300" cy="392" r="3" fill="#D8F26B"/>
+                  <path d="M244 206 V240 H300 V286" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-dasharray="3 4"/>
+                </g>
+
+                <!-- field + water -->
+                <g clip-path="url(#fieldclip)">
+                  <rect x="250" y="268" width="290" height="92" fill="#13201A"/>
+                  <rect class="rig__water" x="250" y="330" width="290" height="40" fill="#6FA7A0" opacity=".55"/>
+                </g>
+                <rect x="250" y="268" width="290" height="92" rx="4" fill="none" stroke="currentColor" stroke-opacity=".25"/>
+                <g class="rig__rice" stroke="#9DBB6A" stroke-width="1.6" stroke-linecap="round" fill="none"></g>
+
+                <!-- valve -->
+                <g class="rig__part" data-part="act">
+                  <path d="M540 240 H470 V268" fill="none" stroke="#6FA7A0" stroke-width="6" stroke-linecap="round" opacity=".7"/>
+                  <rect x="452" y="222" width="36" height="28" rx="4" fill="#16211A" stroke="#D8F26B" stroke-width="1.2"/>
+                  <circle class="rig__valve" cx="470" cy="236" r="6" fill="none" stroke="#D8F26B" stroke-width="1.5"/>
+                  <line class="rig__valve-bar" x1="464" y1="236" x2="476" y2="236" stroke="#D8F26B" stroke-width="1.5"/>
+                  <text x="470" y="212" text-anchor="middle" class="rig__tag">VALVE</text>
+                </g>
+
+                <!-- phone -->
+                <g class="rig__part" data-part="monitor">
+                  <rect x="430" y="40" width="64" height="112" rx="10" fill="#16211A" stroke="#D8F26B" stroke-width="1.2"/>
+                  <rect x="440" y="56" width="44" height="64" rx="3" fill="#0E1611"/>
+                  <polyline points="444,108 452,96 460,100 468,84 476,90 482,74" fill="none" stroke="#D8F26B" stroke-width="1.4"/>
+                  <circle cx="462" cy="136" r="5" fill="none" stroke="#D8F26B" stroke-opacity=".6"/>
+                  <path d="M336 170 C 380 160 400 120 430 100" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-dasharray="3 4"/>
+                </g>
+              </svg>
+            </figure>
+          </div>
+
+          <ol class="steps">
+            <li class="step" data-step="sense">
+              <span class="step__num mono">01 / Sense</span>
+              <h3>Read the soil, not the clock</h3>
+              <p>Moisture probes in the paddy report soil water content continuously, so irrigation follows what the crop actually needs.</p>
+            </li>
+            <li class="step" data-step="decide">
+              <span class="step__num mono">02 / Decide</span>
+              <h3>Thresholds on the edge</h3>
+              <p>ESP8266 and ESP32 microcontrollers, programmed in C through the Arduino IDE, compare readings against moisture thresholds and decide when to water.</p>
+            </li>
+            <li class="step" data-step="talk">
+              <span class="step__num mono">03 / Talk</span>
+              <h3>No internet required</h3>
+              <p>Nodes communicate over ESP-NOW, a low-latency wireless protocol that keeps the system working in fields with no connectivity.</p>
+            </li>
+            <li class="step" data-step="act">
+              <span class="step__num mono">04 / Act</span>
+              <h3>Valves that open themselves</h3>
+              <p>Controllers drive water valves directly, opening when the soil runs dry and closing once the field reaches its target level.</p>
+            </li>
+            <li class="step" data-step="power">
+              <span class="step__num mono">05 / Endure</span>
+              <h3>Solar power and a data logger</h3>
+              <p>A solar power unit and an automatic data logger let the system run autonomously for long periods and record every irrigation event.</p>
+            </li>
+            <li class="step" data-step="monitor">
+              <span class="step__num mono">06 / Monitor</span>
+              <h3>A field in your pocket</h3>
+              <p>The Blynk IoT platform gives real-time remote monitoring and a manual override from a smartphone. Field tests in a rice paddy showed significant water savings and less labour.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
 
 
-        <!-- Contact Section -->
-        <footer id="contact" class="py-20 text-center reveal">
-            <h3 class="text-4xl font-bold text-center mb-4 tracking-tight">Get In Touch</h3>
-            <p class="text-slate-300 mb-8 max-w-xl mx-auto">I'm currently seeking MS/PhD opportunities to advance
-                innovations in smart, sustainable, and resource-efficient agriculture. <br /> Let's connect and build
-                the future of farming together.</p>
-            <a href="mailto:tahmidxp96@gmail.com"
-                class="text-2xl font-semibold text-green-400 hover:text-green-300 transition-colors inline-flex items-center gap-2">
-                tahmidxp96@gmail.com
+    <!-- PROJECTS -->
+    <section class="section projects" id="projects">
+      <div class="container">
+        <header class="section__head">
+          <span class="section__index mono">03</span>
+          <span class="section__label mono">Projects &amp; open source</span>
+        </header>
+        <div class="projects__intro">
+          <h2 class="display display--sm" data-split>Digital twins, <em>field sensors</em> and the odd dictionary.</h2>
+          <p class="projects__lede" data-reveal>Side projects where I turn field questions into software you can open in a browser. Code is on <a href="https://github.com/tahmidxp96" target="_blank" rel="noopener" data-sound>GitHub</a>.</p>
+        </div>
+
+        <article class="proj" data-reveal>
+          <div class="proj__visual proj__visual--grid" aria-hidden="true"><div class="dgrid" data-dgrid></div><span class="proj__badge mono">64 districts</span></div>
+          <div class="proj__body">
+            <span class="proj__num mono">P/01 · Machine learning · Remote sensing</span>
+            <h3>CropPred</h3>
+            <p class="proj__tagline">A spatial digital twin that forecasts district-level rice yields across Bangladesh.</p>
+            <p>CropPred models Aus, Aman and Boro rice yields for all 64 districts. It combines NASA satellite climate data, NOAA ocean indices and Bangladesh Bureau of Statistics census records, uses agronomic features such as growing degree days and root-zone soil moisture, and projects yields to 2029 with an ensemble of XGBoost, random forest and gradient boosting models.</p>
+            <dl class="proj__metrics">
+              <div><dt class="mono">Test R²</dt><dd>97.6%</dd></div>
+              <div><dt class="mono">Test RMSE</dt><dd>0.14 <small>t/ha</small></dd></div>
+              <div><dt class="mono">Forecast</dt><dd>to 2029</dd></div>
+            </dl>
+            <ul class="chips chips--quiet"><li>Python</li><li>XGBoost</li><li>Next.js</li><li>NASA satellite data</li><li>Ensemble learning</li></ul>
+            <div class="proj__links">
+              <a class="btn btn--solid" href="https://tahmidxp96.github.io/CropPred/" target="_blank" rel="noopener" data-sound data-cursor="Launch">Open the live twin <span aria-hidden="true">↗</span></a>
+              <a class="btn" href="https://github.com/tahmidxp96/CropPred" target="_blank" rel="noopener" data-sound data-cursor="Code">Source <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="proj proj--flip" data-reveal>
+          <div class="proj__visual proj__visual--tubes" aria-hidden="true">
+            <div class="tubes">
+              <div class="tube"><i></i><span class="mono">T1</span></div>
+              <div class="tube"><i></i><span class="mono">T2</span></div>
+              <div class="tube"><i></i><span class="mono">T3</span></div>
+              <div class="tube"><i></i><span class="mono">T4</span></div>
+            </div>
+            <span class="proj__badge mono">Consensus · AWD</span>
+          </div>
+          <div class="proj__body">
+            <span class="proj__num mono">P/02 · Embedded systems · Simulation</span>
+            <h3>Automated AWD Irrigation Simulator</h3>
+            <p class="proj__tagline">A browser-based digital twin of a four-sensor controller for Safe Alternate Wetting and Drying in Boro rice.</p>
+            <p>Four ultrasonic sensors read field-water tubes in the corners of a plot, a consensus filter throws out faulty readings, and a stage-aware state machine switches the pump. The simulator runs a full 157-day BRRI dhan29 season in Mymensingh on real ERA5 weather and compares AWD with continuous flooding. It grew out of my 2021 prototype and comes with a working IEEE-style manuscript.</p>
+            <dl class="proj__metrics">
+              <div><dt class="mono">Water saved*</dt><dd>5.3%</dd></div>
+              <div><dt class="mono">Pump energy*</dt><dd>−6.1%</dd></div>
+              <div><dt class="mono">Sensor accuracy</dt><dd>96.5%</dd></div>
+            </dl>
+            <p class="proj__note">*Simulated for the default 2024 season. Sensor accuracy was measured in a 2021 lysimeter calibration at BINA (RMSE 0.15 cm).</p>
+            <ul class="chips chips--quiet"><li>TypeScript</li><li>ERA5 reanalysis</li><li>State machines</li><li>Ultrasonic sensing</li></ul>
+            <div class="proj__links">
+              <a class="btn btn--solid" href="https://tahmidxp96.github.io/automated-irrigation-simulator/" target="_blank" rel="noopener" data-sound data-cursor="Launch">Run the simulator <span aria-hidden="true">↗</span></a>
+              <a class="btn" href="https://github.com/tahmidxp96/automated-irrigation-simulator" target="_blank" rel="noopener" data-sound data-cursor="Code">Source <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="proj" data-reveal>
+          <div class="proj__visual proj__visual--glyph" aria-hidden="true">
+            <span class="glyph" lang="bn">শব্দ</span>
+            <span class="proj__badge mono">145K+ entries</span>
+          </div>
+          <div class="proj__body">
+            <span class="proj__num mono">P/03 · Python · NLP tooling</span>
+            <h3>Shobdo Vandar <span class="proj__bn" lang="bn">শব্দ ভান্ডার</span></h3>
+            <p class="proj__tagline">An open-source Bengali–English dictionary for Kindle, with more than 145,000 entries.</p>
+            <p>A Python pipeline merges and deduplicates several open lexicons into one database, writes Kindle-compliant XHTML and OPF files, and compiles them with KindleGen. GitHub Actions builds a fresh .mobi automatically, and the repository doubles as a guide to building Kindle dictionaries for any language pair.</p>
+            <ul class="chips chips--quiet"><li>Python</li><li>SQLite</li><li>GitHub Actions</li><li>Kindle / MOBI</li></ul>
+            <div class="proj__links">
+              <a class="btn" href="https://github.com/tahmidxp96/Shobdo-Vandar" target="_blank" rel="noopener" data-sound data-cursor="Code">Source <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="section experience" id="experience">
+      <div class="experience__bgword mono" aria-hidden="true" data-drift="-0.15">Field · Lab · Warehouse</div>
+      <div class="container">
+        <header class="section__head">
+          <span class="section__index mono">04</span>
+          <span class="section__label mono">Experience</span>
+        </header>
+        <h2 class="display display--sm" data-split>Quality, compliance and research, <em>from field to warehouse.</em></h2>
+
+        <ul class="jobs">
+          <li class="job" data-reveal data-cursor="Read">
+            <div class="job__when mono">Sept 2026 to Present</div>
+            <div class="job__main">
+              <h3>Stewardship Officer</h3>
+              <p class="job__org"><a href="https://www.batbangladesh.com/" target="_blank" rel="noopener" data-sound>BAT Bangladesh</a></p>
+            </div>
+            <div class="job__body">
+              <p>Support leaf quality assurance across the crop cycle through quality-index monitoring, crop mapping, laboratory sampling, bale inspections and feedback to regional teams on grading, moisture and non-tobacco-related material (NTRM).</p>
+              <p>Coordinate risk-based leaf compliance and ESG assurance, including control reviews, contracting checks, farmer-safety assessments, audit evidence, issue escalation and corrective-action follow-up across regional operations.</p>
+            </div>
+          </li>
+          <li class="job" data-reveal data-cursor="Read">
+            <div class="job__when mono">Aug 2024 to Aug 2026</div>
+            <div class="job__main">
+              <h3>Leaf Quality Officer</h3>
+              <p class="job__org"><a href="https://www.batbangladesh.com/" target="_blank" rel="noopener" data-sound>BAT Bangladesh</a></p>
+            </div>
+            <div class="job__body">
+              <p>Collected and assessed field and laboratory samples, analysed crop-quality trends and communicated findings to regional teams to support evidence-based improvements in agricultural production.</p>
+              <p>Coordinated quality monitoring across field, laboratory and warehouse teams, and trained staff on sampling and quality procedures.</p>
+            </div>
+          </li>
+          <li class="job" data-reveal data-cursor="Read">
+            <div class="job__when mono">Oct 2021 to Jul 2024</div>
+            <div class="job__main">
+              <h3>Research Fellow</h3>
+              <p class="job__org">Bangladesh Institute of Nuclear Agriculture</p>
+            </div>
+            <div class="job__body">
+              <p>Designed, built and field-tested a solar-powered automated irrigation system for rice fields using ESP8266/ESP32 microcontrollers, ESP-NOW wireless links, a data logger and Blynk for remote monitoring.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- RESEARCH -->
+    <section class="section research" id="research">
+      <div class="container">
+        <header class="section__head">
+          <span class="section__index mono">05</span>
+          <span class="section__label mono">Publications &amp; recognition</span>
+        </header>
+        <h2 class="display display--sm" data-split>Published work, <em>in print and on the poster wall.</em></h2>
+
+        <ul class="pubs">
+          <li>
+            <a class="pub" href="https://www.researchgate.net/publication/389261751_Automated_Irrigation_for_Rice_Fields_A_Sustainable_Solution_for_Efficient_Water_Management_System_Design_Acknowledgement" target="_blank" rel="noopener" data-sound data-cursor="Open">
+              <span class="pub__year mono">2025</span>
+              <span class="pub__title">Automated irrigation for rice fields: a sustainable solution for efficient water management</span>
+              <span class="pub__venue">Conference poster · 1st ICAMBE, Mymensingh · First author</span>
+              <span class="pub__arrow" aria-hidden="true">↗</span>
             </a>
-            <div class="flex justify-center space-x-6 mt-10">
-                <a href="https://www.linkedin.com/in/tahmid-hassan-khan/" target="_blank" rel="noopener noreferrer"
-                    class="text-slate-400 hover:text-green-400 transition-colors">
-                    <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                        <path fill-rule="evenodd"
-                            d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"
-                            clip-rule="evenodd" />
-                    </svg>
-                </a>
+          </li>
+          <li>
+            <a class="pub" href="https://www.researchgate.net/publication/379479936" target="_blank" rel="noopener" data-sound data-cursor="Open">
+              <span class="pub__year mono">2024</span>
+              <span class="pub__title">Technical evaluation of low-head drip irrigation system</span>
+              <span class="pub__venue">Global Research in Environment and Sustainability, 2(1), 19–28</span>
+              <span class="pub__arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a class="pub" href="https://doi.org/10.3389/fpubh.2020.559437" target="_blank" rel="noopener" data-sound data-cursor="Open">
+              <span class="pub__year mono">2020</span>
+              <span class="pub__title">Prediction of epidemics trend of COVID-19 in Bangladesh</span>
+              <span class="pub__venue">Frontiers in Public Health, 8 · Co-author</span>
+              <span class="pub__arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+        </ul>
+
+        <article class="award" data-reveal>
+          <div class="award__badge" aria-hidden="true">
+            <svg viewBox="0 0 120 120"><defs><path id="circ" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs><text><textPath href="#circ" textLength="286" lengthAdjust="spacing">TOP THREE · SAIYN IDEA COMPETITION · 2023 · </textPath></text></svg>
+            <span>03</span>
+          </div>
+          <div>
+            <span class="mono award__kicker">Award · 2023</span>
+            <h3>Top three ideas, SAIYN Idea Competition</h3>
+            <p>Recognised for designing an <em>All-in-one Silage Machine</em> under the theme “Harnessing Smart Innovation for Shaping the Future Agriculture”. Sponsored by Feed the Future (USAID), Kansas State University, the University of Illinois Urbana-Champaign and the Bangladesh Agricultural Research Institute.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SKILLS + EDUCATION -->
+    <section class="section toolkit" id="toolkit">
+      <div class="container">
+        <header class="section__head">
+          <span class="section__index mono">06</span>
+          <span class="section__label mono">Toolkit &amp; education</span>
+        </header>
+
+        <div class="toolkit__grid">
+          <div class="skills">
+            <div class="skill" data-reveal>
+              <span class="mono">Programming</span>
+              <ul class="chips"><li>Python</li><li>C / C++</li><li>R</li><li>TypeScript</li><li>JavaScript</li><li>LaTeX</li></ul>
             </div>
-            <p class="text-xs text-slate-500 mt-16">&copy; 2025 Md. Tahmid Hassan Khan. All Rights Reserved.</p>
-        </footer>
-
-    </main>
-
-    <!-- Project Modal -->
-    <div id="project-modal"
-        class="modal fixed inset-0 z-30 flex items-center justify-center p-4 bg-black bg-opacity-70 opacity-0 pointer-events-none">
-        <div class="modal-content glass-effect w-full max-w-3xl max-h-[90vh] rounded-3xl p-8 overflow-y-auto">
-            <div class="flex justify-between items-center mb-6">
-                <h3 class="text-2xl font-bold text-green-300">Automated Irrigation System</h3>
-                <button class="close-modal-btn p-2 rounded-full hover:bg-white/20">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <line x1="18" y1="6" x2="6" y2="18"></line>
-                        <line x1="6" y1="6" x2="18" y2="18"></line>
-                    </svg>
-                </button>
+            <div class="skill" data-reveal>
+              <span class="mono">Data &amp; visualisation</span>
+              <ul class="chips"><li>XGBoost</li><li>Ensemble ML</li><li>Satellite climate data</li><li>Microsoft Excel</li><li>GraphPad Prism</li><li>MATLAB</li></ul>
             </div>
-
-            <div class="space-y-8">
-                <div>
-                    <h4 class="font-semibold text-lg mb-2 text-slate-100">Project Overview</h4>
-                    <p class="text-slate-300">This project addresses the inefficient water use in traditional rice
-                        farming by developing a low-cost, automated irrigation system. The goal is to optimize water
-                        usage, reduce manual labor, and enhance crop yields through smart technology, contributing to
-                        sustainable agriculture in Bangladesh.</p>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
-                    <div>
-                        <h4 class="font-semibold text-lg mb-3 text-slate-100">System Components</h4>
-                        <ul class="space-y-3">
-                            <li class="flex items-center gap-3"><svg xmlns="http://www.w3.org/2000/svg" width="20"
-                                    height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                    stroke-linecap="round" stroke-linejoin="round" class="text-green-400">
-                                    <rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect>
-                                    <rect x="9" y="9" width="6" height="6"></rect>
-                                    <line x1="9" y1="1" x2="9" y2="4"></line>
-                                    <line x1="15" y1="1" x2="15" y2="4"></line>
-                                    <line x1="9" y1="20" x2="9" y2="23"></line>
-                                    <line x1="15" y1="20" x2="15" y2="23"></line>
-                                    <line x1="20" y1="9" x2="23" y2="9"></line>
-                                    <line x1="20" y1="14" x2="23" y2="14"></line>
-                                    <line x1="1" y1="9" x2="4" y2="9"></line>
-                                    <line x1="1" y1="14" x2="4" y2="14"></line>
-                                </svg><span><span class="font-semibold text-white">ESP32 Microcontroller:</span> The
-                                    brain of the operation.</span></li>
-                            <li class="flex items-center gap-3"><svg xmlns="http://www.w3.org/2000/svg" width="20"
-                                    height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                    stroke-linecap="round" stroke-linejoin="round" class="text-green-400">
-                                    <path d="M4 14a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2">
-                                    </path>
-                                    <path d="M8 14v-4a4 4 0 1 1 8 0v4"></path>
-                                </svg><span><span class="font-semibold text-white">Ultrasonic Sensors:</span> For
-                                    precise water level measurement.</span></li>
-                            <li class="flex items-center gap-3"><svg xmlns="http://www.w3.org/2000/svg" width="20"
-                                    height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                    stroke-linecap="round" stroke-linejoin="round" class="text-green-400">
-                                    <path d="M12 12v.01"></path>
-                                    <path d="M16.24 7.76v.01"></path>
-                                    <path d="M19.07 10.93v.01"></path>
-                                    <path d="M19.07 13.07v.01"></path>
-                                    <path d="M16.24 16.24v.01"></path>
-                                    <path d="M12 16.99v.01"></path>
-                                    <path d="M7.76 16.24v.01"></path>
-                                    <path d="M4.93 13.07v.01"></path>
-                                    <path d="M4.93 10.93v.01"></path>
-                                    <path d="M7.76 7.76v.01"></path>
-                                </svg><span><span class="font-semibold text-white">Relay Module:</span> To safely
-                                    control the water pump.</span></li>
-                            <li class="flex items-center gap-3"><svg xmlns="http://www.w3.org/2000/svg" width="20"
-                                    height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                    stroke-linecap="round" stroke-linejoin="round" class="text-green-400">
-                                    <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
-                                </svg><span><span class="font-semibold text-white">DC 12V Pump:</span> For efficient
-                                    water delivery.</span></li>
-                        </ul>
-                    </div>
-                    <div class="bg-black/20 p-4 rounded-xl border border-white/10">
-                        <h4 class="font-semibold text-lg mb-2 text-slate-100">Key Results</h4>
-                        <div class="space-y-2">
-                            <p><strong class="text-green-400">96.4% Sensor Accuracy:</strong> Demonstrated highly
-                                reliable water level measurements.</p>
-                            <p><strong class="text-green-400">Automated Pump Control:</strong> System effectively
-                                maintained optimal water levels based on set thresholds.</p>
-                            <p><strong class="text-green-400">Remote Access:</strong> Real-time monitoring and data
-                                logging achieved via Blynk and IFTTT.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="text-center pt-6">
-                    <!-- NOTE: Update this href to the actual path of your poster PDF -->
-                    <a href="Automated_Irrigation_Poster.pdf" target="_blank" rel="noopener noreferrer"
-                        class="bg-green-600 hover:bg-green-500 text-white font-bold py-3 px-8 rounded-full transition-all inline-flex items-center gap-2">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path>
-                            <path d="M14 2v4a2 2 0 0 0 2 2h4"></path>
-                        </svg>
-                        View Full Poster
-                    </a>
-                </div>
+            <div class="skill" data-reveal>
+              <span class="mono">IoT &amp; embedded</span>
+              <ul class="chips"><li>Arduino IDE</li><li>ESP8266 / ESP32</li><li>ESP-NOW</li><li>Ultrasonic sensing</li><li>Blynk</li></ul>
             </div>
+            <div class="skill" data-reveal>
+              <span class="mono">Design &amp; simulation</span>
+              <ul class="chips"><li>Fusion 360</li><li>CAD</li><li>Digital twins</li><li>GitHub Actions</li></ul>
+            </div>
+            <div class="skill" data-reveal>
+              <span class="mono">Coursework</span>
+              <ul class="chips chips--quiet"><li>Hydraulics</li><li>Irrigation &amp; Drainage</li><li>Groundwater Engineering</li><li>On-Farm Water Management</li><li>Soil &amp; Water Conservation</li><li>Environmental Engineering</li><li>Precision Agriculture</li><li>Machine Design</li></ul>
+            </div>
+          </div>
+
+          <div class="edu" data-reveal>
+            <div class="edu__card" data-tilt>
+              <span class="mono edu__kicker">Education · 2017 to 2024</span>
+              <h3>BSc in Agricultural Engineering</h3>
+              <p class="edu__school">Bangladesh Agricultural University, Mymensingh</p>
+              <dl>
+                <div><dt class="mono">Major</dt><dd>Farm Power and Machinery</dd></div>
+                <div><dt class="mono">Thesis</dt><dd>Design and Development of a Microcontroller-Based Automated Irrigation for Rice Field</dd></div>
+                <div><dt class="mono">English</dt><dd>IELTS band 7.0</dd></div>
+              </dl>
+            </div>
+          </div>
         </div>
-    </div>
 
-    <!-- Silage Machine Modal -->
-    <div id="silage-modal"
-        class="modal fixed inset-0 z-30 flex items-center justify-center p-4 bg-black bg-opacity-70 opacity-0 pointer-events-none">
-        <div class="modal-content glass-effect w-full max-w-3xl max-h-[90vh] rounded-3xl p-8 overflow-y-auto">
-            <div class="flex justify-between items-center mb-6">
-                <h3 class="text-2xl font-bold text-green-300">All-in-One Silage Machine</h3>
-                <button class="close-modal-btn p-2 rounded-full hover:bg-white/20">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <line x1="18" y1="6" x2="6" y2="18"></line>
-                        <line x1="6" y1="6" x2="18" y2="18"></line>
-                    </svg>
-                </button>
-            </div>
-
-            <div class="space-y-8">
-                <div>
-                    <h4 class="font-semibold text-lg mb-2 text-slate-100">Project Background</h4>
-                    <p class="text-slate-300">Traditional silage production is labor-intensive, time-consuming, and
-                        often results in inconsistent quality. This project introduces a promising all-in-one machine
-                        that integrates chopping, mixing, compressing, and bagging into a single, efficient process,
-                        saving time and money for farmers.</p>
-                </div>
-
-                <div>
-                    <h4 class="font-semibold text-lg mb-3 text-slate-100">Process Flow</h4>
-                    <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-center">
-                        <div class="flex flex-col items-center min-w-[80px]"><span
-                                class="bg-slate-700 rounded-full px-3 py-1 text-sm">Input</span><small
-                                class="mt-1">Grain & Grass</small></div>
-                        <span class="text-green-400 font-bold">&rarr;</span>
-                        <div class="flex flex-col items-center min-w-[80px]"><span
-                                class="bg-slate-700 rounded-full px-3 py-1 text-sm">Chopping</span></div>
-                        <span class="text-green-400 font-bold">&rarr;</span>
-                        <div class="flex flex-col items-center min-w-[80px]"><span
-                                class="bg-slate-700 rounded-full px-3 py-1 text-sm">Mixing</span><small
-                                class="mt-1">with Molasses</small></div>
-                        <span class="text-green-400 font-bold">&rarr;</span>
-                        <div class="flex flex-col items-center min-w-[80px]"><span
-                                class="bg-slate-700 rounded-full px-3 py-1 text-sm">Compressing</span></div>
-                        <span class="text-green-400 font-bold">&rarr;</span>
-                        <div class="flex flex-col items-center min-w-[80px]"><span
-                                class="bg-slate-700 rounded-full px-3 py-1 text-sm">Packaging</span></div>
-                    </div>
-                </div>
-
-                <div>
-                    <h4 class="font-semibold text-lg mb-3 text-slate-100">Socio-Economic Impact</h4>
-                    <ul class="space-y-3">
-                        <li class="flex items-start gap-3"><svg xmlns="http://www.w3.org/2000/svg" width="20"
-                                height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                stroke-linecap="round" stroke-linejoin="round"
-                                class="text-green-400 flex-shrink-0 mt-1">
-                                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
-                                <circle cx="9" cy="7" r="4"></circle>
-                                <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
-                                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-                            </svg><span><strong class="text-white">Improves Farmer's Revenue:</strong> Offers an
-                                efficient, convenient, and cost-effective method for producing high-quality
-                                silage.</span></li>
-                        <li class="flex items-start gap-3"><svg xmlns="http://www.w3.org/2000/svg" width="20"
-                                height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                stroke-linecap="round" stroke-linejoin="round"
-                                class="text-green-400 flex-shrink-0 mt-1">
-                                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
-                            </svg><span><strong class="text-white">Boosts Animal Well-being:</strong> Simplifies
-                                production of consistent, high-energy, nutritious silage, leading to healthier
-                                livestock.</span></li>
-                        <li class="flex items-start gap-3"><svg xmlns="http://www.w3.org/2000/svg" width="20"
-                                height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                stroke-linecap="round" stroke-linejoin="round"
-                                class="text-green-400 flex-shrink-0 mt-1">
-                                <path
-                                    d="M2 18a1 1 0 0 0 .8 1.6l1.3.4A1 1 0 0 1 5 21L6 22a1 1 0 0 0 1.6-.8l.4-1.3A1 1 0 0 1 9 19l1-1a1 1 0 0 0-.8-1.6l-1.3-.4A1 1 0 0 1 6 15L5 14a1 1 0 0 0-1.6.8l-.4 1.3A1 1 0 0 1 2 17l-1 1a1 1 0 0 0 .8 1.6Z">
-                                </path>
-                            </svg><span><strong class="text-white">Enhances Food Production:</strong> Streamlines the
-                                silage-making process to potentially increase greater food output and
-                                sustainability.</span></li>
-                    </ul>
-                </div>
-
-                <div class="text-center pt-6">
-                    <!-- NOTE: Update this href to the actual path of your poster PDF -->
-                    <a href="Silage_Machine_Poster.pdf" target="_blank" rel="noopener noreferrer"
-                        class="bg-green-600 hover:bg-green-500 text-white font-bold py-3 px-8 rounded-full transition-all inline-flex items-center gap-2">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path>
-                            <path d="M14 2v4a2 2 0 0 0 2 2h4"></path>
-                        </svg>
-                        View Full Poster
-                    </a>
-                </div>
-            </div>
+        <div class="extras">
+          <div class="extras__col" data-reveal>
+            <h4 class="mono">Training</h4>
+            <ul>
+              <li><span>2025</span>Quality maintenance, procurement &amp; audit support attachment, GLTP</li>
+              <li><span>2025</span>R Programming for Data Analysis, Asian Agri-Tech Hub (GLAD CoE)</li>
+              <li><span>2023</span>Hyperspectral image preprocessing in MATLAB for computer vision</li>
+              <li><span>2023</span>Industrial training, Farm Machinery &amp; Postharvest Division, BARI</li>
+              <li><span>2023</span>Rice transplanter &amp; combine harvester operation and maintenance</li>
+              <li><span>2020</span>Global Postharvest Loss Prevention, University of Illinois (Coursera)</li>
+            </ul>
+          </div>
+          <div class="extras__col" data-reveal>
+            <h4 class="mono">Leadership</h4>
+            <ul>
+              <li><span>2020–22</span>Additional General Secretary, BAU Career Club</li>
+              <li><span>2018–20</span>Committee Member, Volunteer for Bangladesh</li>
+              <li><span>2019</span>Delegate, National Youth Assembly (JAAGO Foundation)</li>
+              <li><span>2018</span>Active Citizens social action project, British Council</li>
+              <li><span>2018</span>Volunteer, Bangladesh Biology Olympiad</li>
+            </ul>
+          </div>
         </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section contact" id="contact">
+      <div class="contact__glow" aria-hidden="true" data-drift="0.2"></div>
+      <div class="container">
+        <header class="section__head">
+          <span class="section__index mono">07</span>
+          <span class="section__label mono">Contact</span>
+        </header>
+        <h2 class="contact__title" data-split>Let’s grow <em>something</em> together.</h2>
+        <p class="contact__lede" data-reveal>Open to research collaborations, graduate study and roles in precision agriculture, irrigation and water management.</p>
+        <a class="contact__email" href="mailto:tahmidxp96@gmail.com" data-magnetic data-sound data-cursor="Write">
+          <span>tahmidxp96@gmail.com</span>
+          <i aria-hidden="true">→</i>
+        </a>
+        <ul class="socials">
+          <li><a href="https://www.linkedin.com/in/tahmidxp96/" target="_blank" rel="noopener" data-sound data-magnetic>LinkedIn <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/tahmidxp96" target="_blank" rel="noopener" data-sound data-magnetic>GitHub <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span>© <span data-year>2026</span> Md. Tahmid Hassan Khan</span>
+      <span class="mono">Mymensingh, Bangladesh · <b data-clock>--:--</b></span>
+      <a href="#top" data-sound class="footer__top">Back to top ↑</a>
     </div>
+  </footer>
 
-    <!-- COVID-19 Modal -->
-    <div id="covid-modal"
-        class="modal fixed inset-0 z-30 flex items-center justify-center p-4 bg-black bg-opacity-70 opacity-0 pointer-events-none">
-        <div class="modal-content glass-effect w-full max-w-3xl max-h-[90vh] rounded-3xl p-8 overflow-y-auto">
-            <div class="flex justify-between items-center mb-6">
-                <h3 class="text-2xl font-bold text-green-300">COVID-19 Epidemic Trend Prediction</h3>
-                <button class="close-modal-btn p-2 rounded-full hover:bg-white/20">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <line x1="18" y1="6" x2="6" y2="18"></line>
-                        <line x1="6" y1="6" x2="18" y2="18"></line>
-                    </svg>
-                </button>
-            </div>
-
-            <div class="space-y-8">
-                <div>
-                    <h4 class="font-semibold text-lg mb-2 text-slate-100">Research Background</h4>
-                    <p class="text-slate-300">In response to the COVID-19 pandemic, this study utilized the
-                        Susceptible-Infectious-Recovered (SIR) mathematical model to analyze the outbreak in Bangladesh.
-                        The aim was to provide a numerical demonstration to help forecast the epidemic's trajectory and
-                        inform public health decisions.</p>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
-                    <div class="bg-black/20 p-4 rounded-xl border border-white/10">
-                        <h4 class="font-semibold text-lg mb-2 text-slate-100">Key Findings</h4>
-                        <div class="space-y-2">
-                            <p><strong class="text-green-400">Basic Reproduction Number (R₀):</strong> Calculated at
-                                6.924, indicating a high infection rate where one infected individual infects almost
-                                seven others.</p>
-                            <p><strong class="text-green-400">Exponential Growth:</strong> The model confirmed that the
-                                infection rate was significantly greater than the recovery rate, leading to rapid
-                                spread.</p>
-                        </div>
-                    </div>
-                    <div>
-                        <h4 class="font-semibold text-lg mb-3 text-slate-100">SIR Model Explained</h4>
-                        <ul class="space-y-3">
-                            <li class="flex items-center gap-3"><span class="font-semibold text-white">S
-                                    (Susceptible):</span> The number of individuals at risk of being infected.</li>
-                            <li class="flex items-center gap-3"><span class="font-semibold text-white">I
-                                    (Infectious):</span> The number of individuals capable of spreading the disease.
-                            </li>
-                            <li class="flex items-center gap-3"><span class="font-semibold text-white">R
-                                    (Recovered):</span> The number of individuals who have recovered or are deceased,
-                                and are now immune.</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div>
-                    <h4 class="font-semibold text-lg mb-2 text-slate-100">Conclusion</h4>
-                    <p class="text-slate-300">The analysis provided crucial insights into the potential scale of the
-                        outbreak in Bangladesh. It highlighted the importance of public health interventions like social
-                        distancing and quarantine measures to reduce the infection rate (β) and increase the recovery
-                        rate (γ), thereby flattening the curve.</p>
-                </div>
-
-                <div class="text-center pt-6">
-                    <a href="https://www.frontiersin.org/articles/10.3389/fpubh.2020.559437/full" target="_blank"
-                        rel="noopener noreferrer"
-                        class="bg-green-600 hover:bg-green-500 text-white font-bold py-3 px-8 rounded-full transition-all inline-flex items-center gap-2">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path>
-                            <path d="M14 2v4a2 2 0 0 0 2 2h4"></path>
-                        </svg>
-                        Read Full Paper
-                    </a>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Drip Irrigation Modal -->
-    <div id="drip-modal"
-        class="modal fixed inset-0 z-30 flex items-center justify-center p-4 bg-black bg-opacity-70 opacity-0 pointer-events-none">
-        <div class="modal-content glass-effect w-full max-w-3xl max-h-[90vh] rounded-3xl p-8 overflow-y-auto">
-            <div class="flex justify-between items-center mb-6">
-                <h3 class="text-2xl font-bold text-green-300">Low-Head Drip Irrigation Evaluation</h3>
-                <button class="close-modal-btn p-2 rounded-full hover:bg-white/20">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <line x1="18" y1="6" x2="6" y2="18"></line>
-                        <line x1="6" y1="6" x2="18" y2="18"></line>
-                    </svg>
-                </button>
-            </div>
-
-            <div class="space-y-8">
-                <div>
-                    <h4 class="font-semibold text-lg mb-2 text-slate-100">Study Purpose</h4>
-                    <p class="text-slate-300">This research evaluated the technical effectiveness of a low-head drip
-                        irrigation system in a laboratory setting. The study focused on how varying the water supply
-                        head (from 0.91m to 1.83m) impacts water distribution uniformity along a 15.24m drip line, which
-                        is crucial for efficient water use in agriculture.</p>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
-                    <div class="bg-black/20 p-4 rounded-xl border border-white/10">
-                        <h4 class="font-semibold text-lg mb-2 text-slate-100">Performance Metrics</h4>
-                        <div class="space-y-2">
-                            <p><strong class="text-green-400">Emission Uniformity (EU):</strong> Ranged from 33-42%,
-                                indicating poor and inefficient water distribution under the tested conditions.</p>
-                            <p><strong class="text-green-400">Flow Variation (FV):</strong> Ranged from 44-51%, which is
-                                considered unacceptable and highlights significant inconsistency in water flow.</p>
-                        </div>
-                    </div>
-                    <div>
-                        <h4 class="font-semibold text-lg mb-3 text-slate-100">Experimental Setup</h4>
-                        <p class="text-slate-300">A PVC bucket served as the water source, placed on a stand of
-                            adjustable height. Water flowed through a lateral drip pipe with micro-tube emitters, and
-                            catch cans were used to measure the discharge at various points.</p>
-                    </div>
-                </div>
-
-                <div>
-                    <h4 class="font-semibold text-lg mb-2 text-slate-100">Conclusion & Recommendation</h4>
-                    <p class="text-slate-300">The study concluded that the existing low-head system performed poorly,
-                        making it unsuitable for efficient crop irrigation beyond very small plots. It was recommended
-                        that the system be redesigned—specifically the emitter openings and micro-tube diameters—to
-                        achieve an EU above 80% for the system to be considered economical and effective for small-scale
-                        farmers.</p>
-                </div>
-
-                <div class="text-center pt-6">
-                    <!-- NOTE: Update this href to the actual path of your paper PDF or the live URL -->
-                    <a href="Drip_Irrigation_Paper.pdf" target="_blank" rel="noopener noreferrer"
-                        class="bg-green-600 hover:bg-green-500 text-white font-bold py-3 px-8 rounded-full transition-all inline-flex items-center gap-2">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path>
-                            <path d="M14 2v4a2 2 0 0 0 2 2h4"></path>
-                        </svg>
-                        Read Full Paper
-                    </a>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <script>
-        // Mobile menu toggle
-        const mobileMenuButton = document.getElementById('mobile-menu-button');
-        const mobileMenu = document.getElementById('mobile-menu');
-        mobileMenuButton.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-        });
-
-        // Smooth scrolling for navigation links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const targetElement = document.querySelector(this.getAttribute('href'));
-                if (targetElement) {
-                    targetElement.scrollIntoView({
-                        behavior: 'smooth'
-                    });
-                }
-                // Close mobile menu on link click
-                if (!mobileMenu.classList.contains('hidden')) {
-                    mobileMenu.classList.add('hidden');
-                }
-            });
-        });
-
-        // Scroll animation observer
-        const revealElements = document.querySelectorAll('.reveal');
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
-            });
-        }, {
-            threshold: 0.1
-        });
-
-        revealElements.forEach(el => {
-            observer.observe(el);
-        });
-
-        // --- Generic Modal Logic ---
-        const openModal = (modal) => {
-            if (modal == null) return;
-            modal.classList.add('modal-active');
-            document.body.style.overflow = 'hidden';
-        };
-
-        const closeModal = (modal) => {
-            if (modal == null) return;
-            modal.classList.remove('modal-active');
-            document.body.style.overflow = '';
-        };
-
-        // Irrigation Modal
-        const irrigationModal = document.getElementById('project-modal');
-        const openIrrigationModalTriggers = [
-            document.getElementById('thesis-project'),
-            document.getElementById('publication-project')
-        ];
-        openIrrigationModalTriggers.forEach(trigger => {
-            if (trigger) trigger.addEventListener('click', () => openModal(irrigationModal));
-        });
-
-        // Silage Machine Modal
-        const silageModal = document.getElementById('silage-modal');
-        const openSilageModalTrigger = document.getElementById('silage-project');
-        if (openSilageModalTrigger) {
-            openSilageModalTrigger.addEventListener('click', () => openModal(silageModal));
-        }
-
-        // COVID-19 Modal
-        const covidModal = document.getElementById('covid-modal');
-        const openCovidModalTrigger = document.getElementById('covid-publication');
-        if (openCovidModalTrigger) {
-            openCovidModalTrigger.addEventListener('click', () => openModal(covidModal));
-        }
-
-        // Drip Irrigation Modal
-        const dripModal = document.getElementById('drip-modal');
-        const openDripModalTrigger = document.getElementById('drip-publication');
-        if (openDripModalTrigger) {
-            openDripModalTrigger.addEventListener('click', () => openModal(dripModal));
-        }
-
-
-        // Close button and background click logic for all modals
-        document.querySelectorAll('.modal').forEach(modal => {
-            const closeModalBtn = modal.querySelector('.close-modal-btn');
-            if (closeModalBtn) {
-                closeModalBtn.addEventListener('click', () => closeModal(modal));
-            }
-            modal.addEventListener('click', (e) => {
-                if (e.target === modal) {
-                    closeModal(modal);
-                }
-            });
-        });
-
-    </script>
-
+  <script src="assets/js/main.js" defer></script>
 </body>
-
 </html>
