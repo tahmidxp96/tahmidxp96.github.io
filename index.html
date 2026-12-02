@@ -106,15 +106,6 @@
         <svg class="layer layer--far" data-depth="0.16" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice">
           <path fill="#4A5338" opacity=".85" d="M0 590 C 140 545 260 520 400 548 S 640 600 800 560 S 1080 500 1220 530 S 1380 570 1440 556 V900 H0Z"/>
         </svg>
-        <div class="layer layer--title" data-depth="0.38">
-          <div class="hero__title-wrap">
-            <p class="hero__eyebrow mono"><span class="dot"></span>Agricultural Engineer · Bangladesh</p>
-            <h1 class="hero__title">
-              <span class="line"><span>Tahmid</span></span>
-              <span class="line line--indent"><span><em>Hassan</em> Khan</span></span>
-            </h1>
-          </div>
-        </div>
         <svg class="layer layer--mid" data-depth="0.5" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice">
           <path fill="#2B3424" d="M0 660 C 180 620 330 628 500 650 S 820 640 980 618 S 1280 640 1440 628 V900 H0Z"/>
           <g fill="#1F281B">
@@ -134,6 +125,15 @@
           <path fill="#0E1611" d="M0 852 C 260 838 520 846 780 856 S 1240 840 1440 836 V900 H0Z"/>
           <g data-grass></g>
         </svg>
+        <div class="layer layer--title" data-depth="0.38">
+          <div class="hero__title-wrap">
+            <p class="hero__eyebrow mono"><span class="dot"></span>Agricultural Engineer · Bangladesh</p>
+            <h1 class="hero__title">
+              <span class="line"><span>Tahmid</span></span>
+              <span class="line line--indent"><span><em>Hassan</em> Khan</span></span>
+            </h1>
+          </div>
+        </div>
       </div>
 
       <div class="hero__meta">
@@ -337,6 +337,53 @@
             </li>
           </ol>
         </div>
+
+        <div class="evo" id="evolution" data-evo>
+          <div class="evo__head">
+            <span class="mono evo__kicker">Evolution · 2021 to 2026</span>
+            <h3 class="evo__title" data-split>From one paddy to a <em>digital twin.</em></h3>
+            <p class="evo__lede" data-reveal>The solar-powered controller was the first version. Five years on, the same idea runs as a four-sensor Safe AWD controller that you can test across a whole season in your browser.</p>
+          </div>
+
+          <div class="evo__body">
+          <div class="evo__track" aria-hidden="true"><span class="evo__fill"></span></div>
+          <ol class="evo__stages">
+            <li class="evo__stage">
+              <span class="evo__dot"></span>
+              <span class="mono evo__year">2021</span>
+              <h4>Solar prototype</h4>
+              <p>ESP8266/ESP32 nodes on ESP-NOW open valves at soil-moisture thresholds, run on solar power and report to Blynk. Field-tested in a rice paddy at BINA.</p>
+            </li>
+            <li class="evo__stage">
+              <span class="evo__dot"></span>
+              <span class="mono evo__year">2021</span>
+              <h4>Sensor calibration</h4>
+              <p>Ultrasonic water-level sensors checked against a meter scale in the BINA lysimeter: <b>96.5%</b> mean accuracy, RMSE <b>0.15 cm</b>.</p>
+            </li>
+            <li class="evo__stage">
+              <span class="evo__dot"></span>
+              <span class="mono evo__year">2024 – 25</span>
+              <h4>Thesis &amp; poster</h4>
+              <p>The system became my BSc thesis at BAU and a first-author poster at the 1st ICAMBE conference in Mymensingh.</p>
+            </li>
+            <li class="evo__stage">
+              <span class="evo__dot"></span>
+              <span class="mono evo__year">2026</span>
+              <h4>AWD digital twin</h4>
+              <p>Four sensors, a consensus filter and a stage-aware state machine, simulated over a 157-day BRRI dhan29 season on ERA5 weather.</p>
+              <a class="evo__link" href="https://tahmidxp96.github.io/automated-irrigation-simulator/" target="_blank" rel="noopener" data-sound data-cursor="Launch">Run the simulator <span aria-hidden="true">↗</span></a>
+            </li>
+          </ol>
+          </div>
+
+          <div class="evo__compare" data-reveal>
+            <div class="evo__row evo__row--head mono"><span></span><span>2021 prototype</span><span>2026 simulator</span></div>
+            <div class="evo__row"><span class="mono">Sensing</span><span>Soil-moisture probes</span><span>Four ultrasonic sensors over field-water tubes</span></div>
+            <div class="evo__row"><span class="mono">Decisions</span><span>Fixed moisture thresholds</span><span>Consensus filter that rejects faulty readings, plus Safe AWD stage rules</span></div>
+            <div class="evo__row"><span class="mono">Evidence</span><span>One installation in a working paddy</span><span>Full-season runs on real weather, with an 18-run sensitivity study</span></div>
+            <div class="evo__row"><span class="mono">Result</span><span>Less water and labour seen in the field</span><span>5.3% less water and 6.1% less pump energy than continuous flooding (simulated)</span></div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -398,6 +445,7 @@
             <div class="proj__links">
               <a class="btn btn--solid" href="https://tahmidxp96.github.io/automated-irrigation-simulator/" target="_blank" rel="noopener" data-sound data-cursor="Launch">Run the simulator <span aria-hidden="true">↗</span></a>
               <a class="btn" href="https://github.com/tahmidxp96/automated-irrigation-simulator" target="_blank" rel="noopener" data-sound data-cursor="Code">Source <span aria-hidden="true">↗</span></a>
+              <a class="btn" href="#evolution" data-sound>How it evolved <span aria-hidden="true">↑</span></a>
             </div>
           </div>
         </article>
