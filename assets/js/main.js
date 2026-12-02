@@ -887,10 +887,50 @@
     const bar = $("[data-tenure-bat-bar]"); if (bar) bar.style.setProperty("--w", String(bat));
   }
 
+
+  /* ------------------------------------------------------------------
+     Back to where you were: after an in-page jump, a round arrow button
+     returns to the spot the link was clicked from, then disappears
+     ------------------------------------------------------------------ */
+  function initBackTo() {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "backto";
+    btn.setAttribute("aria-label", "Back to where you were");
+    btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>';
+    body.appendChild(btn);
+    let from = null, armed = 0;
+    const hide = () => { from = null; btn.classList.remove("is-on"); };
+    const show = () => {
+      if (from === null) return;
+      if (Math.abs(scrollY - from) < 200) { hide(); return; }
+      btn.classList.toggle("is-down", from > scrollY);
+      btn.classList.add("is-on");
+    };
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest('a[href^="#"]');
+      if (!a || a.getAttribute("href").length < 2) return;
+      if (a.closest(".nav, .menu, .skip") || a.classList.contains("hero__scroll")) return;
+      from = scrollY;
+      btn.classList.remove("is-on");
+      clearTimeout(armed);
+      armed = setTimeout(show, 1100);
+    }, true);
+    btn.addEventListener("click", () => {
+      if (from === null) return;
+      const y = from;
+      hide();
+      window.scrollTo({ top: y, behavior: reduced ? "auto" : "smooth" });
+    });
+    // reaching the old spot by hand also retires the button
+    addEventListener("scroll", () => { if (from !== null && btn.classList.contains("is-on") && Math.abs(scrollY - from) < 120) hide(); }, { passive: true });
+  }
+
   /* ------------------------------------------------------------------ */
   buildScene();
   splitWords();
   initClock();
+  initBackTo();
   initTenure();
   initNav();
   initCursor();

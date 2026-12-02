@@ -1440,3 +1440,11 @@ button.btn { font: inherit; font-size: 14.5px; cursor: pointer; }
   .cp-hud text:nth-of-type(2), .cp-step text { display: none; }
   .cp-sub { font-size: 11px !important; }
 }
+
+/* ---------- Back to where you were ---------- */
+.backto { position: fixed; right: clamp(16px, 3vw, 32px); bottom: clamp(16px, 3vw, 32px); z-index: 240; width: 52px; height: 52px; border-radius: 50%; border: 1px solid rgba(216, 242, 107, .55); background: rgba(14, 22, 17, .78); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: var(--shoot); display: grid; place-items: center; cursor: pointer; opacity: 0; visibility: hidden; transform: translateY(14px) scale(.85); transition: opacity .35s var(--ease), transform .45s var(--ease), visibility 0s linear .45s, background-color .3s, color .3s; box-shadow: 0 10px 30px rgba(0, 0, 0, .35); }
+.backto.is-on { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.backto:hover { background: var(--shoot); color: var(--ink); }
+.backto svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .35s var(--ease); }
+.backto.is-down svg { transform: rotate(180deg); }
+.backto:focus-visible { outline: 2px solid var(--shoot); outline-offset: 3px; }
