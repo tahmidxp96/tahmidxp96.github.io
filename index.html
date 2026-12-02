@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@500&display=swap&text=%E0%A6%B6%E0%A6%AC%E0%A7%8D%E0%A6%A6%20%E0%A6%AD%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%E0%A6%BE%E0%A6%B0" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=202612020732">
+  <link rel="stylesheet" href="assets/css/style.css?v=202612020746">
 </head>
 <body>
   <!-- Preloader -->
@@ -661,33 +661,75 @@
           </div>
 
           <div class="award__grid">
-            <div class="award__impact">
-              <span class="mono award__sub">Why it matters</span>
-              <ol class="impact">
-                <li>
-                  <span class="impact__n mono">01</span>
-                  <h4>Fodder through the lean months</h4>
-                  <p>Silage keeps green fodder fresh for months, so smallholder dairy and cattle farmers can keep feeding their animals when grass runs short in the dry season and during floods.</p>
-                </li>
-                <li>
-                  <span class="impact__n mono">02</span>
-                  <h4>One machine instead of many steps</h4>
-                  <p>Making silage by hand means separate jobs, from chopping the crop to mixing and packing it airtight. The idea brings them into a single machine, saving labour and time.</p>
-                </li>
-                <li>
-                  <span class="impact__n mono">03</span>
-                  <h4>Sized for small farms</h4>
-                  <p>It follows the appropriate-scale mechanization that ASMIH promotes: affordable, locally serviceable equipment rather than large imported machinery.</p>
-                </li>
-              </ol>
-            </div>
+            <figure class="silage" data-reveal aria-labelledby="silage-cap">
+              <span class="mono award__sub">The machine · side view</span>
+              <svg class="silage__svg" viewBox="0 0 560 330" role="img" aria-label="Side view of the All-in-one Silage Machine: a chopping hopper, a mixing drum, a compressing and packaging unit with an output tray, and a power source driving them with belts.">
+                <defs>
+                  <pattern id="drumStripes" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="#F7F3EA"/><line x1="0" y1="0" x2="0" y2="7" stroke="#0E1611" stroke-opacity=".28" stroke-width="1.4"/></pattern>
+                  <clipPath id="drumClip"><circle cx="300" cy="128" r="66"/></clipPath>
+                </defs>
+                <line class="sv-ground" x1="20" y1="296" x2="540" y2="296"/>
+                <!-- grass falling into the hopper -->
+                <g class="sv-feed">
+                  <path d="M92 18 l6 14"/><path d="M110 8 l-4 16"/><path d="M126 20 l5 12"/><path d="M100 0 l3 13"/>
+                </g>
+                <!-- compressing + packaging unit -->
+                <path class="sv-unit" d="M168 182 L262 160 L262 296 L168 296 Z"/>
+                <path class="sv-unit" d="M262 222 L338 222 L338 262 L520 262 L520 276 L262 276 Z"/>
+                <rect class="sv-stop" x="516" y="236" width="8" height="40" rx="2"/>
+                <g class="sv-bags"><rect class="sv-bag" x="344" y="240" width="30" height="22" rx="6"/><rect class="sv-bag sv-bag--2" x="344" y="240" width="30" height="22" rx="6"/></g>
+                <!-- mixing drum -->
+                <circle class="sv-drum" cx="300" cy="128" r="66"/>
+                <g clip-path="url(#drumClip)"><rect class="sv-drum-fill" x="234" y="62" width="132" height="132" fill="url(#drumStripes)"/></g>
+                <circle class="sv-drum-rim" cx="300" cy="128" r="66"/>
+                <g class="sv-paddle"><line x1="300" y1="78" x2="300" y2="178"/><line x1="250" y1="128" x2="350" y2="128"/></g>
+                <circle class="sv-hub" cx="300" cy="128" r="15"/>
+                <rect class="sv-inlet" x="288" y="52" width="24" height="12" rx="2"/>
+                <path class="sv-drop" d="M300 30 c-4 6 -5 9 -5 11 a5 5 0 0 0 10 0 c0 -2 -1 -5 -5 -11z"/>
+                <!-- chopping hopper -->
+                <path class="sv-hopper" d="M58 74 L150 40 L176 84 L150 92 L150 206 L112 206 L96 112 Z"/>
+                <g class="sv-blade" style="transform-origin:132px 176px">
+                  <circle cx="132" cy="176" r="22"/>
+                  <path d="M132 176 L132 156 M132 176 L149 186 M132 176 L115 186"/>
+                </g>
+                <!-- power source -->
+                <g class="sv-power" style="transform-origin:150px 252px">
+                  <circle cx="150" cy="252" r="22"/>
+                  <path d="M150 234 v36 M132 252 h36"/>
+                </g>
+                <circle class="sv-hub sv-hub--sm" cx="150" cy="252" r="6"/>
+                <!-- belts -->
+                <path class="sv-belt" d="M150 230 L132 154 M172 252 L154 176"/>
+                <path class="sv-belt" d="M132 154 L300 113 M150 274 L300 143"/>
+                <!-- labels -->
+                <g class="sv-label"><path d="M96 70 L60 48 L36 48"/><text x="36" y="40">Chopping</text></g>
+                <g class="sv-label"><path d="M312 58 L360 30 L408 30"/><text x="364" y="22">Mixing · molasses in</text></g>
+                <g class="sv-label"><path d="M420 262 L440 214 L470 214"/><text x="404" y="196">Compressing</text><text x="404" y="208">&amp; packaging</text></g>
+                <g class="sv-label"><path d="M128 262 L84 296 L84 316"/><text x="22" y="326">Power source</text></g>
+              </svg>
+              <figcaption id="silage-cap" class="silage__cap">Redrawn from the design in our poster: one frame that chops, mixes, compresses and bags the silage, run from a single power source.</figcaption>
+            </figure>
             <dl class="award__facts">
               <div><dt class="mono">Team</dt><dd>Silage Savvy, a three-person team from Bangladesh Agricultural University</dd></div>
               <div><dt class="mono">Idea</dt><dd>All-in-one Silage Machine</dd></div>
               <div><dt class="mono">Result</dt><dd>Top three ideas, May 2023</dd></div>
+              <div><dt class="mono">Mentor</dt><dd>Dr. Md. Rostom Ali, Professor, Department of Farm Power and Machinery, BAU</dd></div>
+              <div><dt class="mono">Support</dt><dd>Feed the Future Innovation Lab for Sustainable Intensification, through USAID and the University of Illinois Urbana-Champaign</dd></div>
               <div><dt class="mono">Organiser</dt><dd>SAIYN, under ASMIH-Bangladesh Phase II at the Department of Farm Power and Machinery, BAU</dd></div>
               <div><dt class="mono">Advisor</dt><dd>Appropriate Scale Mechanization Consortium, University of Illinois Urbana-Champaign</dd></div>
             </dl>
+          </div>
+
+          <div class="flow" data-reveal>
+            <span class="mono award__sub">How it works · one pass, six steps</span>
+            <ol class="flow__steps">
+              <li style="--i:0"><span class="mono">01</span><b>Grain &amp; grass in</b><small>Crop is loaded into the hopper</small></li>
+              <li style="--i:1"><span class="mono">02</span><b>Chopping</b><small>Sliced into short, even pieces</small></li>
+              <li style="--i:2" class="flow__mix"><span class="mono">03</span><b>Mixing</b><small>Molasses added in the drum</small><em class="flow__molasses mono">+ molasses</em></li>
+              <li style="--i:3"><span class="mono">04</span><b>Compressing</b><small>Pressed to push the air out</small></li>
+              <li style="--i:4"><span class="mono">05</span><b>Packaging</b><small>Sealed in airtight bags</small></li>
+              <li style="--i:5"><span class="mono">06</span><b>Output</b><small>Bags stored cool and dry to ferment</small></li>
+            </ol>
           </div>
 
           <div class="sponsors" data-reveal>
@@ -698,19 +740,19 @@
             <div class="sponsors__rail" data-sponsors>
               <ul class="sponsors__set" aria-label="Sponsors of the SAIYN Idea Competition">
                 <li class="spm"><img src="assets/logos/illinois.png" alt="University of Illinois" width="199" height="48" loading="lazy" decoding="async"></li>
-                <li class="spm spm--type spm--usaid"><span class="spm__type" role="img" aria-label="USAID"><b>USAID</b><span>Feed the Future</span></span></li>
+                <li class="spm"><img src="assets/logos/usaid.png" alt="USAID, from the American people" width="296" height="94" loading="lazy" decoding="async"></li>
                 <li class="spm"><img src="assets/logos/aci-motors.png" alt="ACI Motors" width="172" height="53" loading="lazy" decoding="async"></li>
-                <li class="spm spm--type spm--ksu"><span class="spm__type" role="img" aria-label="Kansas State University"><b>Kansas State</b><span>University</span></span></li>
+                <li class="spm"><img src="assets/logos/kstate.png" alt="Kansas State University" width="664" height="160" loading="lazy" decoding="async"></li>
                 <li class="spm"><img src="assets/logos/saiyn.png" alt="SAIYN, Smart Agro-Technology Innovation Youth Network" width="479" height="160" loading="lazy" decoding="async"></li>
-                <li class="spm spm--type spm--bari"><span class="spm__type" role="img" aria-label="Bangladesh Agricultural Research Institute"><b>BARI</b><span>Bangladesh Agricultural Research Institute</span></span></li>
+                <li class="spm spm--tall"><img src="assets/logos/bari.png" alt="Bangladesh Agricultural Research Institute (BARI)" width="136" height="160" loading="lazy" decoding="async"></li>
               </ul>
               <ul class="sponsors__set" aria-hidden="true">
                 <li class="spm"><img src="assets/logos/illinois.png" alt="" width="199" height="48" loading="lazy" decoding="async"></li>
-                <li class="spm spm--type spm--usaid"><span class="spm__type"><b>USAID</b><span>Feed the Future</span></span></li>
+                <li class="spm"><img src="assets/logos/usaid.png" alt="" width="296" height="94" loading="lazy" decoding="async"></li>
                 <li class="spm"><img src="assets/logos/aci-motors.png" alt="" width="172" height="53" loading="lazy" decoding="async"></li>
-                <li class="spm spm--type spm--ksu"><span class="spm__type"><b>Kansas State</b><span>University</span></span></li>
+                <li class="spm"><img src="assets/logos/kstate.png" alt="" width="664" height="160" loading="lazy" decoding="async"></li>
                 <li class="spm"><img src="assets/logos/saiyn.png" alt="" width="479" height="160" loading="lazy" decoding="async"></li>
-                <li class="spm spm--type spm--bari"><span class="spm__type"><b>BARI</b><span>Bangladesh Agricultural Research Institute</span></span></li>
+                <li class="spm spm--tall"><img src="assets/logos/bari.png" alt="" width="136" height="160" loading="lazy" decoding="async"></li>
               </ul>
             </div>
           </div>
@@ -815,6 +857,6 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=202612020732" defer></script>
+  <script src="assets/js/main.js?v=202612020746" defer></script>
 </body>
 </html>
