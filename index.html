@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@500&display=swap&text=%20%E0%A6%85%E0%A6%86%E0%A6%87%E0%A6%89%E0%A6%8F%E0%A6%95%E0%A6%96%E0%A6%97%E0%A6%98%E0%A6%9A%E0%A6%9B%E0%A6%9C%E0%A6%9D%E0%A6%9E%E0%A6%9F%E0%A6%A0%E0%A6%A1%E0%A6%A2%E0%A6%A4%E0%A6%A5%E0%A6%A6%E0%A6%A7%E0%A6%A8%E0%A6%AA%E0%A6%AB%E0%A6%AC%E0%A6%AD%E0%A6%AE%E0%A6%AF%E0%A6%B0%E0%A6%B2%E0%A6%B6%E0%A6%B7%E0%A6%B8%E0%A6%B9%E0%A6%BE%E0%A6%BF%E0%A7%8D" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=202612021430">
+  <link rel="stylesheet" href="assets/css/style.css?v=202612021448">
 </head>
 <body>
   <!-- Custom cursor (fine pointers only) -->
@@ -161,25 +161,35 @@
             <p>Boro rice takes most of the irrigation water in Bangladesh, and fields are usually kept flooded rather than watered by measurement. My BSc thesis at Bangladesh Agricultural University tackled the hardware side: an ESP32 controller that reads the water level with four ultrasonic sensors and runs the pump only below a set height, tested in a lysimeter at BINA.</p>
             <p>Since then I have worked on the two questions the rig raised. Can a controller follow Safe AWD rules over a full Boro season, and what does it save? And can public weather data predict district rice yields well enough to plan with? Both are open source below, with the limits stated plainly. Both controllers so far follow fixed rules, and fixed rules struggle when the weather shifts or when yield and water pull in opposite directions. That is the problem I want to work on next. Since 2024 I have also worked in leaf quality and compliance at BAT Bangladesh, which taught me how field data is collected and checked at scale.</p>
           </div>
-          <dl class="stats">
-            <div class="stat" data-reveal>
-              <dt class="mono">Sensor accuracy, lysimeter test</dt>
-              <dd>96.4<sup>%</sup></dd>
+          <div class="tenure" data-reveal>
+            <span class="mono tenure__kicker">Since October 2021</span>
+            <p class="tenure__big"><span data-tenure-total>5</span><small>yrs</small></p>
+            <p class="tenure__sub">in irrigation research and the agri industry, without a gap.</p>
+            <div class="tenure__bar" aria-hidden="true">
+              <span class="tenure__seg tenure__seg--bina" style="--w:34"></span><span class="tenure__seg tenure__seg--bat" data-tenure-bat-bar style="--w:28"></span>
             </div>
-            <div class="stat" data-reveal>
-              <dt class="mono">Publications &amp; posters</dt>
-              <dd>3</dd>
-            </div>
-            <div class="stat" data-reveal>
-              <dt class="mono">Years of field research, BINA</dt>
-              <dd>3</dd>
-            </div>
-            <div class="stat" data-reveal>
-              <dt class="mono">IELTS overall band</dt>
-              <dd>7.0</dd>
-            </div>
-          </dl>
+            <div class="tenure__ticks mono" aria-hidden="true"><span>2021</span><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span></div>
+            <dl class="tenure__roles">
+              <div class="tenure__role tenure__role--bina">
+                <dt><a href="#experience">BINA</a></dt>
+                <dd><b>2 yrs 10 mos</b> of irrigation research. Built and field-tested my thesis rig in a lysimeter.</dd>
+                <dd class="mono">Oct 2021 to Aug 2024</dd>
+              </div>
+              <div class="tenure__role tenure__role--bat">
+                <dt><a href="#experience">BAT Bangladesh</a></dt>
+                <dd><b data-tenure-bat>2 yrs 4 mos</b> in leaf quality and compliance, across two roles.</dd>
+                <dd class="mono">Aug 2024 to now</dd>
+              </div>
+            </dl>
+          </div>
         </div>
+
+        <ul class="wins" data-reveal aria-label="Highlights">
+          <li><a class="win" href="#awards"><span class="win__big">Top 3</span><b class="win__t">SAIYN Idea Competition 2023</b><span class="win__d">All-in-one Silage Machine. Backed by USAID, UIUC and Kansas State.</span></a></li>
+          <li><a class="win" href="#research"><span class="win__big">1st author</span><b class="win__t">ICAMBE 2025 poster</b><span class="win__d">Automated irrigation for rice fields, at the first international conference on agricultural machinery at BAU.</span></a></li>
+          <li><a class="win" href="#research"><span class="win__big">2 journals</span><b class="win__t">Co-authored articles</b><span class="win__d"><i>Frontiers in Public Health</i> (2020) and <i>Global Research in Environment and Sustainability</i> (2024).</span></a></li>
+          <li><a class="win" href="#work"><span class="win__big">96.4%</span><b class="win__t">Sensor accuracy</b><span class="win__d">My BINA-funded thesis rig, checked against a meter scale in a lysimeter.</span></a></li>
+        </ul>
 
         <div class="path" data-reveal>
           <p class="path__spine"><span class="mono">The thread</span>Everything here comes back to one question: how far can you trust a measurement from the field before you act on it? I asked it of a sensor in my thesis, of a whole season in the simulator, of public weather data in CropPred, and every working day at BAT. Next I want to ask it of a controller that learns.</p>
@@ -495,14 +505,117 @@
         </div>
 
         <article class="proj proj--flip proj--awd" id="awd" data-reveal>
-          <div class="proj__visual proj__visual--tubes" aria-hidden="true">
-            <div class="tubes">
-              <div class="tube"><i></i><span class="mono">T1</span></div>
-              <div class="tube"><i></i><span class="mono">T2</span></div>
-              <div class="tube"><i></i><span class="mono">T3</span></div>
-              <div class="tube"><i></i><span class="mono">T4</span></div>
-            </div>
-            <span class="proj__badge mono">Consensus · AWD</span>
+          <div class="proj__visual proj__visual--awd" aria-hidden="true">
+            <svg class="awd" viewBox="0 0 500 400" data-awd>
+      <defs>
+        <linearGradient id="awdSoil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B2F22"/><stop offset="1" stop-color="#1F1913"/></linearGradient>
+        <linearGradient id="awdWater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6FA7A0" stop-opacity=".75"/><stop offset="1" stop-color="#6FA7A0" stop-opacity=".35"/></linearGradient>
+        <pattern id="awdGrain" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r=".8" fill="#5B4A33"/><circle cx="7" cy="7" r=".6" fill="#4A3C29"/></pattern>
+        <clipPath id="awdSoilClip"><rect x="20" y="240" width="460" height="114"/></clipPath>
+      </defs>
+      <g class="awd-hud">
+        <text x="20" y="26"><tspan class="awd-k">DAY</tspan> <tspan data-day>001</tspan><tspan class="awd-k"> / 157</tspan></text>
+        <text x="20" y="42" class="awd-stage" data-stage>Establishment · shallow flood</text>
+        <text x="480" y="26" text-anchor="end"><tspan class="awd-k">LEVEL</tspan> <tspan data-level>+3.0</tspan><tspan class="awd-k"> cm</tspan></text>
+        <text x="480" y="42" text-anchor="end" data-cons>Consensus 4/4</text>
+      </g>
+      <g class="awd-sky">
+        <g class="awd-sun" data-sun><circle r="9"/><g class="awd-rays"><line x1="0" y1="-13" x2="0" y2="-17" transform="rotate(0)"/><line x1="0" y1="-13" x2="0" y2="-17" transform="rotate(45)"/><line x1="0" y1="-13" x2="0" y2="-17" transform="rotate(90)"/><line x1="0" y1="-13" x2="0" y2="-17" transform="rotate(135)"/><line x1="0" y1="-13" x2="0" y2="-17" transform="rotate(180)"/><line x1="0" y1="-13" x2="0" y2="-17" transform="rotate(225)"/><line x1="0" y1="-13" x2="0" y2="-17" transform="rotate(270)"/><line x1="0" y1="-13" x2="0" y2="-17" transform="rotate(315)"/></g></g>
+        <g class="awd-cloud" data-cloud><path d="M0 0 h46 a10 10 0 0 0 -6 -18 a14 14 0 0 0 -26 -4 a10 10 0 0 0 -14 22z"/><g class="awd-rain"><line x1="6" y1="6" x2="2" y2="16" style="--d:0.00s"/><line x1="14" y1="6" x2="10" y2="16" style="--d:0.13s"/><line x1="22" y1="6" x2="18" y2="16" style="--d:0.26s"/><line x1="30" y1="6" x2="26" y2="16" style="--d:0.39s"/><line x1="38" y1="6" x2="34" y2="16" style="--d:0.52s"/><line x1="46" y1="6" x2="42" y2="16" style="--d:0.65s"/></g></g>
+      </g>
+      <path class="awd-link" data-link d="M95 156 Q273.5 40 452 74"/><path class="awd-link" data-link d="M180 156 Q316.0 46 452 74"/><path class="awd-link" data-link d="M265 156 Q358.5 52 452 74"/><path class="awd-link" data-link d="M350 156 Q401.0 58 452 74"/>
+      <g class="awd-gw">
+        <line class="awd-post" x1="452" y1="80" x2="452" y2="218"/>
+        <rect class="awd-box awd-box--gw" x="436" y="74" width="32" height="22" rx="4"/>
+        <line class="awd-ant" x1="462" y1="74" x2="466" y2="58"/>
+        <circle class="awd-led awd-led--gw" data-gwled cx="444" cy="86" r="2"/>
+        <text class="awd-tag" x="452" y="112" text-anchor="middle">ESP32</text>
+      </g>
+      <g clip-path="url(#awdSoilClip)">
+        <rect x="20" y="240" width="460" height="140" fill="url(#awdSoil)"/>
+        <rect x="20" y="240" width="460" height="140" fill="url(#awdGrain)"/>
+        <rect class="awd-sat" data-sat x="20" y="240" width="460" height="140"/>
+      </g>
+      <line class="awd-thr" x1="20" x2="480" y1="315" y2="315"/>
+      <text class="awd-thr-l" x="476" y="311" text-anchor="end">−15 cm · re-flood</text>
+      <rect class="awd-pond" data-pond x="20" y="240" width="400" height="0"/>
+      <line class="awd-ripple" data-ripple x1="20" x2="420" y1="240" y2="240"/>
+      <line class="awd-surface" x1="20" x2="480" y1="240" y2="240"/>
+      <g class="awd-rice" data-rice transform="translate(64 240) scale(.5)"><path d="M-6 0 Q-10.2 -25.3 -20 -46"/><path d="M-3 0 Q-5.4 -31.900000000000002 -11 -58"/><path d="M0 0 Q0.6 -35.2 2 -64"/><path d="M3 0 Q6.0 -30.800000000000004 13 -56"/><path d="M6 0 Q10.8 -24.200000000000003 22 -44"/><path d="M-1 0 Q-6.3999999999999995 -27.500000000000004 -19 -50"/><path d="M2 0 Q8.0 -26.400000000000002 22 -48"/><path class="awd-pan" d="M-3 -56 q-6 6 -9.600000000000001 16"/><path class="awd-pan" d="M1 -62 q5 6 8.0 16"/><path class="awd-pan" d="M4 -54 q8 6 12.8 16"/></g><g class="awd-rice" data-rice transform="translate(137 240) scale(.5)"><path d="M-6 0 Q-10.2 -25.3 -20 -46"/><path d="M-3 0 Q-5.4 -31.900000000000002 -11 -58"/><path d="M0 0 Q0.6 -35.2 2 -64"/><path d="M3 0 Q6.0 -30.800000000000004 13 -56"/><path d="M6 0 Q10.8 -24.200000000000003 22 -44"/><path d="M-1 0 Q-6.3999999999999995 -27.500000000000004 -19 -50"/><path d="M2 0 Q8.0 -26.400000000000002 22 -48"/><path class="awd-pan" d="M-3 -56 q-6 6 -9.600000000000001 16"/><path class="awd-pan" d="M1 -62 q5 6 8.0 16"/><path class="awd-pan" d="M4 -54 q8 6 12.8 16"/></g><g class="awd-rice" data-rice transform="translate(222 240) scale(.5)"><path d="M-6 0 Q-10.2 -25.3 -20 -46"/><path d="M-3 0 Q-5.4 -31.900000000000002 -11 -58"/><path d="M0 0 Q0.6 -35.2 2 -64"/><path d="M3 0 Q6.0 -30.800000000000004 13 -56"/><path d="M6 0 Q10.8 -24.200000000000003 22 -44"/><path d="M-1 0 Q-6.3999999999999995 -27.500000000000004 -19 -50"/><path d="M2 0 Q8.0 -26.400000000000002 22 -48"/><path class="awd-pan" d="M-3 -56 q-6 6 -9.600000000000001 16"/><path class="awd-pan" d="M1 -62 q5 6 8.0 16"/><path class="awd-pan" d="M4 -54 q8 6 12.8 16"/></g><g class="awd-rice" data-rice transform="translate(307 240) scale(.5)"><path d="M-6 0 Q-10.2 -25.3 -20 -46"/><path d="M-3 0 Q-5.4 -31.900000000000002 -11 -58"/><path d="M0 0 Q0.6 -35.2 2 -64"/><path d="M3 0 Q6.0 -30.800000000000004 13 -56"/><path d="M6 0 Q10.8 -24.200000000000003 22 -44"/><path d="M-1 0 Q-6.3999999999999995 -27.500000000000004 -19 -50"/><path d="M2 0 Q8.0 -26.400000000000002 22 -48"/><path class="awd-pan" d="M-3 -56 q-6 6 -9.600000000000001 16"/><path class="awd-pan" d="M1 -62 q5 6 8.0 16"/><path class="awd-pan" d="M4 -54 q8 6 12.8 16"/></g><g class="awd-rice" data-rice transform="translate(394 240) scale(.5)"><path d="M-6 0 Q-10.2 -25.3 -20 -46"/><path d="M-3 0 Q-5.4 -31.900000000000002 -11 -58"/><path d="M0 0 Q0.6 -35.2 2 -64"/><path d="M3 0 Q6.0 -30.800000000000004 13 -56"/><path d="M6 0 Q10.8 -24.200000000000003 22 -44"/><path d="M-1 0 Q-6.3999999999999995 -27.500000000000004 -19 -50"/><path d="M2 0 Q8.0 -26.400000000000002 22 -48"/><path class="awd-pan" d="M-3 -56 q-6 6 -9.600000000000001 16"/><path class="awd-pan" d="M1 -62 q5 6 8.0 16"/><path class="awd-pan" d="M4 -54 q8 6 12.8 16"/></g>
+      <g class="awd-node" data-node="0">
+        <line class="awd-post" x1="95" y1="346" x2="95" y2="150"/>
+        <rect class="awd-tube" x="87" y="200" width="16" height="140" rx="3"/>
+        <g class="awd-holes"><circle cx="92" cy="248" r="1.3"/><circle cx="98" cy="260" r="1.3"/><circle cx="92" cy="272" r="1.3"/><circle cx="98" cy="284" r="1.3"/><circle cx="92" cy="296" r="1.3"/><circle cx="98" cy="308" r="1.3"/><circle cx="92" cy="320" r="1.3"/><circle cx="98" cy="332" r="1.3"/><circle cx="92" cy="344" r="1.3"/></g>
+        <rect class="awd-tw" data-tw x="89" y="240" width="12" height="0"/>
+        <line class="awd-beam" data-beam x1="95" y1="194" x2="95" y2="240"/>
+        <rect class="awd-box" x="80" y="174" width="30" height="20" rx="3"/>
+        <circle class="awd-eye" cx="90" cy="195" r="3.2"/><circle class="awd-eye" cx="100" cy="195" r="3.2"/>
+        <circle class="awd-led" data-led cx="105" cy="179" r="2"/>
+        <path class="awd-solar" d="M78 166 L108 158 L112 166 L82 174Z"/>
+        <path class="awd-solar-l" d="M85 172 L89 163 M94 170 L98 161 M103 168 L106 160"/>
+        <text class="awd-tag" x="95" y="356" text-anchor="middle">T1</text>
+        <text class="awd-read" data-read x="95" y="150" text-anchor="middle">+0.0</text>
+      </g><g class="awd-node" data-node="1">
+        <line class="awd-post" x1="180" y1="346" x2="180" y2="150"/>
+        <rect class="awd-tube" x="172" y="200" width="16" height="140" rx="3"/>
+        <g class="awd-holes"><circle cx="177" cy="248" r="1.3"/><circle cx="183" cy="260" r="1.3"/><circle cx="177" cy="272" r="1.3"/><circle cx="183" cy="284" r="1.3"/><circle cx="177" cy="296" r="1.3"/><circle cx="183" cy="308" r="1.3"/><circle cx="177" cy="320" r="1.3"/><circle cx="183" cy="332" r="1.3"/><circle cx="177" cy="344" r="1.3"/></g>
+        <rect class="awd-tw" data-tw x="174" y="240" width="12" height="0"/>
+        <line class="awd-beam" data-beam x1="180" y1="194" x2="180" y2="240"/>
+        <rect class="awd-box" x="165" y="174" width="30" height="20" rx="3"/>
+        <circle class="awd-eye" cx="175" cy="195" r="3.2"/><circle class="awd-eye" cx="185" cy="195" r="3.2"/>
+        <circle class="awd-led" data-led cx="190" cy="179" r="2"/>
+        <path class="awd-solar" d="M163 166 L193 158 L197 166 L167 174Z"/>
+        <path class="awd-solar-l" d="M170 172 L174 163 M179 170 L183 161 M188 168 L191 160"/>
+        <text class="awd-tag" x="180" y="356" text-anchor="middle">T2</text>
+        <text class="awd-read" data-read x="180" y="150" text-anchor="middle">+0.0</text>
+      </g><g class="awd-node" data-node="2">
+        <line class="awd-post" x1="265" y1="346" x2="265" y2="150"/>
+        <rect class="awd-tube" x="257" y="200" width="16" height="140" rx="3"/>
+        <g class="awd-holes"><circle cx="262" cy="248" r="1.3"/><circle cx="268" cy="260" r="1.3"/><circle cx="262" cy="272" r="1.3"/><circle cx="268" cy="284" r="1.3"/><circle cx="262" cy="296" r="1.3"/><circle cx="268" cy="308" r="1.3"/><circle cx="262" cy="320" r="1.3"/><circle cx="268" cy="332" r="1.3"/><circle cx="262" cy="344" r="1.3"/></g>
+        <rect class="awd-tw" data-tw x="259" y="240" width="12" height="0"/>
+        <line class="awd-beam" data-beam x1="265" y1="194" x2="265" y2="240"/>
+        <rect class="awd-box" x="250" y="174" width="30" height="20" rx="3"/>
+        <circle class="awd-eye" cx="260" cy="195" r="3.2"/><circle class="awd-eye" cx="270" cy="195" r="3.2"/>
+        <circle class="awd-led" data-led cx="275" cy="179" r="2"/>
+        <path class="awd-solar" d="M248 166 L278 158 L282 166 L252 174Z"/>
+        <path class="awd-solar-l" d="M255 172 L259 163 M264 170 L268 161 M273 168 L276 160"/>
+        <text class="awd-tag" x="265" y="356" text-anchor="middle">T3</text>
+        <text class="awd-read" data-read x="265" y="150" text-anchor="middle">+0.0</text>
+      </g><g class="awd-node" data-node="3">
+        <line class="awd-post" x1="350" y1="346" x2="350" y2="150"/>
+        <rect class="awd-tube" x="342" y="200" width="16" height="140" rx="3"/>
+        <g class="awd-holes"><circle cx="347" cy="248" r="1.3"/><circle cx="353" cy="260" r="1.3"/><circle cx="347" cy="272" r="1.3"/><circle cx="353" cy="284" r="1.3"/><circle cx="347" cy="296" r="1.3"/><circle cx="353" cy="308" r="1.3"/><circle cx="347" cy="320" r="1.3"/><circle cx="353" cy="332" r="1.3"/><circle cx="347" cy="344" r="1.3"/></g>
+        <rect class="awd-tw" data-tw x="344" y="240" width="12" height="0"/>
+        <line class="awd-beam" data-beam x1="350" y1="194" x2="350" y2="240"/>
+        <rect class="awd-box" x="335" y="174" width="30" height="20" rx="3"/>
+        <circle class="awd-eye" cx="345" cy="195" r="3.2"/><circle class="awd-eye" cx="355" cy="195" r="3.2"/>
+        <circle class="awd-led" data-led cx="360" cy="179" r="2"/>
+        <path class="awd-solar" d="M333 166 L363 158 L367 166 L337 174Z"/>
+        <path class="awd-solar-l" d="M340 172 L344 163 M349 170 L353 161 M358 168 L361 160"/>
+        <text class="awd-tag" x="350" y="356" text-anchor="middle">T4</text>
+        <text class="awd-read" data-read x="350" y="150" text-anchor="middle">+0.0</text>
+      </g>
+      <g class="awd-pump" data-pump>
+        <path class="awd-bund" d="M420 240 Q436 218 452 218 H480 V240Z"/>
+        <rect class="awd-box" x="444" y="196" width="30" height="22" rx="3"/>
+        <circle class="awd-imp-ring" cx="459" cy="207" r="7"/>
+        <g transform="translate(459 207)"><g class="awd-imp"><path d="M0 -5 L1.5 0 L0 5 L-1.5 0Z M-5 0 L0 1.5 L5 0 L0 -1.5Z"/></g></g>
+        <path class="awd-pipe" d="M444 210 H426 V222"/>
+        <g class="awd-drops"><circle cx="426" cy="226" r="1.6" style="--d:0.00s"/><circle cx="426" cy="226" r="1.6" style="--d:0.22s"/><circle cx="426" cy="226" r="1.6" style="--d:0.44s"/><circle cx="426" cy="226" r="1.6" style="--d:0.66s"/></g>
+        <text class="awd-tag" x="459" y="190" text-anchor="middle" data-pumptxt>PUMP OFF</text>
+      </g>
+      <g class="awd-ruler"><line x1="30" x2="40" y1="340" y2="340"/><line x1="30" x2="36" y1="315" y2="315"/><line x1="30" x2="40" y1="290" y2="290"/><line x1="30" x2="36" y1="265" y2="265"/><line x1="30" x2="40" y1="240" y2="240"/><line x1="30" x2="36" y1="215" y2="215"/><line x1="30" x2="30" y1="200" y2="340"/></g>
+      <g class="awd-ruler-l"><text x="44" y="218">+5</text><text x="44" y="243">0</text><text x="44" y="293">-10</text><text x="44" y="343">-20</text></g>
+      <g class="awd-chart">
+        <rect class="awd-band" x="20" y="370" width="43.9" height="22" data-band="0"/>
+        <rect class="awd-band awd-band--awd" x="63.9" y="370" width="137.7" height="22"/>
+        <rect class="awd-band" x="201.7" y="370" width="99.6" height="22"/>
+        <rect class="awd-band awd-band--awd" x="301.3" y="370" width="134.8" height="22"/>
+        <line class="awd-zero" x1="20" x2="480" y1="376.3" y2="376.3"/>
+        <polyline class="awd-trace" data-trace points=""/>
+        <circle class="awd-head" data-head r="2.4" cx="20" cy="372"/>
+      </g>
+    </svg>
           </div>
           <div class="proj__body">
             <span class="proj__num mono">V2 redesign · Simulation · 2026</span>
@@ -598,7 +711,29 @@
         </article>
 
         <article class="proj" id="croppred" data-reveal>
-          <div class="proj__visual proj__visual--grid" aria-hidden="true"><div class="dgrid" data-dgrid></div><span class="proj__badge mono">64 districts</span></div>
+          <div class="proj__visual proj__visual--cp" aria-hidden="true">
+            <svg class="cp" viewBox="0 0 500 400" data-cp>
+      <g class="cp-hud">
+        <text x="20" y="26"><tspan class="cp-k">CROPPRED ·</tspan> <tspan data-season>BORO</tspan></text>
+        <text x="20" y="42" class="cp-sub">64 districts · yield, t/ha · illustrative</text>
+        <text x="480" y="26" text-anchor="end"><tspan class="cp-k">DISTRICT</tspan> <tspan data-dist>01</tspan><tspan class="cp-k"> / 64</tspan></text>
+        <text x="480" y="42" text-anchor="end" class="cp-sub"><tspan data-yield>4.12</tspan> t/ha forecast 2029</text>
+      </g>
+      <g class="cp-map"><polygon class="cp-hex" data-hex="0" points="79.8,87.2 70.8,92.5 61.7,87.2 61.7,76.8 70.8,71.5 79.8,76.8" style="--i:0"/><polygon class="cp-hex" data-hex="1" points="98.2,87.2 89.1,92.5 80.0,87.2 80.0,76.8 89.1,71.5 98.2,76.8" style="--i:1"/><polygon class="cp-hex" data-hex="2" points="116.6,87.2 107.5,92.5 98.4,87.2 98.4,76.8 107.5,71.5 116.6,76.8" style="--i:2"/><polygon class="cp-hex" data-hex="3" points="135.0,87.2 125.9,92.5 116.8,87.2 116.8,76.8 125.9,71.5 135.0,76.8" style="--i:3"/><polygon class="cp-hex" data-hex="4" points="70.7,103.2 61.6,108.5 52.5,103.2 52.5,92.7 61.6,87.5 70.7,92.7" style="--i:4"/><polygon class="cp-hex" data-hex="5" points="89.0,103.2 79.9,108.5 70.8,103.2 70.8,92.7 79.9,87.5 89.0,92.7" style="--i:5"/><polygon class="cp-hex" data-hex="6" points="107.4,103.2 98.3,108.5 89.2,103.2 89.2,92.7 98.3,87.5 107.4,92.7" style="--i:6"/><polygon class="cp-hex" data-hex="7" points="125.8,103.2 116.7,108.5 107.6,103.2 107.6,92.7 116.7,87.5 125.8,92.7" style="--i:7"/><polygon class="cp-hex" data-hex="8" points="144.2,103.2 135.1,108.5 126.0,103.2 126.0,92.7 135.1,87.5 144.2,92.7" style="--i:8"/><polygon class="cp-hex" data-hex="9" points="162.5,103.2 153.4,108.5 144.3,103.2 144.3,92.7 153.4,87.5 162.5,92.7" style="--i:9"/><polygon class="cp-hex" data-hex="10" points="52.3,119.2 43.2,124.4 34.1,119.2 34.1,108.7 43.2,103.4 52.3,108.7" style="--i:10"/><polygon class="cp-hex" data-hex="11" points="70.7,119.2 61.6,124.4 52.5,119.2 52.5,108.7 61.6,103.4 70.7,108.7" style="--i:11"/><polygon class="cp-hex" data-hex="12" points="89.0,119.2 79.9,124.4 70.8,119.2 70.8,108.7 79.9,103.4 89.0,108.7" style="--i:12"/><polygon class="cp-hex" data-hex="13" points="107.4,119.2 98.3,124.4 89.2,119.2 89.2,108.7 98.3,103.4 107.4,108.7" style="--i:13"/><polygon class="cp-hex" data-hex="14" points="125.8,119.2 116.7,124.4 107.6,119.2 107.6,108.7 116.7,103.4 125.8,108.7" style="--i:14"/><polygon class="cp-hex" data-hex="15" points="144.2,119.2 135.1,124.4 126.0,119.2 126.0,108.7 135.1,103.4 144.2,108.7" style="--i:15"/><polygon class="cp-hex" data-hex="16" points="162.5,119.2 153.4,124.4 144.3,119.2 144.3,108.7 153.4,103.4 162.5,108.7" style="--i:16"/><polygon class="cp-hex" data-hex="17" points="52.3,135.1 43.2,140.4 34.1,135.1 34.1,124.6 43.2,119.4 52.3,124.6" style="--i:17"/><polygon class="cp-hex" data-hex="18" points="70.7,135.1 61.6,140.4 52.5,135.1 52.5,124.6 61.6,119.4 70.7,124.6" style="--i:18"/><polygon class="cp-hex" data-hex="19" points="89.0,135.1 79.9,140.4 70.8,135.1 70.8,124.6 79.9,119.4 89.0,124.6" style="--i:19"/><polygon class="cp-hex" data-hex="20" points="107.4,135.1 98.3,140.4 89.2,135.1 89.2,124.6 98.3,119.4 107.4,124.6" style="--i:20"/><polygon class="cp-hex" data-hex="21" points="125.8,135.1 116.7,140.4 107.6,135.1 107.6,124.6 116.7,119.4 125.8,124.6" style="--i:21"/><polygon class="cp-hex" data-hex="22" points="144.2,135.1 135.1,140.4 126.0,135.1 126.0,124.6 135.1,119.4 144.2,124.6" style="--i:22"/><polygon class="cp-hex" data-hex="23" points="162.5,135.1 153.4,140.4 144.3,135.1 144.3,124.6 153.4,119.4 162.5,124.6" style="--i:23"/><polygon class="cp-hex" data-hex="24" points="180.9,135.1 171.8,140.4 162.7,135.1 162.7,124.6 171.8,119.4 180.9,124.6" style="--i:24"/><polygon class="cp-hex" data-hex="25" points="43.1,151.1 34.0,156.3 24.9,151.1 24.9,140.6 34.0,135.3 43.1,140.6" style="--i:25"/><polygon class="cp-hex" data-hex="26" points="61.5,151.1 52.4,156.3 43.3,151.1 43.3,140.6 52.4,135.3 61.5,140.6" style="--i:26"/><polygon class="cp-hex" data-hex="27" points="79.8,151.1 70.8,156.3 61.7,151.1 61.7,140.6 70.8,135.3 79.8,140.6" style="--i:27"/><polygon class="cp-hex" data-hex="28" points="98.2,151.1 89.1,156.3 80.0,151.1 80.0,140.6 89.1,135.3 98.2,140.6" style="--i:28"/><polygon class="cp-hex" data-hex="29" points="116.6,151.1 107.5,156.3 98.4,151.1 98.4,140.6 107.5,135.3 116.6,140.6" style="--i:29"/><polygon class="cp-hex" data-hex="30" points="135.0,151.1 125.9,156.3 116.8,151.1 116.8,140.6 125.9,135.3 135.0,140.6" style="--i:30"/><polygon class="cp-hex" data-hex="31" points="153.3,151.1 144.2,156.3 135.2,151.1 135.2,140.6 144.2,135.3 153.3,140.6" style="--i:31"/><polygon class="cp-hex" data-hex="32" points="171.7,151.1 162.6,156.3 153.5,151.1 153.5,140.6 162.6,135.3 171.7,140.6" style="--i:32"/><polygon class="cp-hex" data-hex="33" points="52.3,167.1 43.2,172.3 34.1,167.1 34.1,156.6 43.2,151.3 52.3,156.6" style="--i:33"/><polygon class="cp-hex" data-hex="34" points="70.7,167.1 61.6,172.3 52.5,167.1 52.5,156.6 61.6,151.3 70.7,156.6" style="--i:34"/><polygon class="cp-hex" data-hex="35" points="89.0,167.1 79.9,172.3 70.8,167.1 70.8,156.6 79.9,151.3 89.0,156.6" style="--i:35"/><polygon class="cp-hex" data-hex="36" points="107.4,167.1 98.3,172.3 89.2,167.1 89.2,156.6 98.3,151.3 107.4,156.6" style="--i:36"/><polygon class="cp-hex" data-hex="37" points="125.8,167.1 116.7,172.3 107.6,167.1 107.6,156.6 116.7,151.3 125.8,156.6" style="--i:37"/><polygon class="cp-hex" data-hex="38" points="144.2,167.1 135.1,172.3 126.0,167.1 126.0,156.6 135.1,151.3 144.2,156.6" style="--i:38"/><polygon class="cp-hex" data-hex="39" points="162.5,167.1 153.4,172.3 144.3,167.1 144.3,156.6 153.4,151.3 162.5,156.6" style="--i:39"/><polygon class="cp-hex" data-hex="40" points="180.9,167.1 171.8,172.3 162.7,167.1 162.7,156.6 171.8,151.3 180.9,156.6" style="--i:40"/><polygon class="cp-hex" data-hex="41" points="43.1,183.0 34.0,188.3 24.9,183.0 24.9,172.5 34.0,167.3 43.1,172.5" style="--i:41"/><polygon class="cp-hex" data-hex="42" points="61.5,183.0 52.4,188.3 43.3,183.0 43.3,172.5 52.4,167.3 61.5,172.5" style="--i:42"/><polygon class="cp-hex" data-hex="43" points="79.8,183.0 70.8,188.3 61.7,183.0 61.7,172.5 70.8,167.3 79.8,172.5" style="--i:43"/><polygon class="cp-hex" data-hex="44" points="98.2,183.0 89.1,188.3 80.0,183.0 80.0,172.5 89.1,167.3 98.2,172.5" style="--i:44"/><polygon class="cp-hex" data-hex="45" points="116.6,183.0 107.5,188.3 98.4,183.0 98.4,172.5 107.5,167.3 116.6,172.5" style="--i:45"/><polygon class="cp-hex" data-hex="46" points="135.0,183.0 125.9,188.3 116.8,183.0 116.8,172.5 125.9,167.3 135.0,172.5" style="--i:46"/><polygon class="cp-hex" data-hex="47" points="153.3,183.0 144.2,188.3 135.2,183.0 135.2,172.5 144.2,167.3 153.3,172.5" style="--i:47"/><polygon class="cp-hex" data-hex="48" points="171.7,183.0 162.6,188.3 153.5,183.0 153.5,172.5 162.6,167.3 171.7,172.5" style="--i:48"/><polygon class="cp-hex" data-hex="49" points="61.5,199.0 52.4,204.2 43.3,199.0 43.3,188.5 52.4,183.2 61.5,188.5" style="--i:49"/><polygon class="cp-hex" data-hex="50" points="79.8,199.0 70.8,204.2 61.7,199.0 61.7,188.5 70.8,183.2 79.8,188.5" style="--i:50"/><polygon class="cp-hex" data-hex="51" points="98.2,199.0 89.1,204.2 80.0,199.0 80.0,188.5 89.1,183.2 98.2,188.5" style="--i:51"/><polygon class="cp-hex" data-hex="52" points="116.6,199.0 107.5,204.2 98.4,199.0 98.4,188.5 107.5,183.2 116.6,188.5" style="--i:52"/><polygon class="cp-hex" data-hex="53" points="135.0,199.0 125.9,204.2 116.8,199.0 116.8,188.5 125.9,183.2 135.0,188.5" style="--i:53"/><polygon class="cp-hex" data-hex="54" points="153.3,199.0 144.2,204.2 135.2,199.0 135.2,188.5 144.2,183.2 153.3,188.5" style="--i:54"/><polygon class="cp-hex" data-hex="55" points="171.7,199.0 162.6,204.2 153.5,199.0 153.5,188.5 162.6,183.2 171.7,188.5" style="--i:55"/><polygon class="cp-hex" data-hex="56" points="70.7,214.9 61.6,220.2 52.5,214.9 52.5,204.4 61.6,199.2 70.7,204.4" style="--i:56"/><polygon class="cp-hex" data-hex="57" points="89.0,214.9 79.9,220.2 70.8,214.9 70.8,204.4 79.9,199.2 89.0,204.4" style="--i:57"/><polygon class="cp-hex" data-hex="58" points="107.4,214.9 98.3,220.2 89.2,214.9 89.2,204.4 98.3,199.2 107.4,204.4" style="--i:58"/><polygon class="cp-hex" data-hex="59" points="125.8,214.9 116.7,220.2 107.6,214.9 107.6,204.4 116.7,199.2 125.8,204.4" style="--i:59"/><polygon class="cp-hex" data-hex="60" points="144.2,214.9 135.1,220.2 126.0,214.9 126.0,204.4 135.1,199.2 144.2,204.4" style="--i:60"/><polygon class="cp-hex" data-hex="61" points="98.2,230.9 89.1,236.1 80.0,230.9 80.0,220.4 89.1,215.1 98.2,220.4" style="--i:61"/><polygon class="cp-hex" data-hex="62" points="116.6,230.9 107.5,236.1 98.4,230.9 98.4,220.4 107.5,215.1 116.6,220.4" style="--i:62"/><polygon class="cp-hex" data-hex="63" points="135.0,230.9 125.9,236.1 116.8,230.9 116.8,220.4 125.9,215.1 135.0,220.4" style="--i:63"/><polygon class="cp-sel" data-sel points=""/></g>
+      <g class="cp-legend"><text x="20" y="312" class="cp-k">LOW</text><rect x="46" y="304" width="12" height="8" rx="1" style="--v:0.00"/><rect x="60" y="304" width="12" height="8" rx="1" style="--v:0.14"/><rect x="74" y="304" width="12" height="8" rx="1" style="--v:0.29"/><rect x="88" y="304" width="12" height="8" rx="1" style="--v:0.43"/><rect x="102" y="304" width="12" height="8" rx="1" style="--v:0.57"/><rect x="116" y="304" width="12" height="8" rx="1" style="--v:0.71"/><rect x="130" y="304" width="12" height="8" rx="1" style="--v:0.86"/><rect x="144" y="304" width="12" height="8" rx="1" style="--v:1.00"/><text x="164" y="312" class="cp-k">HIGH</text></g>
+      <g class="cp-chart">
+        <g class="cp-grid"><line x1="272" x2="482" y1="74.0" y2="74.0"/><line x1="272" x2="482" y1="104.5" y2="104.5"/><line x1="272" x2="482" y1="135.0" y2="135.0"/><line x1="272" x2="482" y1="165.5" y2="165.5"/><line x1="272" x2="482" y1="196.0" y2="196.0"/><line class="cp-now" x1="434.8" x2="434.8" y1="68" y2="196"/></g>
+        <text class="cp-k" x="438.8" y="73">forecast</text>
+        <path class="cp-fan" data-fan d=""/>
+        <path class="cp-trend" data-trend d=""/>
+        <path class="cp-fc" data-fc d=""/>
+        <circle class="cp-dot" data-dot="0" r="2.2" cx="272.0" cy="196" style="--i:0"/><circle class="cp-dot" data-dot="1" r="2.2" cx="282.5" cy="196" style="--i:1"/><circle class="cp-dot" data-dot="2" r="2.2" cx="293.0" cy="196" style="--i:2"/><circle class="cp-dot" data-dot="3" r="2.2" cx="303.5" cy="196" style="--i:3"/><circle class="cp-dot" data-dot="4" r="2.2" cx="314.0" cy="196" style="--i:4"/><circle class="cp-dot" data-dot="5" r="2.2" cx="324.5" cy="196" style="--i:5"/><circle class="cp-dot" data-dot="6" r="2.2" cx="335.0" cy="196" style="--i:6"/><circle class="cp-dot" data-dot="7" r="2.2" cx="345.5" cy="196" style="--i:7"/><circle class="cp-dot" data-dot="8" r="2.2" cx="356.0" cy="196" style="--i:8"/><circle class="cp-dot" data-dot="9" r="2.2" cx="366.5" cy="196" style="--i:9"/><circle class="cp-dot" data-dot="10" r="2.2" cx="377.0" cy="196" style="--i:10"/><circle class="cp-dot" data-dot="11" r="2.2" cx="387.5" cy="196" style="--i:11"/><circle class="cp-dot" data-dot="12" r="2.2" cx="398.0" cy="196" style="--i:12"/><circle class="cp-dot" data-dot="13" r="2.2" cx="408.5" cy="196" style="--i:13"/><circle class="cp-dot" data-dot="14" r="2.2" cx="419.0" cy="196" style="--i:14"/><circle class="cp-dot" data-dot="15" r="2.2" cx="429.5" cy="196" style="--i:15"/>
+        <g class="cp-ticks"><text x="272.0" y="209" text-anchor="middle">2009</text><text x="324.5" y="209" text-anchor="middle">2014</text><text x="377.0" y="209" text-anchor="middle">2019</text><text x="429.5" y="209" text-anchor="middle">2024</text><text x="482.0" y="209" text-anchor="middle">2029</text></g>
+      </g>
+      <g class="cp-feats"><text class="cp-k" x="272" y="228">GDD</text><rect class="cp-fbar" data-fbar="0-0" x="330.0" y="218" width="5" height="12" style="--i:0"/><rect class="cp-fbar" data-fbar="0-1" x="336.6" y="218" width="5" height="12" style="--i:1"/><rect class="cp-fbar" data-fbar="0-2" x="343.2" y="218" width="5" height="12" style="--i:2"/><rect class="cp-fbar" data-fbar="0-3" x="349.8" y="218" width="5" height="12" style="--i:3"/><rect class="cp-fbar" data-fbar="0-4" x="356.4" y="218" width="5" height="12" style="--i:4"/><rect class="cp-fbar" data-fbar="0-5" x="363.0" y="218" width="5" height="12" style="--i:5"/><rect class="cp-fbar" data-fbar="0-6" x="369.6" y="218" width="5" height="12" style="--i:6"/><rect class="cp-fbar" data-fbar="0-7" x="376.2" y="218" width="5" height="12" style="--i:7"/><rect class="cp-fbar" data-fbar="0-8" x="382.8" y="218" width="5" height="12" style="--i:8"/><rect class="cp-fbar" data-fbar="0-9" x="389.4" y="218" width="5" height="12" style="--i:9"/><rect class="cp-fbar" data-fbar="0-10" x="396.0" y="218" width="5" height="12" style="--i:10"/><rect class="cp-fbar" data-fbar="0-11" x="402.6" y="218" width="5" height="12" style="--i:11"/><rect class="cp-fbar" data-fbar="0-12" x="409.2" y="218" width="5" height="12" style="--i:12"/><rect class="cp-fbar" data-fbar="0-13" x="415.8" y="218" width="5" height="12" style="--i:13"/><rect class="cp-fbar" data-fbar="0-14" x="422.4" y="218" width="5" height="12" style="--i:14"/><rect class="cp-fbar" data-fbar="0-15" x="429.0" y="218" width="5" height="12" style="--i:15"/><rect class="cp-fbar" data-fbar="0-16" x="435.6" y="218" width="5" height="12" style="--i:16"/><rect class="cp-fbar" data-fbar="0-17" x="442.2" y="218" width="5" height="12" style="--i:17"/><rect class="cp-fbar" data-fbar="0-18" x="448.8" y="218" width="5" height="12" style="--i:18"/><rect class="cp-fbar" data-fbar="0-19" x="455.4" y="218" width="5" height="12" style="--i:19"/><rect class="cp-fbar" data-fbar="0-20" x="462.0" y="218" width="5" height="12" style="--i:20"/><rect class="cp-fbar" data-fbar="0-21" x="468.6" y="218" width="5" height="12" style="--i:21"/><rect class="cp-fbar" data-fbar="0-22" x="475.2" y="218" width="5" height="12" style="--i:22"/><text class="cp-k" x="272" y="247">PET</text><rect class="cp-fbar" data-fbar="1-0" x="330.0" y="237" width="5" height="12" style="--i:0"/><rect class="cp-fbar" data-fbar="1-1" x="336.6" y="237" width="5" height="12" style="--i:1"/><rect class="cp-fbar" data-fbar="1-2" x="343.2" y="237" width="5" height="12" style="--i:2"/><rect class="cp-fbar" data-fbar="1-3" x="349.8" y="237" width="5" height="12" style="--i:3"/><rect class="cp-fbar" data-fbar="1-4" x="356.4" y="237" width="5" height="12" style="--i:4"/><rect class="cp-fbar" data-fbar="1-5" x="363.0" y="237" width="5" height="12" style="--i:5"/><rect class="cp-fbar" data-fbar="1-6" x="369.6" y="237" width="5" height="12" style="--i:6"/><rect class="cp-fbar" data-fbar="1-7" x="376.2" y="237" width="5" height="12" style="--i:7"/><rect class="cp-fbar" data-fbar="1-8" x="382.8" y="237" width="5" height="12" style="--i:8"/><rect class="cp-fbar" data-fbar="1-9" x="389.4" y="237" width="5" height="12" style="--i:9"/><rect class="cp-fbar" data-fbar="1-10" x="396.0" y="237" width="5" height="12" style="--i:10"/><rect class="cp-fbar" data-fbar="1-11" x="402.6" y="237" width="5" height="12" style="--i:11"/><rect class="cp-fbar" data-fbar="1-12" x="409.2" y="237" width="5" height="12" style="--i:12"/><rect class="cp-fbar" data-fbar="1-13" x="415.8" y="237" width="5" height="12" style="--i:13"/><rect class="cp-fbar" data-fbar="1-14" x="422.4" y="237" width="5" height="12" style="--i:14"/><rect class="cp-fbar" data-fbar="1-15" x="429.0" y="237" width="5" height="12" style="--i:15"/><rect class="cp-fbar" data-fbar="1-16" x="435.6" y="237" width="5" height="12" style="--i:16"/><rect class="cp-fbar" data-fbar="1-17" x="442.2" y="237" width="5" height="12" style="--i:17"/><rect class="cp-fbar" data-fbar="1-18" x="448.8" y="237" width="5" height="12" style="--i:18"/><rect class="cp-fbar" data-fbar="1-19" x="455.4" y="237" width="5" height="12" style="--i:19"/><rect class="cp-fbar" data-fbar="1-20" x="462.0" y="237" width="5" height="12" style="--i:20"/><rect class="cp-fbar" data-fbar="1-21" x="468.6" y="237" width="5" height="12" style="--i:21"/><rect class="cp-fbar" data-fbar="1-22" x="475.2" y="237" width="5" height="12" style="--i:22"/><text class="cp-k" x="272" y="266">Rain</text><rect class="cp-fbar" data-fbar="2-0" x="330.0" y="256" width="5" height="12" style="--i:0"/><rect class="cp-fbar" data-fbar="2-1" x="336.6" y="256" width="5" height="12" style="--i:1"/><rect class="cp-fbar" data-fbar="2-2" x="343.2" y="256" width="5" height="12" style="--i:2"/><rect class="cp-fbar" data-fbar="2-3" x="349.8" y="256" width="5" height="12" style="--i:3"/><rect class="cp-fbar" data-fbar="2-4" x="356.4" y="256" width="5" height="12" style="--i:4"/><rect class="cp-fbar" data-fbar="2-5" x="363.0" y="256" width="5" height="12" style="--i:5"/><rect class="cp-fbar" data-fbar="2-6" x="369.6" y="256" width="5" height="12" style="--i:6"/><rect class="cp-fbar" data-fbar="2-7" x="376.2" y="256" width="5" height="12" style="--i:7"/><rect class="cp-fbar" data-fbar="2-8" x="382.8" y="256" width="5" height="12" style="--i:8"/><rect class="cp-fbar" data-fbar="2-9" x="389.4" y="256" width="5" height="12" style="--i:9"/><rect class="cp-fbar" data-fbar="2-10" x="396.0" y="256" width="5" height="12" style="--i:10"/><rect class="cp-fbar" data-fbar="2-11" x="402.6" y="256" width="5" height="12" style="--i:11"/><rect class="cp-fbar" data-fbar="2-12" x="409.2" y="256" width="5" height="12" style="--i:12"/><rect class="cp-fbar" data-fbar="2-13" x="415.8" y="256" width="5" height="12" style="--i:13"/><rect class="cp-fbar" data-fbar="2-14" x="422.4" y="256" width="5" height="12" style="--i:14"/><rect class="cp-fbar" data-fbar="2-15" x="429.0" y="256" width="5" height="12" style="--i:15"/><rect class="cp-fbar" data-fbar="2-16" x="435.6" y="256" width="5" height="12" style="--i:16"/><rect class="cp-fbar" data-fbar="2-17" x="442.2" y="256" width="5" height="12" style="--i:17"/><rect class="cp-fbar" data-fbar="2-18" x="448.8" y="256" width="5" height="12" style="--i:18"/><rect class="cp-fbar" data-fbar="2-19" x="455.4" y="256" width="5" height="12" style="--i:19"/><rect class="cp-fbar" data-fbar="2-20" x="462.0" y="256" width="5" height="12" style="--i:20"/><rect class="cp-fbar" data-fbar="2-21" x="468.6" y="256" width="5" height="12" style="--i:21"/><rect class="cp-fbar" data-fbar="2-22" x="475.2" y="256" width="5" height="12" style="--i:22"/><text class="cp-k" x="272" y="285">Flood idx</text><rect class="cp-fbar" data-fbar="3-0" x="330.0" y="275" width="5" height="12" style="--i:0"/><rect class="cp-fbar" data-fbar="3-1" x="336.6" y="275" width="5" height="12" style="--i:1"/><rect class="cp-fbar" data-fbar="3-2" x="343.2" y="275" width="5" height="12" style="--i:2"/><rect class="cp-fbar" data-fbar="3-3" x="349.8" y="275" width="5" height="12" style="--i:3"/><rect class="cp-fbar" data-fbar="3-4" x="356.4" y="275" width="5" height="12" style="--i:4"/><rect class="cp-fbar" data-fbar="3-5" x="363.0" y="275" width="5" height="12" style="--i:5"/><rect class="cp-fbar" data-fbar="3-6" x="369.6" y="275" width="5" height="12" style="--i:6"/><rect class="cp-fbar" data-fbar="3-7" x="376.2" y="275" width="5" height="12" style="--i:7"/><rect class="cp-fbar" data-fbar="3-8" x="382.8" y="275" width="5" height="12" style="--i:8"/><rect class="cp-fbar" data-fbar="3-9" x="389.4" y="275" width="5" height="12" style="--i:9"/><rect class="cp-fbar" data-fbar="3-10" x="396.0" y="275" width="5" height="12" style="--i:10"/><rect class="cp-fbar" data-fbar="3-11" x="402.6" y="275" width="5" height="12" style="--i:11"/><rect class="cp-fbar" data-fbar="3-12" x="409.2" y="275" width="5" height="12" style="--i:12"/><rect class="cp-fbar" data-fbar="3-13" x="415.8" y="275" width="5" height="12" style="--i:13"/><rect class="cp-fbar" data-fbar="3-14" x="422.4" y="275" width="5" height="12" style="--i:14"/><rect class="cp-fbar" data-fbar="3-15" x="429.0" y="275" width="5" height="12" style="--i:15"/><rect class="cp-fbar" data-fbar="3-16" x="435.6" y="275" width="5" height="12" style="--i:16"/><rect class="cp-fbar" data-fbar="3-17" x="442.2" y="275" width="5" height="12" style="--i:17"/><rect class="cp-fbar" data-fbar="3-18" x="448.8" y="275" width="5" height="12" style="--i:18"/><rect class="cp-fbar" data-fbar="3-19" x="455.4" y="275" width="5" height="12" style="--i:19"/><rect class="cp-fbar" data-fbar="3-20" x="462.0" y="275" width="5" height="12" style="--i:20"/><rect class="cp-fbar" data-fbar="3-21" x="468.6" y="275" width="5" height="12" style="--i:21"/><rect class="cp-fbar" data-fbar="3-22" x="475.2" y="275" width="5" height="12" style="--i:22"/></g>
+      <g class="cp-pipe"><line class="cp-pipe-l" x1="26" x2="486" y1="350" y2="350"/><circle class="cp-pulse" data-pulse r="3" cx="26" cy="350"/><g class="cp-step" data-step="0"><circle cx="26" cy="350" r="5"/><text x="26" y="372" text-anchor="start" dx="-6">NASA POWER</text></g><g class="cp-step" data-step="1"><circle cx="141" cy="350" r="5"/><text x="141" y="372" text-anchor="middle" dx="0">Season features</text></g><g class="cp-step" data-step="2"><circle cx="256" cy="350" r="5"/><text x="256" y="372" text-anchor="middle" dx="0">Trend + XGBoost</text></g><g class="cp-step" data-step="3"><circle cx="371" cy="350" r="5"/><text x="371" y="372" text-anchor="middle" dx="0">Baselines</text></g><g class="cp-step" data-step="4"><circle cx="486" cy="350" r="5"/><text x="486" y="372" text-anchor="end" dx="6">Forecast 2029</text></g></g>
+    </svg>
+          </div>
           <div class="proj__body">
             <span class="proj__num mono">Machine learning · Yield modelling</span>
             <h3>CropPred</h3>
@@ -694,6 +829,18 @@
           <div class="sheet-src" id="d-sv" hidden data-kicker="Shobdo Vandar" data-title="How the dictionary is built">
 <div class="verdict"><b class="mono">Verdict</b><p>More than <strong>145,000 entries</strong> in one Kindle dictionary, rebuilt automatically on every change. The repository also works as a guide to making Kindle dictionaries for any language pair.</p></div>
 <p class="sheet__lead">A Python pipeline merges and deduplicates several open lexicons into one database, writes Kindle-compliant XHTML and OPF files, and compiles them with KindleGen. GitHub Actions builds a fresh .mobi automatically, and the repository doubles as a guide to building Kindle dictionaries for any language pair.</p>
+<figure class="svf">
+  <figcaption class="mono">The pipeline</figcaption>
+  <div class="svf__flow"><div class="svf__n svf__n--src" style="--i:0"><span class="mono">Input</span><b>Open lexicons</b><small>Several Bengali–English word lists</small></div><span class="svf__arrow" aria-hidden="true"><i></i></span><div class="svf__n " style="--i:1"><span class="mono">Python</span><b>Merge and dedupe</b><small>One clean list of headwords</small></div><span class="svf__arrow" aria-hidden="true"><i></i></span><div class="svf__n svf__n--db" style="--i:2"><span class="mono">SQLite</span><b>One database</b><small>145,000+ entries</small></div><span class="svf__arrow" aria-hidden="true"><i></i></span><div class="svf__n " style="--i:3"><span class="mono">Python</span><b>XHTML + OPF</b><small>Kindle-compliant source files</small></div><span class="svf__arrow" aria-hidden="true"><i></i></span><div class="svf__n " style="--i:4"><span class="mono">KindleGen</span><b>Compile</b><small>A single .mobi dictionary</small></div><span class="svf__arrow" aria-hidden="true"><i></i></span><div class="svf__n svf__n--out" style="--i:5"><span class="mono">Kindle</span><b>Look up any word</b><small>From inside any book</small></div></div>
+  <div class="svf__ci">
+    <span class="svf__loop" aria-hidden="true"></span>
+    <div class="svf__ci-steps"><span class="mono">On every change</span><b>git push</b><span class="svf__ci-a" aria-hidden="true">→</span><b>GitHub Actions rebuilds</b><span class="svf__ci-a" aria-hidden="true">→</span><b>Fresh .mobi to download</b></div>
+  </div>
+  <div class="svf__kindle" aria-label="Example: tapping a Bengali word on a Kindle shows its English meaning">
+    <div class="svf__page"><p>… সে একটি নতুন <mark lang="bn">শব্দ</mark> শিখল এবং …</p><p class="svf__ghost">— — — — — — — — —<br>— — — — — — —</p></div>
+    <div class="svf__pop"><span class="mono">Shobdo Vandar</span><b lang="bn">শব্দ</b><span>noun · word</span></div>
+  </div>
+</figure>
 <ol class="how how--compact">
   <li><h3>Open lexicons in</h3><p>Several open Bengali–English word lists are merged and deduplicated into one SQLite database.</p></li>
   <li><h3>Kindle-ready files</h3><p>The pipeline writes Kindle-compliant XHTML and OPF files, with lookups that work from inside any book.</p></li>
@@ -1127,6 +1274,6 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=202612021430" defer></script>
+  <script src="assets/js/main.js?v=202612021448" defer></script>
 </body>
 </html>
