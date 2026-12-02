@@ -576,6 +576,57 @@
     new IntersectionObserver((es) => { visible = es[0].isIntersecting; if (visible) grab(); }).observe(rail);
   }
 
+  /* ------------------------------------------------------------------
+     Shobdo Vandar: Bangla and English words scramble into each other
+     ------------------------------------------------------------------ */
+  function initGlyph() {
+    const stage = $("[data-glyph]");
+    if (!stage) return;
+    const el = $(".glyph", stage);
+    const out = $(".glyph-trans b", stage);
+    const pairs = stage.dataset.pairs.split("|").map((p) => p.split(":"));
+    const seq = pairs.flatMap(([bn, en]) => [[bn, "bn", en], [en, "en", en]]);
+    if (reduced) return;
+    const BN = "অআইউএকখগঘচছজঝটঠডঢতথদধনপফবভমযরলশষসহ";
+    const EN = "abcdefghijklmnopqrstuvwxyz";
+    let i = 0, timer = 0, raf = 0, visible = false;
+    // split into user-perceived characters so Bangla conjuncts stay intact
+    const seg = (typeof Intl !== "undefined" && Intl.Segmenter) ? new Intl.Segmenter("bn", { granularity: "grapheme" }) : null;
+    const graphemes = (w) => seg ? Array.from(seg.segment(w), (x) => x.segment) : Array.from(w);
+    const set = (txt, lang) => {
+      el.textContent = txt; el.dataset.text = txt;
+      el.lang = lang; el.classList.toggle("is-en", lang === "en");
+    };
+    const morph = () => {
+      i = (i + 1) % seq.length;
+      const [word, lang, en] = seq[i];
+      const target = graphemes(word);
+      const pool = lang === "bn" ? EN + BN : BN;
+      const frames = 14;
+      let f = 0;
+      el.classList.remove("is-glitch"); void el.offsetWidth; el.classList.add("is-glitch");
+      cancelAnimationFrame(raf);
+      const step = () => {
+        f++;
+        const settled = Math.floor((f / frames) * target.length);
+        let html = "";
+        for (let k = 0; k < target.length; k++) {
+          html += k < settled ? target[k] : '<span class="scr">' + pool[(Math.random() * pool.length) | 0] + "</span>";
+        }
+        el.innerHTML = html; el.dataset.text = el.textContent;
+        if (f < frames) raf = requestAnimationFrame(() => setTimeout(step, 40));
+        else { set(word, lang); if (out) out.textContent = en; }
+      };
+      step();
+    };
+    const loop = () => { clearTimeout(timer); if (!visible || document.hidden) return; morph(); timer = setTimeout(loop, 2600); };
+    new IntersectionObserver((es) => {
+      visible = es[0].isIntersecting;
+      if (visible) { clearTimeout(timer); timer = setTimeout(loop, 900); } else clearTimeout(timer);
+    }).observe(stage);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden && visible) { clearTimeout(timer); timer = setTimeout(loop, 600); } });
+  }
+
   function initLightbox() {
     const triggers = $$("[data-lightbox]");
     if (!triggers.length) return;
@@ -692,6 +743,7 @@
   initProjects();
   initLightbox();
   initSponsors();
+  initGlyph();
 
   const start = () => {
     root.classList.add("is-ready");
