@@ -898,3 +898,6 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; }
 .cursor__ring { box-shadow: 0 0 0 1px rgba(14, 22, 17, .35), inset 0 0 0 1px rgba(14, 22, 17, .2); }
 .has-cursor, .has-cursor * { cursor: auto !important; }
 .cursor-live, .cursor-live * { cursor: none !important; }
+
+/* Phones and tablets: the irrigation diagram scrolls with the page so it never covers the steps */
+@media (max-width: 860px) { .work__sticky { position: relative; top: auto; z-index: auto; margin-bottom: 8px; } }
