@@ -670,3 +670,24 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; }
   .award__sponsors { overflow-x: auto; -webkit-overflow-scrolling: touch; }
   .award__sponsors img { width: 760px; max-width: none; }
 }
+
+/* ---------- Organisation logos ---------- */
+.org-logo {
+  display: block; width: auto; height: 56px; padding: 9px 12px; margin-bottom: 18px;
+  background: #fff; border-radius: 12px; object-fit: contain;
+  box-shadow: 0 0 0 1px rgba(238, 232, 218, .08), 0 10px 24px -14px rgba(0, 0, 0, .6);
+  transition: transform .6s var(--ease), box-shadow .6s var(--ease);
+}
+.job:hover .org-logo, .edu__card:hover .org-logo, .work__meta-wrap:hover .org-logo { transform: translateY(-2px) rotate(-1.5deg); box-shadow: 0 0 0 1px rgba(216, 242, 107, .35), 0 14px 28px -14px rgba(0, 0, 0, .7); }
+.org-logo--lg { height: 64px; margin: 0; }
+.org-logo--sm { height: 44px; margin: 0; padding: 4px; }
+.edu__top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.work__meta-wrap { display: flex; align-items: center; gap: 16px; }
+.work__meta-wrap .work__meta { text-align: left; }
+@media (max-width: 860px) {
+  .org-logo { height: 46px; margin-bottom: 14px; }
+  .org-logo--lg { height: 54px; margin: 0; }
+  .org-logo--sm { height: 40px; margin: 0; }
+}
+.org-logo--seal { height: 64px; padding: 4px; border-radius: 50%; }
+.org-logo--sm.org-logo--seal, .org-logo--seal.org-logo--sm { height: 48px; }
