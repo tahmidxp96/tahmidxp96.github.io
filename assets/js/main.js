@@ -520,6 +520,41 @@
     }
   }
 
+
+  /* ------------------------------------------------------------------
+     Lightbox for images such as the award certificate
+     ------------------------------------------------------------------ */
+  function initLightbox() {
+    const triggers = $$("[data-lightbox]");
+    if (!triggers.length) return;
+    const box = document.createElement("div");
+    box.className = "lightbox";
+    box.setAttribute("role", "dialog");
+    box.setAttribute("aria-modal", "true");
+    box.setAttribute("aria-label", "Image preview");
+    box.innerHTML = '<img alt=""><button class="lightbox__close" type="button" aria-label="Close preview">\u00d7</button>';
+    body.appendChild(box);
+    const img = box.querySelector("img");
+    const closeBtn = box.querySelector(".lightbox__close");
+    let opener = null;
+    const close = () => {
+      box.classList.remove("is-open");
+      body.style.overflow = "";
+      if (opener) opener.focus();
+    };
+    triggers.forEach((t) => t.addEventListener("click", () => {
+      opener = t;
+      img.src = t.dataset.lightbox;
+      const inner = t.querySelector("img");
+      img.alt = inner ? inner.alt : "";
+      box.classList.add("is-open");
+      body.style.overflow = "hidden";
+      closeBtn.focus();
+    }));
+    box.addEventListener("click", (e) => { if (e.target !== img) close(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && box.classList.contains("is-open")) close(); });
+  }
+
   /* ------------------------------------------------------------------
      Navigation: mobile menu, active link
      ------------------------------------------------------------------ */
@@ -603,6 +638,7 @@
   initScroll();
   initRig();
   initProjects();
+  initLightbox();
 
   const start = () => {
     root.classList.add("is-ready");

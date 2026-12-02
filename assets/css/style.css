@@ -628,3 +628,120 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; }
 @media (prefers-reduced-motion: reduce) {
   .evo__stage { opacity: 1; transform: none; }
 }
+
+/* ---------- Award (expanded) ---------- */
+.award { display: block; max-width: none; }
+.award__top { display: grid; grid-template-columns: auto 1fr; gap: clamp(28px, 5vw, 72px); align-items: center; max-width: 1080px; }
+.award__grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(28px, 5vw, 72px); align-items: start; margin-top: clamp(40px, 6vw, 72px); }
+.award__cert {
+  position: relative; display: block; width: 100%; padding: 0; border-radius: 14px; overflow: hidden;
+  box-shadow: 0 30px 60px -30px rgba(14, 22, 17, .45), 0 0 0 1px rgba(14, 22, 17, .1);
+  transform: rotate(-1.2deg); transition: transform .8s var(--ease), box-shadow .6s var(--ease);
+}
+.award__cert img { width: 100%; height: auto; display: block; }
+.award__cert:hover { transform: rotate(0) translateY(-6px); box-shadow: 0 40px 70px -30px rgba(14, 22, 17, .55), 0 0 0 1px rgba(14, 22, 17, .14); }
+.award__cert-tag { position: absolute; right: 12px; bottom: 12px; padding: 7px 12px; border-radius: 999px; background: var(--ink); color: var(--paper); font-size: .62rem; }
+.award__facts { margin: 0; border-top: 1px solid rgba(14, 22, 17, .16); }
+.award__facts div { display: grid; grid-template-columns: 96px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid rgba(14, 22, 17, .16); }
+.award__facts dt { color: rgba(14, 22, 17, .55); padding-top: 3px; }
+.award__facts dd { margin: 0; color: var(--ink); font-size: 15px; }
+.award__sponsors { margin: clamp(36px, 5vw, 56px) 0 28px; }
+.award__sponsors figcaption { color: rgba(14, 22, 17, .55); margin-bottom: 14px; line-height: 1.6; }
+.award__sponsors img {
+  width: 100%; height: auto; display: block; mix-blend-mode: multiply;
+  opacity: .8; transition: opacity .5s var(--ease);
+}
+.award__sponsors:hover img { opacity: 1; }
+.btn--ink { border-color: rgba(14, 22, 17, .25); color: var(--ink); }
+.btn--ink:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+/* Lightbox */
+.lightbox { position: fixed; inset: 0; z-index: 350; display: grid; place-items: center; padding: 24px; background: rgba(14, 22, 17, .9); opacity: 0; visibility: hidden; transition: opacity .4s var(--ease), visibility 0s .4s; }
+.lightbox.is-open { opacity: 1; visibility: visible; transition: opacity .4s var(--ease); }
+.lightbox img { max-width: min(1200px, 100%); max-height: 86vh; width: auto; height: auto; border-radius: 10px; transform: scale(.96); transition: transform .6s var(--ease); }
+.lightbox.is-open img { transform: none; }
+.lightbox__close { position: absolute; top: 16px; right: 16px; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--paper-faint); color: var(--paper); font-size: 22px; line-height: 1; }
+
+@media (max-width: 860px) {
+  .award__top { grid-template-columns: 1fr; }
+  .award__grid { grid-template-columns: 1fr; }
+  .award__cert { transform: none; }
+  .award__facts div { grid-template-columns: 1fr; gap: 4px; }
+  .award__sponsors { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .award__sponsors img { width: 760px; max-width: none; }
+}
+
+/* ---------- Organisation logos ---------- */
+.org-logo {
+  display: block; width: auto; height: 56px; padding: 9px 12px; margin-bottom: 18px;
+  background: #fff; border-radius: 12px; object-fit: contain;
+  box-shadow: 0 0 0 1px rgba(238, 232, 218, .08), 0 10px 24px -14px rgba(0, 0, 0, .6);
+  transition: transform .6s var(--ease), box-shadow .6s var(--ease);
+}
+.job:hover .org-logo, .edu__card:hover .org-logo, .work__meta-wrap:hover .org-logo { transform: translateY(-2px) rotate(-1.5deg); box-shadow: 0 0 0 1px rgba(216, 242, 107, .35), 0 14px 28px -14px rgba(0, 0, 0, .7); }
+.org-logo--lg { height: 64px; margin: 0; }
+.org-logo--sm { height: 44px; margin: 0; padding: 4px; }
+.edu__top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.work__meta-wrap { display: flex; align-items: center; gap: 16px; }
+.work__meta-wrap .work__meta { text-align: left; }
+@media (max-width: 860px) {
+  .org-logo { height: 46px; margin-bottom: 14px; }
+  .org-logo--lg { height: 54px; margin: 0; }
+  .org-logo--sm { height: 40px; margin: 0; }
+}
+.org-logo--seal { height: 64px; padding: 4px; border-radius: 50%; }
+.org-logo--sm.org-logo--seal, .org-logo--seal.org-logo--sm { height: 48px; }
+
+/* ---------- Experience: bullet points, side roles, volunteering ---------- */
+.job__points { list-style: none; margin: 0; padding: 0; }
+.job__points li { position: relative; padding-left: 20px; margin-bottom: .8em; color: var(--paper-dim); }
+.job__points li:last-child { margin-bottom: 0; }
+.job__points li::before { content: ""; position: absolute; left: 0; top: .72em; width: 8px; height: 1px; background: var(--shoot); }
+.side-roles { display: grid; grid-template-columns: 200px 1fr 1fr; gap: clamp(20px, 4vw, 64px); align-items: start; padding: 28px 0; border-bottom: 1px solid var(--line); }
+.side-roles__label { color: var(--paper-dim); padding-top: 4px; }
+.side-role span { color: var(--paper-dim); font-size: .66rem; }
+.side-role h4 { margin: 6px 0 2px; font-family: var(--serif); font-weight: 400; font-size: clamp(22px, 2vw, 30px); line-height: 1.1; }
+.side-role p { margin: 0; color: var(--paper-dim); font-size: 14.5px; }
+
+.volunteer { margin-top: clamp(80px, 11vw, 150px); }
+.volunteer__head { margin-bottom: clamp(36px, 5vw, 64px); }
+.volunteer__kicker { color: var(--shoot); }
+.volunteer__title { margin: 14px 0 0; font-family: var(--serif); font-weight: 400; font-size: clamp(36px, 4.6vw, 72px); line-height: 1; letter-spacing: -.025em; }
+.volunteer__title em { color: var(--shoot); }
+.vgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.vcard {
+  position: relative; padding: clamp(22px, 2.4vw, 32px); border-radius: 18px;
+  background: linear-gradient(160deg, var(--ink-3), var(--ink-2)); border: 1px solid var(--line);
+  transition: border-color .5s var(--ease), transform .7s var(--ease);
+}
+.vcard:hover { border-color: rgba(216, 242, 107, .3); transform: translateY(-4px); }
+.vcard--feature { display: flex; flex-direction: column; }
+.vcard__top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; }
+.vcard__top .org-logo { margin: 0; height: 72px; }
+.vcard__span { color: var(--paper-dim); font-size: .64rem; }
+.vcard h4 { margin: 10px 0 16px; font-family: var(--serif); font-weight: 400; font-size: clamp(24px, 2.2vw, 34px); line-height: 1.05; letter-spacing: -.015em; }
+.vcard--feature h4 { max-width: 20ch; }
+.vroles { list-style: none; margin: 0; padding: 0; }
+.vroles li { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 11px 0; border-top: 1px solid var(--line); }
+.vroles b { font-weight: 500; font-size: 15px; }
+.vroles span { color: var(--paper-dim); font-size: .62rem; white-space: nowrap; }
+.vcard--feature .vroles { margin-top: auto; }
+.vcard__note { margin: 14px 0 0; color: var(--paper-dim); font-size: 14px; }
+.extras--single { grid-template-columns: 1fr; }
+.extras--single ul { columns: 2; column-gap: clamp(40px, 6vw, 96px); }
+.extras--single li { break-inside: avoid; }
+
+@media (max-width: 1024px) {
+  .side-roles { grid-template-columns: 1fr 1fr; }
+  .side-roles__label { grid-column: 1 / -1; }
+}
+@media (max-width: 860px) {
+  .vgrid { grid-template-columns: 1fr; }
+  .vcard--feature { grid-row: auto; }
+  .vcard--feature .vroles { margin-top: 12px; }
+  .extras--single ul { columns: 1; }
+}
+@media (max-width: 520px) {
+  .side-roles { grid-template-columns: 1fr; gap: 18px; }
+  .vroles li { flex-direction: column; gap: 2px; }
+}
