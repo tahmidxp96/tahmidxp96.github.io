@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Tahmid Hassan Khan · Agricultural Engineer</title>
-  <meta name="description" content="Md. Tahmid Hassan Khan, agricultural engineer from Bangladesh. Research on automated irrigation for rice, low-cost field sensing and district yield modelling. Looking for an MS or PhD position.">
+  <meta name="description" content="Md. Tahmid Hassan Khan, agricultural engineer from Bangladesh. Research on sensor-based irrigation control, low-cost field sensing and yield modelling, moving toward controllers that learn their decisions on the device. Looking for an MS or PhD position.">
   <meta name="theme-color" content="#0E1611">
   <meta property="og:title" content="Tahmid Hassan Khan · Agricultural Engineer">
-  <meta property="og:description" content="Smart irrigation, water efficiency and data-driven field operations.">
+  <meta property="og:description" content="Field sensing, irrigation control and learned decision-making for farms.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://tahmidxp96.github.io/">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@500&display=swap&text=%20%E0%A6%85%E0%A6%86%E0%A6%87%E0%A6%89%E0%A6%8F%E0%A6%95%E0%A6%96%E0%A6%97%E0%A6%98%E0%A6%9A%E0%A6%9B%E0%A6%9C%E0%A6%9D%E0%A6%9E%E0%A6%9F%E0%A6%A0%E0%A6%A1%E0%A6%A2%E0%A6%A4%E0%A6%A5%E0%A6%A6%E0%A6%A7%E0%A6%A8%E0%A6%AA%E0%A6%AB%E0%A6%AC%E0%A6%AD%E0%A6%AE%E0%A6%AF%E0%A6%B0%E0%A6%B2%E0%A6%B6%E0%A6%B7%E0%A6%B8%E0%A6%B9%E0%A6%BE%E0%A6%BF%E0%A7%8D" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=202612021345">
+  <link rel="stylesheet" href="assets/css/style.css?v=202612021430">
 </head>
 <body>
   <!-- Custom cursor (fine pointers only) -->
@@ -31,27 +31,22 @@
 
   <!-- Header -->
   <header class="nav" data-nav>
-    <a href="#top" class="nav__brand" data-magnetic data-sound aria-label="Back to top">
+    <a href="#top" class="nav__brand" data-magnetic aria-label="Back to top">
       <span class="nav__mark">T<em>h</em></span>
       <span class="nav__brand-text">Tahmid Hassan Khan</span>
     </a>
     <nav class="nav__links" aria-label="Primary">
-      <a href="#about" data-sound>Research</a>
-      <a href="#work" data-sound>Thesis</a>
-      <a href="#projects" data-sound>Projects</a>
-      <a href="#research" data-sound>Publications</a>
-      <a href="#experience" data-sound>Experience</a>
-      <a href="#awards" data-sound>Awards</a>
-      <a href="#toolkit" data-sound>Education</a>
-      <a href="#volunteering" data-sound>Volunteering</a>
-      <a href="#contact" data-sound>Contact</a>
+      <a href="#about">Research</a>
+      <a href="#work">Thesis</a>
+      <a href="#projects">Projects</a>
+      <a href="#research">Publications</a>
+      <a href="#experience">Experience</a>
+      <a href="#awards">Awards</a>
+      <a href="#toolkit">Education</a>
+      <a href="#volunteering">Volunteering</a>
+      <a href="#contact">Contact</a>
     </nav>
     <div class="nav__actions">
-      <button class="sound-toggle" type="button" aria-pressed="false" aria-label="Turn sound on" data-magnetic>
-        <span class="sound-toggle__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-        <svg class="sound-toggle__icon" viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path class="wave" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="mute" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg>
-        <span class="sound-toggle__text">Sound <b>off</b></span>
-      </button>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
         <span></span><span></span>
       </button>
@@ -136,16 +131,16 @@
 
       <div class="hero__meta">
         <div class="hero__intro" data-reveal>
-          <p class="hero__lede">Agricultural engineer from Bangladesh. I work on using less water in rice: first an ultrasonic water-level controller for my thesis, then a simulator that runs it through whole seasons.</p>
+          <p class="hero__lede">Agricultural engineer from Bangladesh. I build sensor systems that decide when a rice field gets water: first an ultrasonic controller for my thesis, then a simulator that runs it through whole seasons. Next, I want those decisions to be learned.</p>
           <ul class="hero__skills mono" aria-label="Core skills">
-            <li><a href="#skills" data-sound>Embedded sensing</a></li>
-            <li><a href="#skills" data-sound>Sensor calibration</a></li>
-            <li><a href="#skills" data-sound>Water-balance simulation</a></li>
-            <li><a href="#skills" data-sound>Yield modelling</a></li>
+            <li><a href="#skills">Embedded sensing</a></li>
+            <li><a href="#skills">Sensor calibration</a></li>
+            <li><a href="#skills">Water-balance simulation</a></li>
+            <li><a href="#skills">Yield modelling</a></li>
           </ul>
         </div>
       </div>
-      <a href="#about" class="hero__scroll mono" data-sound>
+      <a href="#about" class="hero__scroll mono">
         <span>Scroll</span><i></i>
       </a>
     </section>
@@ -158,13 +153,13 @@
           <span class="section__label mono">Research</span>
         </header>
         <p class="about__statement" data-split>
-          How little water does a rice field <em>actually need,</em> and can a cheap sensor be trusted to decide when it gets more?
+          Fields change every day. Can cheap sensors and a controller that <em>learns as it goes</em> decide what a crop needs?
         </p>
-        <p class="about__now mono" data-reveal><span class="about__now-dot" aria-hidden="true"></span>Open to MS and PhD positions in irrigation, water management and precision agriculture <a href="#contact" data-sound>Get in touch ↓</a></p>
+        <p class="about__now mono" data-reveal><span class="about__now-dot" aria-hidden="true"></span>Open to MS and PhD positions in precision agriculture, irrigation and agricultural AI <a href="#contact">Get in touch ↓</a></p>
         <div class="about__grid">
           <div class="about__copy" data-reveal>
             <p>Boro rice takes most of the irrigation water in Bangladesh, and fields are usually kept flooded rather than watered by measurement. My BSc thesis at Bangladesh Agricultural University tackled the hardware side: an ESP32 controller that reads the water level with four ultrasonic sensors and runs the pump only below a set height, tested in a lysimeter at BINA.</p>
-            <p>Since then I have worked on the two questions the rig raised. Can a controller follow Safe AWD rules over a full Boro season, and what does it save? And can public weather data predict district rice yields well enough to plan with? Both are open source below, with the limits stated plainly. Since 2024 I have also worked in leaf quality and compliance at BAT Bangladesh, which taught me how field data is collected and checked at scale.</p>
+            <p>Since then I have worked on the two questions the rig raised. Can a controller follow Safe AWD rules over a full Boro season, and what does it save? And can public weather data predict district rice yields well enough to plan with? Both are open source below, with the limits stated plainly. Both controllers so far follow fixed rules, and fixed rules struggle when the weather shifts or when yield and water pull in opposite directions. That is the problem I want to work on next. Since 2024 I have also worked in leaf quality and compliance at BAT Bangladesh, which taught me how field data is collected and checked at scale.</p>
           </div>
           <dl class="stats">
             <div class="stat" data-reveal>
@@ -187,35 +182,35 @@
         </div>
 
         <div class="path" data-reveal>
-          <p class="path__spine"><span class="mono">The thread</span>Everything here comes back to one question: how far can you trust a measurement from the field before you act on it? I asked it of a sensor in my thesis, of a whole season in the simulator, of public weather data in CropPred, and every working day at BAT.</p>
+          <p class="path__spine"><span class="mono">The thread</span>Everything here comes back to one question: how far can you trust a measurement from the field before you act on it? I asked it of a sensor in my thesis, of a whole season in the simulator, of public weather data in CropPred, and every working day at BAT. Next I want to ask it of a controller that learns.</p>
           <ol class="path__list">
-            <li class="path__stop"><a href="#volunteering" data-sound><span class="mono path__when">2017</span><b>BAU</b><span class="path__what">Agricultural engineering, farm power and machinery. Ran the Career Club and did part-time design work.</span></a></li>
-            <li class="path__stop"><a href="#work" data-sound><span class="mono path__when">2021</span><b>Thesis rig</b><span class="path__what">Can four cheap ultrasonic sensors hold a rice field between 2 and 5 cm?</span></a></li>
-            <li class="path__stop"><a href="#experience" data-sound><span class="mono path__when">2021 to 2024</span><b>BINA</b><span class="path__what">Research assistant. Lysimeter trials and three years of irrigation field work.</span></a></li>
-            <li class="path__stop"><a href="#awards" data-sound><span class="mono path__when">2023</span><b>Silage machine</b><span class="path__what">A top-three idea at SAIYN: one machine for a smallholder's whole silage job.</span></a></li>
-            <li class="path__stop"><a href="#experience" data-sound><span class="mono path__when">2024 to now</span><b>BAT Bangladesh</b><span class="path__what">Leaf quality and compliance. Sampling, lab checks and audits across regions.</span></a></li>
-            <li class="path__stop"><a href="#awd" data-sound><span class="mono path__when">2026</span><b>V2 and CropPred</b><span class="path__what">The rig's questions, asked over a whole season and across 64 districts.</span></a></li>
-            <li class="path__stop path__stop--next"><a href="#next" data-sound><span class="mono path__when">Next</span><b>Graduate research</b><span class="path__what">Automated AWD in real fields, and yield models checked with remote sensing.</span></a></li>
+            <li class="path__stop"><a href="#volunteering"><span class="mono path__when">2017</span><b>BAU</b><span class="path__what">Agricultural engineering, farm power and machinery. Ran the Career Club and did part-time design work.</span></a></li>
+            <li class="path__stop"><a href="#work"><span class="mono path__when">2021</span><b>Thesis rig</b><span class="path__what">Can four cheap ultrasonic sensors hold a rice field between 2 and 5 cm?</span></a></li>
+            <li class="path__stop"><a href="#experience"><span class="mono path__when">2021 to 2024</span><b>BINA</b><span class="path__what">Research assistant. Lysimeter trials and three years of irrigation field work.</span></a></li>
+            <li class="path__stop"><a href="#awards"><span class="mono path__when">2023</span><b>Silage machine</b><span class="path__what">A top-three idea at SAIYN: one machine for a smallholder's whole silage job.</span></a></li>
+            <li class="path__stop"><a href="#experience"><span class="mono path__when">2024 to now</span><b>BAT Bangladesh</b><span class="path__what">Leaf quality and compliance. Sampling, lab checks and audits across regions.</span></a></li>
+            <li class="path__stop"><a href="#awd"><span class="mono path__when">2026</span><b>V2 and CropPred</b><span class="path__what">The rig's questions, asked over a whole season and across 64 districts.</span></a></li>
+            <li class="path__stop path__stop--next"><a href="#next"><span class="mono path__when">Next</span><b>Learned control</b><span class="path__what">Reinforcement learning for irrigation and fertiliser, running on the device, from a test plot to real farms.</span></a></li>
           </ol>
         </div>
         <ol class="rqs" data-reveal>
           <li class="rq-card">
-            <span class="mono rq-card__k">Water</span>
-            <h3>Alternate wetting and drying, run by a machine</h3>
-            <p>Safe AWD saves water when farmers follow it, but it needs someone to watch the field tube. I want to know how reliably a controller can do that watching, and what it saves across seasons and soils.</p>
-            <a href="#work" data-sound>Thesis rig and simulator ↓</a>
+            <span class="mono rq-card__k">Decisions</span>
+            <h3>From fixed rules to learned control</h3>
+            <p>My thesis rig used one pair of thresholds, and the simulator uses Safe AWD stage rules. Rules cannot weigh yield against water and fertiliser when conditions change. I want to test reinforcement learning policies that schedule both from live sensor data, on the device in the field.</p>
+            <a href="#next">Where I want to take it ↓</a>
           </li>
           <li class="rq-card">
             <span class="mono rq-card__k">Sensing</span>
             <h3>Cheap sensors you can trust in mud</h3>
             <p>Low-cost sensors drift, flood and fail. In my thesis, four ultrasonic sensors read the water level to 96.4% accuracy against a meter scale. The simulator adds a consensus filter that rejects a bad sensor before the pump acts.</p>
-            <a href="#awd" data-sound>Consensus filter ↓</a>
+            <a href="#awd">Consensus filter ↓</a>
           </li>
           <li class="rq-card">
             <span class="mono rq-card__k">Prediction</span>
             <h3>District yields from public data</h3>
             <p>CropPred tests whether NASA POWER weather improves rice yield estimates for Bangladesh beyond a simple trend. So far it does not, and finding out why is the interesting part.</p>
-            <a href="#croppred" data-sound>CropPred results ↓</a>
+            <a href="#croppred">CropPred results ↓</a>
           </li>
         </ol>
 
@@ -228,52 +223,52 @@
           <li class="skillmap__row">
             <div class="skillmap__k"><h3>Embedded systems</h3><span class="mono">ESP32 · C (Arduino) · HC-SR04 · relays</span></div>
             <p>Built an irrigation controller from an ESP32, four ultrasonic sensors and a relay-switched 12 V pump, with Blynk monitoring and IFTTT logging.</p>
-            <div class="skillmap__ev"><button type="button" class="ev" data-sheet="d-how" data-sound>V1 thesis rig <span aria-hidden="true">+</span></button></div>
+            <div class="skillmap__ev"><button type="button" class="ev" data-sheet="d-how">V1 thesis rig <span aria-hidden="true">+</span></button></div>
           </li>
           <li class="skillmap__row">
             <div class="skillmap__k"><h3>Sensor calibration</h3><span class="mono">Meter-scale reference · accuracy analysis</span></div>
             <p>Calibrated ultrasonic water-height readings against a meter scale in a BINA lysimeter and reported 96.4% mean accuracy.</p>
-            <div class="skillmap__ev"><button type="button" class="ev" data-sheet="d-how" data-sound>Accuracy figure <span aria-hidden="true">+</span></button></div>
+            <div class="skillmap__ev"><button type="button" class="ev" data-sheet="d-how">Accuracy figure <span aria-hidden="true">+</span></button></div>
           </li>
           <li class="skillmap__row">
             <div class="skillmap__k"><h3>Bench and lysimeter testing</h3><span class="mono">Model box · lysimeter · threshold control</span></div>
             <p>Tuned the controller in a model box, then installed it in a lysimeter, logging pump switching at the 2 cm and 5 cm thresholds.</p>
-            <div class="skillmap__ev"><button type="button" class="ev" data-sheet="d-how" data-sound>Pump operation <span aria-hidden="true">+</span></button><button type="button" class="ev" data-sheet="d-evo" data-sound>V1 vs V2 <span aria-hidden="true">+</span></button></div>
+            <div class="skillmap__ev"><button type="button" class="ev" data-sheet="d-how">Pump operation <span aria-hidden="true">+</span></button><button type="button" class="ev" data-sheet="d-evo">V1 vs V2 <span aria-hidden="true">+</span></button></div>
           </li>
           <li class="skillmap__row">
             <div class="skillmap__k"><h3>Process simulation</h3><span class="mono">Water balance · state machines · sensitivity analysis</span></div>
             <p>Simulated a 157-day Boro season with a daily water balance, stage-aware Safe AWD control and consensus filtering, plus an 18-run sensitivity study.</p>
-            <div class="skillmap__ev"><button type="button" class="ev" data-sheet="d-awd" data-sound>Method & results <span aria-hidden="true">+</span></button><a class="ev" href="https://tahmidxp96.github.io/automated-irrigation-simulator/" target="_blank" rel="noopener" data-sound>Run it <span aria-hidden="true">↗</span></a></div>
+            <div class="skillmap__ev"><button type="button" class="ev" data-sheet="d-awd">Method & results <span aria-hidden="true">+</span></button><a class="ev" href="https://tahmidxp96.github.io/automated-irrigation-simulator/" target="_blank" rel="noopener">Run it <span aria-hidden="true">↗</span></a></div>
           </li>
           <li class="skillmap__row">
             <div class="skillmap__k"><h3>Data analysis and ML</h3><span class="mono">Python · XGBoost · cross-validation · baselines</span></div>
             <p>Built a district rice-yield model, tested it against three baselines on real yields, and reported that weather does not yet help.</p>
-            <div class="skillmap__ev"><button type="button" class="ev" data-sheet="d-crop" data-sound>Method & results <span aria-hidden="true">+</span></button></div>
+            <div class="skillmap__ev"><button type="button" class="ev" data-sheet="d-crop">Method & results <span aria-hidden="true">+</span></button></div>
           </li>
           <li class="skillmap__row">
             <div class="skillmap__k"><h3>Climate and reanalysis data</h3><span class="mono">ERA5 · NASA POWER</span></div>
             <p>Drove the field water balance with ERA5 weather and built season features for 64 districts from NASA POWER.</p>
-            <div class="skillmap__ev"><button type="button" class="ev" data-sheet="d-awd" data-sound>AWD <span aria-hidden="true">+</span></button><button type="button" class="ev" data-sheet="d-crop" data-sound>CropPred <span aria-hidden="true">+</span></button></div>
+            <div class="skillmap__ev"><button type="button" class="ev" data-sheet="d-awd">AWD <span aria-hidden="true">+</span></button><button type="button" class="ev" data-sheet="d-crop">CropPred <span aria-hidden="true">+</span></button></div>
           </li>
           <li class="skillmap__row">
             <div class="skillmap__k"><h3>Reproducible open research</h3><span class="mono">GitHub · CI · documented limits</span></div>
             <p>All code is public. CropPred's CI fails if rerunning the pipeline changes its published data, and each project states its limits.</p>
-            <div class="skillmap__ev"><a class="ev" href="https://github.com/tahmidxp96" target="_blank" rel="noopener" data-sound>GitHub <span aria-hidden="true">↗</span></a></div>
+            <div class="skillmap__ev"><a class="ev" href="https://github.com/tahmidxp96" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></div>
           </li>
           <li class="skillmap__row">
             <div class="skillmap__k"><h3>Scientific writing</h3><span class="mono">Poster · journal articles · report · manuscript</span></div>
             <p>First-author ICAMBE poster, two co-authored journal articles, a BSc project report, and an IEEE-style manuscript drafted for the simulator.</p>
-            <div class="skillmap__ev"><a class="ev" href="#research" data-sound>Publications <span aria-hidden="true">↓</span></a></div>
+            <div class="skillmap__ev"><a class="ev" href="#research">Publications <span aria-hidden="true">↓</span></a></div>
           </li>
           <li class="skillmap__row">
             <div class="skillmap__k"><h3>Field data quality</h3><span class="mono">Sampling · lab checks · audits</span></div>
             <p>At BAT Bangladesh: field and laboratory sampling, quality-index monitoring and compliance reviews across regional operations.</p>
-            <div class="skillmap__ev"><a class="ev" href="#experience" data-sound>Experience <span aria-hidden="true">↓</span></a></div>
+            <div class="skillmap__ev"><a class="ev" href="#experience">Experience <span aria-hidden="true">↓</span></a></div>
           </li>
           </ol>
         </div>
-        <p class="about__next" id="next" data-reveal><span class="mono">Next</span>In a graduate group I would like to take this from simulation to the field: measure water use and yield under automated AWD against flooded controls, and test yield models on real district data with remote sensing.</p>
-        <p class="bridge" data-reveal><span class="bridge__text">It started with one rig, in a lysimeter at BINA.</span> <a href="#work" data-sound>The thesis <span aria-hidden="true">↓</span></a></p>
+        <p class="about__next" id="next" data-reveal><span class="mono">Next</span>In a graduate group I want to move from fixed rules to controllers that learn: reinforcement learning policies that schedule irrigation and fertiliser from real-time sensor data, run on low-power hardware in the field, and balance yield against water and chemical use. I would build it in steps: a basic policy in simulation, then on a controlled test plot, then more robust policies for messy field conditions, and finally a full system on working farms.</p>
+        <p class="bridge" data-reveal><span class="bridge__text">It started with one rig, in a lysimeter at BINA.</span> <a href="#work">The thesis <span aria-hidden="true">↓</span></a></p>
       </div>
     </section>
 
@@ -412,8 +407,8 @@
         </div>
 
         <div class="work__actions" data-reveal>
-          <button class="btn btn--more" type="button" data-sheet="d-how" data-sound>Method, results &amp; figures <span class="more__plus" aria-hidden="true">+</span></button>
-          <button class="btn btn--more" type="button" data-sheet="d-evo" data-sound>V1 rig vs V2 redesign <span class="more__plus" aria-hidden="true">+</span></button>
+          <button class="btn btn--more" type="button" data-sheet="d-how">Method, results &amp; figures <span class="more__plus" aria-hidden="true">+</span></button>
+          <button class="btn btn--more" type="button" data-sheet="d-evo">V1 rig vs V2 redesign <span class="more__plus" aria-hidden="true">+</span></button>
         </div>
         <div class="sheet-src" id="d-how" hidden data-kicker="BSc thesis · December 2021" data-title="Design and development of an automated irrigation system for rice field">
 <p class="sheet__lead">My BSc project report at Bangladesh Agricultural University, December 2021. It had two objectives: build a low-cost automated irrigation system for rice fields in Bangladesh, and measure how accurate its ultrasonic sensors are.</p>
@@ -463,7 +458,7 @@
               <span class="mono evo__year">2026</span>
               <h4>V2 · Redesign, simulated</h4>
               <p>ESP8266 sensor nodes on solar power read field-water tubes and report to an ESP32 gateway over ESP-NOW. Safe AWD stage rules and ERA5 weather, simulated over a 157-day Boro season.</p>
-              <a class="evo__link" href="#awd" data-sound>See the project <span aria-hidden="true">↓</span></a>
+              <a class="evo__link" href="#awd">See the project <span aria-hidden="true">↓</span></a>
             </li>
           </ol>
           </div>
@@ -484,7 +479,7 @@
 
         </div>
 </div>
-        <p class="bridge" data-reveal><span class="bridge__text">The rig showed the sensors could be trusted in a tank of water. Whether automatic control saves water over a whole season, and whether weather can tell you the yield, were questions for software.</span> <a href="#projects" data-sound>Where it went next <span aria-hidden="true">↓</span></a></p>
+        <p class="bridge" data-reveal><span class="bridge__text">The rig showed the sensors could be trusted in a tank of water. Whether automatic control saves water over a whole season, and whether weather can tell you the yield, were questions for software.</span> <a href="#projects">Where it went next <span aria-hidden="true">↓</span></a></p>
       </div>
     </section>
 
@@ -496,7 +491,7 @@
         </header>
         <div class="projects__intro">
           <h2 class="display display--sm" data-split>Where the thesis <em>went next.</em></h2>
-          <p class="projects__lede" data-reveal>The rig left two questions it could not answer on its own. The simulator and CropPred take them on, in my own time and in the open. The third project is a Kindle dictionary I wanted as a reader. All three are on <a href="https://github.com/tahmidxp96" target="_blank" rel="noopener" data-sound>GitHub</a>.</p>
+          <p class="projects__lede" data-reveal>The rig left two questions it could not answer on its own. The simulator and CropPred take them on, in my own time and in the open. The third project is a Kindle dictionary I wanted as a reader. All three are on <a href="https://github.com/tahmidxp96" target="_blank" rel="noopener">GitHub</a>.</p>
         </div>
 
         <article class="proj proj--flip proj--awd" id="awd" data-reveal>
@@ -512,7 +507,7 @@
           <div class="proj__body">
             <span class="proj__num mono">V2 redesign · Simulation · 2026</span>
             <h3>Automated AWD Irrigation Simulator</h3>
-            <p class="proj__from mono"><a href="#work" data-sound>↑ V2 of my BSc thesis rig</a></p>
+            <p class="proj__from mono"><a href="#work">↑ V2 of my BSc thesis rig</a></p>
             <p class="proj__tagline">A browser-based digital twin of a four-sensor controller for Safe Alternate Wetting and Drying in Boro rice.</p>
             <p class="proj__q"><span class="mono">Question</span>How much water can automated Safe AWD save over a full Boro season, and can four cheap sensors run it safely?</p>
             <dl class="proj__metrics">
@@ -523,9 +518,9 @@
             <p class="proj__note">*Simulated, 2024 season. Sensor accuracy measured at BINA.</p>
             <ul class="chips chips--quiet"><li>TypeScript</li><li>ERA5 reanalysis</li><li>State machines</li><li>Ultrasonic sensing</li></ul>
             <div class="proj__links">
-              <button class="btn btn--more" type="button" data-sheet="d-awd" data-sound>Method, results &amp; limits <span class="more__plus" aria-hidden="true">+</span></button>
-              <a class="btn btn--solid" href="https://tahmidxp96.github.io/automated-irrigation-simulator/" target="_blank" rel="noopener" data-sound>Run the simulator <span aria-hidden="true">↗</span></a>
-              <a class="btn" href="https://github.com/tahmidxp96/automated-irrigation-simulator" target="_blank" rel="noopener" data-sound>Code on GitHub <span aria-hidden="true">↗</span></a>
+              <button class="btn btn--more" type="button" data-sheet="d-awd">Method, results &amp; limits <span class="more__plus" aria-hidden="true">+</span></button>
+              <a class="btn btn--solid" href="https://tahmidxp96.github.io/automated-irrigation-simulator/" target="_blank" rel="noopener">Run the simulator <span aria-hidden="true">↗</span></a>
+              <a class="btn" href="https://github.com/tahmidxp96/automated-irrigation-simulator" target="_blank" rel="noopener">Code on GitHub <span aria-hidden="true">↗</span></a>
             </div>
           </div>
 
@@ -616,9 +611,9 @@
             </dl>
             <ul class="chips chips--quiet"><li>Python</li><li>XGBoost</li><li>Next.js</li><li>NASA POWER</li><li>pytest</li></ul>
             <div class="proj__links">
-              <button class="btn btn--more" type="button" data-sheet="d-crop" data-sound>Method, results &amp; limits <span class="more__plus" aria-hidden="true">+</span></button>
-              <a class="btn btn--solid" href="https://tahmidxp96.github.io/CropPred/" target="_blank" rel="noopener" data-sound>Open the live site <span aria-hidden="true">↗</span></a>
-              <a class="btn" href="https://github.com/tahmidxp96/CropPred" target="_blank" rel="noopener" data-sound>Source <span aria-hidden="true">↗</span></a>
+              <button class="btn btn--more" type="button" data-sheet="d-crop">Method, results &amp; limits <span class="more__plus" aria-hidden="true">+</span></button>
+              <a class="btn btn--solid" href="https://tahmidxp96.github.io/CropPred/" target="_blank" rel="noopener">Open the live site <span aria-hidden="true">↗</span></a>
+              <a class="btn" href="https://github.com/tahmidxp96/CropPred" target="_blank" rel="noopener">Source <span aria-hidden="true">↗</span></a>
             </div>
           </div>
 
@@ -692,8 +687,8 @@
             <p class="proj__tagline">An open-source Bengali–English dictionary for Kindle, with more than 145,000 entries.</p>
             <ul class="chips chips--quiet"><li>Python</li><li>SQLite</li><li>GitHub Actions</li><li>Kindle / MOBI</li></ul>
             <div class="proj__links">
-              <button class="btn btn--more" type="button" data-sheet="d-sv" data-sound>How it's built <span class="more__plus" aria-hidden="true">+</span></button>
-              <a class="btn" href="https://github.com/tahmidxp96/Shobdo-Vandar" target="_blank" rel="noopener" data-sound>Source <span aria-hidden="true">↗</span></a>
+              <button class="btn btn--more" type="button" data-sheet="d-sv">How it's built <span class="more__plus" aria-hidden="true">+</span></button>
+              <a class="btn" href="https://github.com/tahmidxp96/Shobdo-Vandar" target="_blank" rel="noopener">Source <span aria-hidden="true">↗</span></a>
             </div>
           </div>
           <div class="sheet-src" id="d-sv" hidden data-kicker="Shobdo Vandar" data-title="How the dictionary is built">
@@ -707,7 +702,7 @@
 </ol>
 </div>
         </article>
-        <p class="bridge" data-reveal><span class="bridge__text">Along the way, the work went into a poster, a report and two co-authored papers.</span> <a href="#research" data-sound>Publications <span aria-hidden="true">↓</span></a></p>
+        <p class="bridge" data-reveal><span class="bridge__text">Along the way, the work went into a poster, a report and two co-authored papers.</span> <a href="#research">Publications <span aria-hidden="true">↓</span></a></p>
       </div>
     </section>
 
@@ -718,11 +713,11 @@
           <span class="section__label mono">Publications</span>
         </header>
         <h2 class="display display--sm" data-split>Papers, a poster and <em>my thesis.</em></h2>
-        <p class="pubs__note" data-reveal>Full citations as published, with my name in bold. Also on <a href="https://www.researchgate.net/profile/Tahmid-Hassan-Khan-2" target="_blank" rel="noopener" data-sound>ResearchGate ↗</a></p>
+        <p class="pubs__note" data-reveal>Full citations as published, with my name in bold. Also on <a href="https://www.researchgate.net/profile/Tahmid-Hassan-Khan-2" target="_blank" rel="noopener">ResearchGate ↗</a></p>
 
         <ul class="pubs">
           <li>
-            <a class="pub" href="https://www.researchgate.net/publication/389261751_Automated_Irrigation_for_Rice_Fields_A_Sustainable_Solution_for_Efficient_Water_Management_System_Design_Acknowledgement" target="_blank" rel="noopener" data-sound>
+            <a class="pub" href="https://www.researchgate.net/publication/389261751_Automated_Irrigation_for_Rice_Fields_A_Sustainable_Solution_for_Efficient_Water_Management_System_Design_Acknowledgement" target="_blank" rel="noopener">
               <span class="pub__year mono">2025</span>
               <span class="pub__title">Automated irrigation for rice fields: a sustainable solution for efficient water management</span>
               <span class="pub__venue"><span class="pub__tag mono">Conference poster · First author</span><span class="pub__cite"><b>Khan, M. T. H.</b>, Islam, M. A., Al Mamun, M. R., Upoma, S. M., &amp; Rabbani, M. A. (2025, February 12–13). <i>Automated irrigation for rice fields: A sustainable solution for efficient water management</i> [Poster 57]. 1st International Conference on Agricultural Machinery and Bioresource Engineering (ICAMBE), Mymensingh, Bangladesh.</span></span>
@@ -730,7 +725,7 @@
             </a>
           </li>
           <li>
-            <a class="pub" href="https://www.researchgate.net/publication/379479936" target="_blank" rel="noopener" data-sound>
+            <a class="pub" href="https://www.researchgate.net/publication/379479936" target="_blank" rel="noopener">
               <span class="pub__year mono">2024</span>
               <span class="pub__title">Technical evaluation of low-head drip irrigation system</span>
               <span class="pub__venue"><span class="pub__tag mono">Journal article · Co-author</span><span class="pub__cite">Hasan, M. A., et al., including <b>Khan, M. T. H.</b> (2024). Technical evaluation of low-head drip irrigation system. <i>Global Research in Environment and Sustainability, 2</i>(1), 19–28.</span></span>
@@ -738,7 +733,7 @@
             </a>
           </li>
           <li>
-            <a class="pub" href="https://doi.org/10.3389/fpubh.2020.559437" target="_blank" rel="noopener" data-sound>
+            <a class="pub" href="https://doi.org/10.3389/fpubh.2020.559437" target="_blank" rel="noopener">
               <span class="pub__year mono">2020</span>
               <span class="pub__title">Prediction of epidemics trend of COVID-19 in Bangladesh</span>
               <span class="pub__venue"><span class="pub__tag mono">Journal article · Co-author · DOI 10.3389/fpubh.2020.559437</span><span class="pub__cite">Hassan, R., Dosar, A. S., Mondol, J. K., <b>Khan, T. H.</b>, Noman, A. A., Sayem, M. S., Hasan, M., &amp; Juyena, N. S. (2020). Prediction of epidemics trend of COVID-19 in Bangladesh. <i>Frontiers in Public Health, 8</i>, 559437.</span></span>
@@ -746,7 +741,7 @@
             </a>
           </li>
           <li>
-            <a class="pub" href="#work" data-sound>
+            <a class="pub" href="#work">
               <span class="pub__year mono">2021</span>
               <span class="pub__title">Design and development of an automated irrigation system for rice field</span>
               <span class="pub__venue"><span class="pub__tag mono">BSc project report · Farm Power and Machinery</span><span class="pub__cite"><b>Khan, M. T. H.</b> (2021). <i>Design and development of an automated irrigation system for rice field</i> [BSc project report]. Bangladesh Agricultural University, Mymensingh.</span></span>
@@ -754,7 +749,7 @@
             </a>
           </li>
         </ul>
-        <p class="bridge" data-reveal><span class="bridge__text">Alongside the research, the day jobs: five years of collecting field data and checking whether it holds up.</span> <a href="#experience" data-sound>Experience <span aria-hidden="true">↓</span></a></p>
+        <p class="bridge" data-reveal><span class="bridge__text">Alongside the research, the day jobs: five years of collecting field data and checking whether it holds up.</span> <a href="#experience">Experience <span aria-hidden="true">↓</span></a></p>
       </div>
     </section>
 
@@ -773,11 +768,11 @@
             <div class="job__main">
               <img class="org-logo" src="assets/logos/bat-bangladesh.png" alt="BAT Bangladesh logo" width="172" height="79" loading="lazy">
               <h3>Agri-Business Product Stewardship Officer</h3>
-              <p class="job__org"><a href="https://www.batbangladesh.com/" target="_blank" rel="noopener" data-sound>BAT Bangladesh</a> · Full-time</p>
+              <p class="job__org"><a href="https://www.batbangladesh.com/" target="_blank" rel="noopener">BAT Bangladesh</a> · Full-time</p>
             </div>
             <div class="job__body">
               <p class="job__sum">Keeping leaf quality and compliance on track across BAT's regional operations, from seedbed to buying.</p>
-              <button class="job__more" type="button" data-sheet="d-job1" data-sound>Details <span class="more__plus" aria-hidden="true">+</span></button>
+              <button class="job__more" type="button" data-sheet="d-job1">Details <span class="more__plus" aria-hidden="true">+</span></button>
               <div class="sheet-src" id="d-job1" hidden data-kicker="Experience · Aug 2026 to Present · BAT Bangladesh" data-title="Agri-Business Product Stewardship Officer">
               <ul class="job__points">
                 <li>Support consistent leaf quality from seedbed to buying by monitoring quality indicators, reviewing crop-mapping results and giving practical feedback to regional teams.</li>
@@ -792,11 +787,11 @@
             <div class="job__main">
               <img class="org-logo" src="assets/logos/bat-bangladesh.png" alt="BAT Bangladesh logo" width="172" height="79" loading="lazy">
               <h3>Leaf Quality Officer</h3>
-              <p class="job__org"><a href="https://www.batbangladesh.com/" target="_blank" rel="noopener" data-sound>BAT Bangladesh</a> · Full-time</p>
+              <p class="job__org"><a href="https://www.batbangladesh.com/" target="_blank" rel="noopener">BAT Bangladesh</a> · Full-time</p>
             </div>
             <div class="job__body">
               <p class="job__sum">Ran quality checks from the growing cycle to leaf buying, and trained farmers and field teams to keep quality high.</p>
-              <button class="job__more" type="button" data-sheet="d-job2" data-sound>Details <span class="more__plus" aria-hidden="true">+</span></button>
+              <button class="job__more" type="button" data-sheet="d-job2">Details <span class="more__plus" aria-hidden="true">+</span></button>
               <div class="sheet-src" id="d-job2" hidden data-kicker="Experience · Aug 2024 to Aug 2026 · BAT Bangladesh" data-title="Leaf Quality Officer">
               <ul class="job__points">
                 <li>Supported the supply of quality leaf by monitoring performance through the growing cycle and turning quality-index and crop-mapping findings into practical feedback for regional teams.</li>
@@ -815,7 +810,7 @@
             </div>
             <div class="job__body">
               <p class="job__sum">Built my BINA-funded thesis irrigation rig, then redesigned it with ESP-NOW sensor nodes and solar power.</p>
-              <button class="job__more" type="button" data-sheet="d-job3" data-sound>Details <span class="more__plus" aria-hidden="true">+</span></button>
+              <button class="job__more" type="button" data-sheet="d-job3">Details <span class="more__plus" aria-hidden="true">+</span></button>
               <div class="sheet-src" id="d-job3" hidden data-kicker="Experience · Oct 2021 to Aug 2024 · BINA" data-title="Research Assistant">
               <p>Quantitative research and irrigation management in Mymensingh. Installed my BSc thesis rig in a BINA lysimeter: an ESP32 reading four HC-SR04 ultrasonic sensors, switching a 12 V pump through a relay at set water heights, with Blynk monitoring and IFTTT logging to Google Sheets. Checked the sensors against a meter scale (96.4% mean accuracy). Later redesigned the system (V2) with ESP8266 sensor nodes linked over ESP-NOW, solar-powered nodes and stage-wise control, and simulated the redesign over full seasons.</p>
 </div>
@@ -838,7 +833,7 @@
             <p>gAgro · Part-time</p>
           </div>
         </div>
-        <p class="bridge" data-reveal><span class="bridge__text">The machinery side of my degree showed up somewhere else too: a silage machine for smallholders.</span> <a href="#awards" data-sound>Awards <span aria-hidden="true">↓</span></a></p>
+        <p class="bridge" data-reveal><span class="bridge__text">The machinery side of my degree showed up somewhere else too: a silage machine for smallholders.</span> <a href="#awards">Awards <span aria-hidden="true">↓</span></a></p>
       </div>
     </section>
 
@@ -887,8 +882,8 @@
           </div>
 
           <div class="award__actions">
-            <button class="btn btn--more" type="button" data-sheet="d-silage" data-sound>See the machine &amp; team <span class="more__plus" aria-hidden="true">+</span></button>
-          <a class="btn btn--ink" href="https://www.researchgate.net/publication/373658882_All-in-one_Silage_Machine" target="_blank" rel="noopener" data-sound>See the poster on ResearchGate <span aria-hidden="true">↗</span></a>
+            <button class="btn btn--more" type="button" data-sheet="d-silage">See the machine &amp; team <span class="more__plus" aria-hidden="true">+</span></button>
+          <a class="btn btn--ink" href="https://www.researchgate.net/publication/373658882_All-in-one_Silage_Machine" target="_blank" rel="noopener">See the poster on ResearchGate <span aria-hidden="true">↗</span></a>
           </div>
           <div class="sheet-src" id="d-silage" hidden data-theme="paper" data-kicker="Award · SAIYN Idea Competition · May 2023" data-title="All-in-one Silage Machine">
 <p class="sheet__lead">Our team, <em>Silage Savvy</em> from Bangladesh Agricultural University, placed in the top three with the idea of an <em>All-in-one Silage Machine</em>. The competition, on the theme “Harnessing Smart Innovation for Shaping the Future Agriculture”, was run by the Smart Agro-Technology Innovation Youth Network (SAIYN) under the Appropriate Scale Mechanization Innovation Hub (ASMIH) Bangladesh, Phase II.</p>
@@ -965,7 +960,7 @@
           </div>
 </div>
         </article>
-        <p class="bridge" data-reveal><span class="bridge__text">All of it rests on a degree in farm power and machinery at BAU.</span> <a href="#toolkit" data-sound>Education <span aria-hidden="true">↓</span></a></p>
+        <p class="bridge" data-reveal><span class="bridge__text">All of it rests on a degree in farm power and machinery at BAU.</span> <a href="#toolkit">Education <span aria-hidden="true">↓</span></a></p>
       </div>
     </section>
 
@@ -994,7 +989,7 @@
               <span class="mono">Design &amp; simulation</span>
               <ul class="chips"><li>Fusion 360</li><li>CAD</li><li>Digital twins</li><li>GitHub Actions</li></ul>
             </div>
-            <button class="btn btn--more" type="button" data-sheet="d-train" data-sound>Training &amp; coursework <span class="more__plus" aria-hidden="true">+</span></button>
+            <button class="btn btn--more" type="button" data-sheet="d-train">Training &amp; coursework <span class="more__plus" aria-hidden="true">+</span></button>
           </div>
 
           <div class="edu" data-reveal>
@@ -1033,7 +1028,7 @@
           </div>
         </div>
 </div>
-        <p class="bridge" data-reveal><span class="bridge__text">Some of what BAU taught me was outside the syllabus.</span> <a href="#volunteering" data-sound>Leadership <span aria-hidden="true">↓</span></a></p>
+        <p class="bridge" data-reveal><span class="bridge__text">Some of what BAU taught me was outside the syllabus.</span> <a href="#volunteering">Leadership <span aria-hidden="true">↓</span></a></p>
       </div>
     </section>
 
@@ -1097,7 +1092,7 @@
             </article>
           </div>
         </div>
-        <p class="bridge" data-reveal><span class="bridge__text">Which brings it to now: field quality at BAT by day, and a research question I want to take into a graduate group.</span> <a href="#contact" data-sound>Get in touch <span aria-hidden="true">↓</span></a></p>
+        <p class="bridge" data-reveal><span class="bridge__text">Which brings it to now: field quality at BAT by day, and a research question I want to take into a graduate group.</span> <a href="#contact">Get in touch <span aria-hidden="true">↓</span></a></p>
       </div>
     </section>
 
@@ -1109,16 +1104,16 @@
           <span class="section__label mono">Contact</span>
         </header>
         <h2 class="contact__title" data-split>Get in <em>touch.</em></h2>
-        <p class="contact__lede" data-reveal>Today I check field data at BAT, and in my own time I build the tools to ask the same question of rice fields. Next I want to take it from simulation to real fields, in an MS or PhD in irrigation, water management or precision agriculture. If your group works on any of these, I would be glad to hear from you. My CV, with grades and referees, is available on request.</p>
-        <a class="contact__email" href="mailto:tahmidxp96@gmail.com" data-magnetic data-sound>
+        <p class="contact__lede" data-reveal>Today I check field data at BAT, and in my own time I build the tools to ask the same question of rice fields. Next I want to move from fixed rules to controllers that learn from the field, in an MS or PhD in precision agriculture, irrigation and water management, or agricultural AI. If your group works on any of these, I would be glad to hear from you. My CV, with grades and referees, is available on request.</p>
+        <a class="contact__email" href="mailto:tahmidxp96@gmail.com" data-magnetic>
           <span>tahmidxp96@gmail.com</span>
           <i aria-hidden="true">→</i>
         </a>
         <ul class="socials">
-          <li><a href="https://www.linkedin.com/in/tahmidxp96/" target="_blank" rel="noopener" data-sound data-magnetic>LinkedIn <span aria-hidden="true">↗</span></a></li>
-          <li><a href="https://github.com/tahmidxp96" target="_blank" rel="noopener" data-sound data-magnetic>GitHub <span aria-hidden="true">↗</span></a></li>
-          <li><a href="https://www.researchgate.net/profile/Tahmid-Hassan-Khan-2" target="_blank" rel="noopener" data-sound data-magnetic>ResearchGate <span aria-hidden="true">↗</span></a></li>
-          <li><a href="mailto:tahmidxp96@gmail.com?subject=CV%20request" data-sound data-magnetic>Request my CV <span aria-hidden="true">→</span></a></li>
+          <li><a href="https://www.linkedin.com/in/tahmidxp96/" target="_blank" rel="noopener" data-magnetic>LinkedIn <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/tahmidxp96" target="_blank" rel="noopener" data-magnetic>GitHub <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://www.researchgate.net/profile/Tahmid-Hassan-Khan-2" target="_blank" rel="noopener" data-magnetic>ResearchGate <span aria-hidden="true">↗</span></a></li>
+          <li><a href="mailto:tahmidxp96@gmail.com?subject=CV%20request" data-magnetic>Request my CV <span aria-hidden="true">→</span></a></li>
         </ul>
       </div>
     </section>
@@ -1128,10 +1123,10 @@
     <div class="container footer__inner">
       <span>© <span data-year>2026</span> Md. Tahmid Hassan Khan</span>
       <span class="mono">Mymensingh, Bangladesh</span>
-      <a href="#top" data-sound class="footer__top">Back to top ↑</a>
+      <a href="#top" class="footer__top">Back to top ↑</a>
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=202612021345" defer></script>
+  <script src="assets/js/main.js?v=202612021430" defer></script>
 </body>
 </html>

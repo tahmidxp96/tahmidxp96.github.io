@@ -13,10 +13,6 @@
   const lerp = (a, b, t) => a + (b - a) * t;
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
-  const store = {
-    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
-    set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* ignore */ } }
-  };
 
   /* Always open at the top: on refresh, on revisit and when iOS restores the page from its cache */
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
@@ -96,102 +92,6 @@
         rice.appendChild(l);
       }
     }
-  }
-
-  /* ------------------------------------------------------------------
-     Sound: synthesised with Web Audio, so there are no files to load.
-     Off by default. The AudioContext is only created after the visitor
-     turns sound on, which satisfies browser autoplay rules.
-     ------------------------------------------------------------------ */
-  const Sound = {
-    ctx: null, master: null, on: false, lastHover: 0,
-    ensure() {
-      if (this.ctx) return this.ctx;
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return null;
-      this.ctx = new AC();
-      this.master = this.ctx.createGain();
-      this.master.gain.value = .9;
-      const comp = this.ctx.createDynamicsCompressor();
-      this.master.connect(comp).connect(this.ctx.destination);
-      return this.ctx;
-    },
-    tone({ f1, f2 = f1, dur = .08, type = "sine", vol = .05, delay = 0, q }) {
-      if (!this.on || !this.ctx) return;
-      const c = this.ctx, t = c.currentTime + delay;
-      const o = c.createOscillator(), g = c.createGain();
-      o.type = type;
-      o.frequency.setValueAtTime(f1, t);
-      o.frequency.exponentialRampToValueAtTime(f2, t + dur);
-      g.gain.setValueAtTime(0, t);
-      g.gain.linearRampToValueAtTime(vol, t + .006);
-      g.gain.exponentialRampToValueAtTime(.0001, t + dur);
-      let node = o;
-      if (q) {
-        const bp = c.createBiquadFilter();
-        bp.type = "bandpass"; bp.frequency.value = f1; bp.Q.value = q;
-        node = o.connect(bp);
-      }
-      node.connect(g).connect(this.master);
-      o.start(t); o.stop(t + dur + .02);
-    },
-    hover() {
-      const now = performance.now();
-      if (now - this.lastHover < 70) return;
-      this.lastHover = now;
-      this.tone({ f1: 2400, f2: 1800, dur: .045, vol: .018 });
-    },
-    // a water droplet: fast upward pitch sweep with a quick decay
-    click() {
-      this.tone({ f1: 520, f2: 1500, dur: .09, vol: .07 });
-      this.tone({ f1: 1500, f2: 1100, dur: .14, vol: .02, delay: .05 });
-    },
-    chime() {
-      this.tone({ f1: 660, dur: .5, vol: .045, type: "triangle" });
-      this.tone({ f1: 990, dur: .7, vol: .035, type: "triangle", delay: .09 });
-      this.tone({ f1: 1320, dur: .8, vol: .02, type: "sine", delay: .18 });
-    },
-    tick() { this.tone({ f1: 3200, f2: 2600, dur: .02, vol: .012 }); }
-  };
-
-  function initSound() {
-    const btn = $(".sound-toggle");
-    if (!btn) return;
-    const label = $(".sound-toggle__text b", btn);
-    const set = (on, silent) => {
-      if (on) {
-        const ctx = Sound.ensure();
-        if (!ctx) return;
-        if (ctx.state === "suspended") ctx.resume();
-      }
-      Sound.on = on;
-      btn.setAttribute("aria-pressed", String(on));
-      btn.setAttribute("aria-label", on ? "Turn sound off" : "Turn sound on");
-      if (label) label.textContent = on ? "on" : "off";
-      store.set("th-sound", on ? "1" : "0");
-      if (on && !silent) Sound.chime();
-    };
-    btn.addEventListener("click", () => set(!Sound.on));
-
-    // Remembered preference: wait for the first gesture before starting audio.
-    if (store.get("th-sound") === "1") {
-      const arm = () => { set(true, true); window.removeEventListener("pointerdown", arm); window.removeEventListener("keydown", arm); };
-      window.addEventListener("pointerdown", arm, { once: true });
-      window.addEventListener("keydown", arm, { once: true });
-      btn.setAttribute("aria-pressed", "true");
-      if (label) label.textContent = "on";
-    }
-
-    const targets = "a, button, [data-sound], .chips li, .job";
-    document.addEventListener("pointerover", (e) => {
-      if (e.pointerType !== "mouse") return;
-      const t = e.target.closest(targets);
-      if (t && !t.contains(e.relatedTarget)) Sound.hover();
-    });
-    document.addEventListener("click", (e) => {
-      if (e.target.closest(".sound-toggle")) return;
-      if (e.target.closest(targets)) Sound.click();
-    });
   }
 
   /* ------------------------------------------------------------------
@@ -481,7 +381,6 @@
       current = key;
       steps.forEach((s) => s.classList.toggle("is-active", s.dataset.step === key));
       parts.forEach((p) => p.classList.toggle("is-active", p.dataset.part === key));
-      if (!quiet) Sound.tick();
     };
     activate(steps[0] ? steps[0].dataset.step : "", true);
     steps.forEach((s) => {
@@ -651,7 +550,7 @@
     sheet.innerHTML = '<div class="sheet__scrim" data-close></div>' +
       '<div class="sheet__panel" role="dialog" aria-modal="true" aria-labelledby="sheet-title" tabindex="-1">' +
       '<header class="sheet__head"><div><span class="sheet__kicker mono"></span><h2 class="sheet__title" id="sheet-title"></h2></div>' +
-      '<button class="sheet__close" type="button" aria-label="Close details" data-close data-sound>\u00d7</button></header>' +
+      '<button class="sheet__close" type="button" aria-label="Close details" data-close>\u00d7</button></header>' +
       '<div class="sheet__body"></div></div>';
     body.appendChild(sheet);
     const panel = $(".sheet__panel", sheet);
@@ -836,7 +735,6 @@
   splitWords();
   initClock();
   initNav();
-  initSound();
   initCursor();
   initMagnetic();
   initScroll();
