@@ -690,12 +690,18 @@
       '<div class="sheet__panel" role="dialog" aria-modal="true" aria-labelledby="sheet-title" tabindex="-1">' +
       '<header class="sheet__head"><div><span class="sheet__kicker mono"></span><h2 class="sheet__title" id="sheet-title"></h2></div>' +
       '<button class="sheet__close" type="button" aria-label="Close details" data-close>\u00d7</button></header>' +
-      '<div class="sheet__body"></div></div>';
+      '<div class="sheet__body"></div>' +
+      '<nav class="sheet__seq" aria-label="More projects" hidden><button type="button" class="sheet__step" data-step-to="-1"><span aria-hidden="true">←</span> <b></b></button><button type="button" class="sheet__step sheet__step--next" data-step-to="1"><b></b> <span aria-hidden="true">→</span></button></nav></div>';
     body.appendChild(sheet);
     const panel = $(".sheet__panel", sheet);
     const content = $(".sheet__body", sheet);
     const kicker = $(".sheet__kicker", sheet);
     const title = $(".sheet__title", sheet);
+    const seqNav = $(".sheet__seq", sheet);
+    const seqBtns = $$("[data-step-to]", sheet);
+    const sequence = (s) => $$(`.sheet-src[data-seq="${s.dataset.seq}"]`).map((n) => n.id);
+    const seqOf = (s) => (s && s.dataset.seq ? sequence(s) : null);
+    let seqIds = null;
     let src = null, opener = null, pushed = false, backT = 0;
 
     const putBack = () => { if (!src) return; while (content.firstChild) src.appendChild(content.firstChild); src = null; };
@@ -721,6 +727,17 @@
       sheet.classList.toggle("sheet--paper", s.dataset.theme === "paper");
       kicker.textContent = s.dataset.kicker || "";
       title.textContent = s.dataset.title || "";
+      // the panel is rebuilt from the page each time, so collect the sequence before content moves
+      seqIds = seqOf(s) || seqIds;
+      if (s.dataset.seq && seqIds) {
+        const i = seqIds.indexOf(id), n = seqIds.length;
+        seqBtns.forEach((b) => {
+          const to = seqIds[(i + Number(b.dataset.stepTo) + n) % n];
+          b.dataset.target = to;
+          $("b", b).textContent = (document.getElementById(to) || {}).dataset ? document.getElementById(to).dataset.kicker : "";
+        });
+        seqNav.hidden = false;
+      } else seqNav.hidden = true;
       while (s.firstChild) content.appendChild(s.firstChild);
       content.scrollTop = 0;
       sheet.classList.add("is-open");
@@ -745,6 +762,8 @@
     triggers.forEach((t) => t.addEventListener("click", (e) => { e.preventDefault(); open(t.dataset.sheet, t); }));
     sheet.addEventListener("click", (e) => {
       if (e.target.closest("[data-close]")) { close(); return; }
+      const step = e.target.closest("[data-step-to]");
+      if (step && step.dataset.target) { open(step.dataset.target, opener); return; }
       const a = e.target.closest('a[href^="#"]');
       if (a) {
         e.preventDefault();
@@ -818,7 +837,8 @@
     }
 
     const links = $$(".nav__links a");
-    const map = new Map(links.map((a) => [a.getAttribute("href").slice(1), a]));
+    const map = new Map();
+    links.forEach((a) => (a.dataset.for || a.getAttribute("href").slice(1)).split(" ").forEach((id) => map.set(id, a)));
     if ("IntersectionObserver" in window) {
       const io = new IntersectionObserver((entries) => {
         entries.forEach((en) => {

@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@500&display=swap&text=%20%E0%A6%85%E0%A6%86%E0%A6%87%E0%A6%89%E0%A6%8F%E0%A6%95%E0%A6%96%E0%A6%97%E0%A6%98%E0%A6%9A%E0%A6%9B%E0%A6%9C%E0%A6%9D%E0%A6%9E%E0%A6%9F%E0%A6%A0%E0%A6%A1%E0%A6%A2%E0%A6%A4%E0%A6%A5%E0%A6%A6%E0%A6%A7%E0%A6%A8%E0%A6%AA%E0%A6%AB%E0%A6%AC%E0%A6%AD%E0%A6%AE%E0%A6%AF%E0%A6%B0%E0%A6%B2%E0%A6%B6%E0%A6%B7%E0%A6%B8%E0%A6%B9%E0%A6%BE%E0%A6%BF%E0%A7%8D" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=202612021535">
+  <link rel="stylesheet" href="assets/css/style.css?v=202612021545">
 </head>
 <body>
   <!-- Custom cursor (fine pointers only) -->
@@ -37,16 +37,14 @@
     </a>
     <nav class="nav__links" aria-label="Primary">
       <a href="#about">Research</a>
-      <a href="#work">Thesis</a>
-      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#work" data-for="work projects">Work</a>
       <a href="#research">Publications</a>
       <a href="#experience">Experience</a>
-      <a href="#awards">Awards</a>
-      <a href="#toolkit">Education</a>
-      <a href="#volunteering">Volunteering</a>
-      <a href="#contact">Contact</a>
+      <a href="#awards" data-for="awards toolkit volunteering">Background</a>
     </nav>
     <div class="nav__actions">
+      <a class="nav__cta" href="mailto:tahmidxp96@gmail.com?subject=CV%20request" data-magnetic>Request CV</a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
         <span></span><span></span>
       </button>
@@ -64,10 +62,11 @@
       <a href="#experience">Experience</a>
       <a href="#awards">Awards</a>
       <a href="#toolkit">Education</a>
-      <a href="#volunteering">Volunteering</a>
+      <a href="#volunteering">Leadership</a>
       <a href="#contact">Contact</a>
     </nav>
     <div class="menu__foot">
+      <a class="menu__cta" href="mailto:tahmidxp96@gmail.com?subject=CV%20request">Request my CV →</a>
       <a href="mailto:tahmidxp96@gmail.com">tahmidxp96@gmail.com</a>
       <span>Mymensingh, Bangladesh</span>
     </div>
@@ -194,7 +193,7 @@
         <div class="path" data-reveal>
           <p class="path__spine"><span class="mono">The thread</span>Everything here comes back to one question: how far can you trust a measurement from the field before you act on it? I asked it of a sensor in my thesis, of a whole season in the simulator, of public weather data in CropPred, and every working day at BAT. Next I want to ask it of a controller that learns.</p>
           <ol class="path__list">
-            <li class="path__stop"><a href="#volunteering"><span class="mono path__when">2017</span><b>BAU</b><span class="path__what">Agricultural engineering, farm power and machinery. Ran the Career Club and did part-time design work.</span></a></li>
+            <li class="path__stop"><a href="#toolkit"><span class="mono path__when">2017</span><b>BAU</b><span class="path__what">Agricultural engineering, farm power and machinery. Ran the Career Club and did part-time design work.</span></a></li>
             <li class="path__stop"><a href="#work"><span class="mono path__when">2021</span><b>Thesis rig</b><span class="path__what">Can four cheap ultrasonic sensors hold a rice field between 2 and 5 cm?</span></a></li>
             <li class="path__stop"><a href="#experience"><span class="mono path__when">2021 to 2024</span><b>BINA</b><span class="path__what">Research assistant. Lysimeter trials and three years of irrigation field work.</span></a></li>
             <li class="path__stop"><a href="#awards"><span class="mono path__when">2023</span><b>Silage machine</b><span class="path__what">A top-three idea at SAIYN: one machine for a smallholder's whole silage job.</span></a></li>
@@ -224,7 +223,17 @@
           </li>
         </ol>
 
-        <div class="skillmap" id="skills" data-reveal>
+        <p class="about__next" id="next" data-reveal><span class="mono">Next</span>In a graduate group I want to move from fixed rules to controllers that learn: reinforcement learning policies that schedule irrigation and fertiliser from real-time sensor data, run on low-power hardware in the field, and balance yield against water and chemical use. I would build it in steps: a basic policy in simulation, then on a controlled test plot, then more robust policies for messy field conditions, and finally a full system on working farms.</p>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="section skills" id="skills">
+      <div class="container">
+        <header class="section__head">
+          <span class="section__label mono">Skills</span>
+        </header>
+        <div class="skillmap" data-reveal>
           <div class="skillmap__head">
             <span class="mono skillmap__kicker">Research skills</span>
             <h3 class="skillmap__title">What I can do, and <em>where to check it.</em></h3>
@@ -277,7 +286,6 @@
           </li>
           </ol>
         </div>
-        <p class="about__next" id="next" data-reveal><span class="mono">Next</span>In a graduate group I want to move from fixed rules to controllers that learn: reinforcement learning policies that schedule irrigation and fertiliser from real-time sensor data, run on low-power hardware in the field, and balance yield against water and chemical use. I would build it in steps: a basic policy in simulation, then on a controlled test plot, then more robust policies for messy field conditions, and finally a full system on working farms.</p>
         <p class="bridge" data-reveal><span class="bridge__text">It started with one rig, in a lysimeter at BINA.</span> <a href="#work">The thesis <span aria-hidden="true">↓</span></a></p>
       </div>
     </section>
@@ -637,7 +645,7 @@
             </div>
           </div>
 
-          <div class="sheet-src" id="d-awd" hidden data-kicker="AWD irrigation simulator" data-title="Inside the simulator">
+          <div class="sheet-src" id="d-awd" hidden data-seq="projects" data-kicker="AWD irrigation simulator" data-title="Inside the simulator">
 <dl class="rq"><div><dt class="mono">Question</dt><dd>Can a low-cost, four-sensor controller apply Safe AWD on its own for a whole Boro season, and how much water and energy does it save against continuous flooding?</dd></div><div><dt class="mono">Method</dt><dd>Daily water balance for a 157-day BRRI dhan29 season in Mymensingh on ERA5 weather. Four simulated ultrasonic tube sensors, outlier rejection by consensus, and a growth-stage state machine that sets refill bands and pump triggers. An 18-run sensitivity study over six planting dates and three percolation rates, with the DAD backup trigger on and off.</dd></div><div><dt class="mono">Result</dt><dd><strong>5.3% less irrigation water</strong> and <strong>6.1% less pump energy</strong> than continuous flooding in the default run. Savings ranged from 1.2% to 15.1% across the sensitivity runs.</dd></div><div><dt class="mono">Limits</dt><dd>These are model results, not a field trial. Grain yield is held constant at 7.2 t/ha, so the saving has no yield check yet. Only the sensor accuracy (96.4% in the 2021 lysimeter test) was measured.</dd></div><div><dt class="mono">Next</dt><dd>Run the controller on a real Boro plot beside a flooded control, measuring water applied, pump hours and grain yield.</dd></div></dl>
 <p class="sheet__lead">Four ultrasonic sensors read field-water tubes in the corners of a plot, a consensus filter throws out faulty readings, and a stage-aware state machine switches the pump. The simulator runs a full 157-day BRRI dhan29 season in Mymensingh on real ERA5 weather and compares AWD with continuous flooding. It simulates V2 of my thesis controller: a redesign with ESP8266 sensor nodes on ESP-NOW and solar power, plus the stage-wise scheduling and weather-aware control my thesis recommended. It comes with a working IEEE-style manuscript.</p>
           <div class="viz" data-reveal>
@@ -752,7 +760,7 @@
             </div>
           </div>
 
-          <div class="sheet-src" id="d-crop" hidden data-kicker="CropPred" data-title="Inside the model">
+          <div class="sheet-src" id="d-crop" hidden data-seq="projects" data-kicker="CropPred" data-title="Inside the model">
 <dl class="rq"><div><dt class="mono">Question</dt><dd>Does seasonal weather from NASA POWER improve district rice yield estimates for Bangladesh beyond a per-district trend?</dd></div><div><dt class="mono">Method</dt><dd>Season features (growing degree days, Hargreaves PET, flood and drought indices) for Aus, Aman and Boro at each district centroid. A linear trend per district and season, XGBoost on the weather anomalies, and the weather weight chosen by rolling cross-validation.</dd></div><div><dt class="mono">Result</dt><dd>On real yields for 2013 and 2014 (16 districts, 450 rows) the model scores <strong>R² 85.9%</strong> and <strong>RMSE 0.31 t/ha</strong>. Weather does not beat the trend yet, so cross-validation keeps its weight at zero.</dd></div><div><dt class="mono">Limits</dt><dd>Yield labels for all 64 districts are simulated placeholders until BBS yearbook figures are digitised. The real-yield test covers 16 districts and two years.</dd></div><div><dt class="mono">Next</dt><dd>Digitise BBS district yields, repeat the test on all 64 districts, and see whether satellite vegetation indices add what weather alone does not.</dd></div></dl>
 <p class="sheet__lead">CropPred turns NASA POWER weather into seasonal features such as growing degree days, potential evapotranspiration and flood and drought indices, fits a trend for each district and season, and lets XGBoost model the weather anomalies on top. It publishes forecasts to 2029 as a static Next.js site, and a reproducibility check in CI fails the build if rerunning the pipeline changes the published data.</p>
           <div class="viz" data-reveal>
@@ -826,7 +834,7 @@
               <a class="btn" href="https://github.com/tahmidxp96/Shobdo-Vandar" target="_blank" rel="noopener">Source <span aria-hidden="true">↗</span></a>
             </div>
           </div>
-          <div class="sheet-src" id="d-sv" hidden data-kicker="Shobdo Vandar" data-title="How the dictionary is built">
+          <div class="sheet-src" id="d-sv" hidden data-seq="projects" data-kicker="Shobdo Vandar" data-title="How the dictionary is built">
 <div class="verdict"><b class="mono">Verdict</b><p>More than <strong>145,000 entries</strong> in one Kindle dictionary, rebuilt automatically on every change. The repository also works as a guide to making Kindle dictionaries for any language pair.</p></div>
 <p class="sheet__lead">A Python pipeline merges and deduplicates several open lexicons into one database, writes Kindle-compliant XHTML and OPF files, and compiles them with KindleGen. GitHub Actions builds a fresh .mobi automatically, and the repository doubles as a guide to building Kindle dictionaries for any language pair.</p>
 <figure class="svf">
@@ -1115,7 +1123,7 @@
     <section class="section toolkit" id="toolkit">
       <div class="container">
         <header class="section__head">
-          <span class="section__label mono">Education &amp; toolkit</span>
+          <span class="section__label mono">Education</span>
         </header>
 
         <div class="toolkit__grid">
@@ -1183,7 +1191,7 @@
     <section class="section volunteering" id="volunteering">
       <div class="container">
         <header class="section__head">
-          <span class="section__label mono">Leadership &amp; volunteering</span>
+          <span class="section__label mono">Leadership</span>
         </header>
         <div class="volunteer volunteer--solo">
           <div class="volunteer__head">
@@ -1267,13 +1275,21 @@
   </main>
 
   <footer class="footer">
-    <div class="container footer__inner">
-      <span>© <span data-year>2026</span> Md. Tahmid Hassan Khan</span>
-      <span class="mono">Mymensingh, Bangladesh</span>
-      <a href="#top" class="footer__top">Back to top ↑</a>
+    <div class="container">
+      <nav class="footer__nav" aria-label="Footer">
+        <div><span class="mono">Research</span><a href="#about">Research</a><a href="#skills">Skills</a><a href="#next">Next steps</a></div>
+        <div><span class="mono">Work</span><a href="#work">Thesis</a><a href="#projects">Projects</a><a href="#research">Publications</a></div>
+        <div><span class="mono">Background</span><a href="#experience">Experience</a><a href="#awards">Awards</a><a href="#toolkit">Education</a><a href="#volunteering">Leadership</a></div>
+        <div><span class="mono">Elsewhere</span><a href="https://www.linkedin.com/in/tahmidxp96/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/tahmidxp96" target="_blank" rel="noopener">GitHub ↗</a><a href="https://www.researchgate.net/profile/Tahmid-Hassan-Khan-2" target="_blank" rel="noopener">ResearchGate ↗</a><a href="mailto:tahmidxp96@gmail.com?subject=CV%20request">Request CV →</a></div>
+      </nav>
+      <div class="footer__inner">
+        <span>© <span data-year>2026</span> Md. Tahmid Hassan Khan</span>
+        <span class="mono">Mymensingh, Bangladesh</span>
+        <a href="#top" class="footer__top">Back to top ↑</a>
+      </div>
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=202612021535" defer></script>
+  <script src="assets/js/main.js?v=202612021545" defer></script>
 </body>
 </html>
