@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@500&display=swap&text=%20%E0%A6%85%E0%A6%86%E0%A6%87%E0%A6%89%E0%A6%8F%E0%A6%95%E0%A6%96%E0%A6%97%E0%A6%98%E0%A6%9A%E0%A6%9B%E0%A6%9C%E0%A6%9D%E0%A6%9E%E0%A6%9F%E0%A6%A0%E0%A6%A1%E0%A6%A2%E0%A6%A4%E0%A6%A5%E0%A6%A6%E0%A6%A7%E0%A6%A8%E0%A6%AA%E0%A6%AB%E0%A6%AC%E0%A6%AD%E0%A6%AE%E0%A6%AF%E0%A6%B0%E0%A6%B2%E0%A6%B6%E0%A6%B7%E0%A6%B8%E0%A6%B9%E0%A6%BE%E0%A6%BF%E0%A7%8D" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=202612021209">
+  <link rel="stylesheet" href="assets/css/style.css?v=202612021231">
 </head>
 <body>
   <!-- Custom cursor (fine pointers only) -->
@@ -135,7 +135,7 @@
       </div>
 
       <div class="hero__meta">
-        <p class="hero__lede" data-reveal>Agricultural engineer from Bangladesh. I work on using less water in rice: first a field-tested irrigation controller, then a simulator that runs it through whole seasons.</p>
+        <p class="hero__lede" data-reveal>Agricultural engineer from Bangladesh. I work on using less water in rice: first an ultrasonic water-level controller for my thesis, then a simulator that runs it through whole seasons.</p>
       </div>
       <a href="#about" class="hero__scroll mono" data-sound>
         <span>Scroll</span><i></i>
@@ -155,13 +155,13 @@
         <p class="about__now mono" data-reveal><span class="about__now-dot" aria-hidden="true"></span>Open to MS and PhD positions in irrigation, water management and precision agriculture <a href="#contact" data-sound>Get in touch ↓</a></p>
         <div class="about__grid">
           <div class="about__copy" data-reveal>
-            <p>Boro rice takes most of the irrigation water in Bangladesh, and fields are usually kept flooded rather than watered by measurement. My BSc thesis at Bangladesh Agricultural University tackled the hardware side: a solar-powered controller, built at BINA, that opens a paddy valve from soil-moisture readings without needing the internet.</p>
+            <p>Boro rice takes most of the irrigation water in Bangladesh, and fields are usually kept flooded rather than watered by measurement. My BSc thesis at Bangladesh Agricultural University tackled the hardware side: an ESP32 controller that reads the water level with four ultrasonic sensors and runs the pump only below a set height, tested in a lysimeter at BINA.</p>
             <p>Since then I have worked on the two questions the rig raised. Can a controller follow Safe AWD rules over a full Boro season, and what does it save? And can public weather data predict district rice yields well enough to plan with? Both are open source below, with the limits stated plainly. Since 2024 I have also worked in leaf quality and compliance at BAT Bangladesh, which taught me how field data is collected and checked at scale.</p>
           </div>
           <dl class="stats">
             <div class="stat" data-reveal>
               <dt class="mono">Sensor accuracy, lysimeter test</dt>
-              <dd>96.5<sup>%</sup></dd>
+              <dd>96.4<sup>%</sup></dd>
             </div>
             <div class="stat" data-reveal>
               <dt class="mono">Publications &amp; posters</dt>
@@ -187,7 +187,7 @@
           <li class="rq-card">
             <span class="mono rq-card__k">Sensing</span>
             <h3>Cheap sensors you can trust in mud</h3>
-            <p>Low-cost probes drift, flood and fail. My lysimeter calibration reached 96.5% accuracy; the simulator adds a four-sensor consensus filter that rejects bad readings before the pump acts.</p>
+            <p>Low-cost sensors drift, flood and fail. In my thesis, four ultrasonic sensors read the water level to 96.4% accuracy against a meter scale. The simulator adds a consensus filter that rejects a bad sensor before the pump acts.</p>
             <a href="#awd" data-sound>Consensus filter ↓</a>
           </li>
           <li class="rq-card">
@@ -208,25 +208,25 @@
           <span class="section__label mono">BSc thesis</span>
         </header>
         <div class="work__intro">
-          <h2 class="display" data-split>Solar-powered <em>automated irrigation</em> for rice fields</h2>
+          <h2 class="display" data-split>An ultrasonic <em>water-level controller</em> for rice fields</h2>
           <div class="work__meta-wrap" data-reveal>
             <div class="work__logos">
               <img class="org-logo org-logo--sm org-logo--seal" src="assets/logos/bau.png" alt="Bangladesh Agricultural University logo" width="172" height="148" loading="lazy">
               <img class="org-logo org-logo--sm org-logo--seal" src="assets/logos/bina.png" alt="Bangladesh Institute of Nuclear Agriculture logo" width="135" height="134" loading="lazy">
             </div>
-            <p class="work__meta mono">BSc thesis, built by hand · Field-tested at BINA · 2021 to 2024</p>
+            <p class="work__meta mono">BSc project report, BAU · Tested in a lysimeter at BINA · 2021</p>
           </div>
         </div>
 
-        <p class="work__lede" data-reveal>It opens the field valve when the soil gets too dry and shuts it once the paddy is wet again. I built it for my BSc thesis and ran it in a working rice field.</p>
+        <p class="work__lede" data-reveal>Rice needs more than 2,500 litres of water for every kilogram of paddy. Four ultrasonic sensors watch the water in the field, and an ESP32 runs the pump only when the level drops below 2 cm, stopping it again at 5 cm.</p>
 
         <div class="work__layout">
           <div class="work__sticky">
-            <figure class="rig" aria-label="Diagram of the irrigation system: a solar panel powers an ESP32 controller, which reads soil moisture sensors, talks to valve nodes over ESP-NOW, and reports to a phone through Blynk.">
+            <figure class="rig" aria-label="Diagram of the 2021 thesis rig: four ultrasonic sensors on a bar measure water height in a lysimeter; an ESP32 averages them and switches a 12 volt pump through a relay; readings show on an OLED and the Blynk app and are logged to Google Sheets through IFTTT.">
               <div class="rig__readout mono">
-                <span>Soil moisture <b data-moisture>42</b>%</span>
-                <span>Valve <b data-valve>Closed</b></span>
-                <span>Link <b>ESP-NOW</b></span>
+                <span>Water height <b data-moisture>3.6</b> cm</span>
+                <span>Pump <b data-valve>Off</b></span>
+                <span>On &lt; <b>2</b> · Off ≥ <b>5</b> cm</span>
               </div>
               <svg viewBox="0 0 560 420" class="rig__svg" role="img" aria-hidden="true">
                 <defs>
@@ -236,74 +236,72 @@
                   </pattern>
                   <clipPath id="fieldclip"><rect x="250" y="268" width="290" height="92" rx="4"/></clipPath>
                 </defs>
-            
                 <rect x="0" y="360" width="560" height="60" fill="url(#soil)" opacity=".9"/>
                 <line x1="0" y1="360" x2="560" y2="360" stroke="currentColor" stroke-opacity=".25"/>
 
-            
-                <g class="rig__part" data-part="power">
-                  <g transform="translate(40 120)">
-                    <polygon points="0,60 110,40 130,90 20,110" fill="#1C2A22" stroke="#D8F26B" stroke-width="1.2"/>
-                    <g stroke="#D8F26B" stroke-opacity=".45" stroke-width=".8">
-                      <line x1="36" y1="57" x2="56" y2="105"/><line x1="73" y1="50" x2="93" y2="98"/>
-                      <line x1="10" y1="85" x2="120" y2="65"/>
-                    </g>
-                    <line x1="65" y1="100" x2="65" y2="240" stroke="currentColor" stroke-opacity=".5" stroke-width="2"/>
-                  </g>
-                  <rect x="80" y="300" width="50" height="34" rx="3" fill="#1C2A22" stroke="currentColor" stroke-opacity=".5"/>
-                  <text x="105" y="321" text-anchor="middle" class="rig__tag">LOG</text>
-                </g>
-
-            
-                <g class="rig__part" data-part="decide">
-                  <rect x="196" y="140" width="96" height="66" rx="6" fill="#16211A" stroke="#D8F26B" stroke-width="1.2"/>
-                  <rect x="222" y="158" width="44" height="30" rx="2" fill="#0E1611" stroke="#D8F26B" stroke-opacity=".5"/>
-                  <text x="244" y="177" text-anchor="middle" class="rig__tag rig__tag--accent">ESP32</text>
-                  <g stroke="#D8F26B" stroke-opacity=".5">
-                    <line x1="204" y1="150" x2="204" y2="196"/><line x1="284" y1="150" x2="284" y2="196"/>
-                  </g>
-                  <path d="M130 316 H170 V190 H196" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-dasharray="3 4"/>
-                </g>
-
-            
-                <g class="rig__part rig__signal" data-part="talk">
-                  <path d="M300 160 a24 24 0 0 1 0 34" />
-                  <path d="M312 148 a40 40 0 0 1 0 58" />
-                  <path d="M324 136 a56 56 0 0 1 0 82" />
-                </g>
-
-            
-                <g class="rig__part" data-part="sense">
-                  <line x1="300" y1="300" x2="300" y2="392" stroke="#D8F26B" stroke-width="2"/>
-                  <rect x="290" y="286" width="20" height="16" rx="3" fill="#16211A" stroke="#D8F26B"/>
-                  <circle cx="300" cy="392" r="3" fill="#D8F26B"/>
-                  <path d="M244 206 V240 H300 V286" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-dasharray="3 4"/>
-                </g>
-
-            
                 <g clip-path="url(#fieldclip)">
                   <rect x="250" y="268" width="290" height="92" fill="#13201A"/>
-                  <rect class="rig__water" x="250" y="330" width="290" height="40" fill="#6FA7A0" opacity=".55"/>
+                  <rect class="rig__water" x="250" y="309" width="290" height="60" fill="#6FA7A0" opacity=".55"/>
                 </g>
                 <rect x="250" y="268" width="290" height="92" rx="4" fill="none" stroke="currentColor" stroke-opacity=".25"/>
+                <text x="532" y="354" text-anchor="end" class="rig__tag">LYSIMETER · BINA</text>
                 <g class="rig__rice" stroke="#9DBB6A" stroke-width="1.6" stroke-linecap="round" fill="none"></g>
 
-            
-                <g class="rig__part" data-part="act">
-                  <path d="M540 240 H470 V268" fill="none" stroke="#6FA7A0" stroke-width="6" stroke-linecap="round" opacity=".7"/>
-                  <rect x="452" y="222" width="36" height="28" rx="4" fill="#16211A" stroke="#D8F26B" stroke-width="1.2"/>
-                  <circle class="rig__valve" cx="470" cy="236" r="6" fill="none" stroke="#D8F26B" stroke-width="1.5"/>
-                  <line class="rig__valve-bar" x1="464" y1="236" x2="476" y2="236" stroke="#D8F26B" stroke-width="1.5"/>
-                  <text x="470" y="212" text-anchor="middle" class="rig__tag">VALVE</text>
+                <g class="rig__part" data-part="sense">
+                  <line x1="266" y1="210" x2="266" y2="268" stroke="#7A5B36" stroke-width="3"/>
+                  <line x1="524" y1="210" x2="524" y2="268" stroke="#7A5B36" stroke-width="3"/>
+                  <rect x="258" y="204" width="274" height="10" rx="2" fill="#7A5B36"/>
+                  <g><rect x="281" y="214" width="30" height="12" rx="2" fill="#16211A" stroke="#D8F26B" stroke-width="1"/><circle cx="289" cy="220" r="3.6" fill="none" stroke="#D8F26B" stroke-opacity=".8"/><circle cx="303" cy="220" r="3.6" fill="none" stroke="#D8F26B" stroke-opacity=".8"/><line class="rig__beam" x1="296" y1="228" x2="296" y2="298"/></g><g><rect x="341" y="214" width="30" height="12" rx="2" fill="#16211A" stroke="#D8F26B" stroke-width="1"/><circle cx="349" cy="220" r="3.6" fill="none" stroke="#D8F26B" stroke-opacity=".8"/><circle cx="363" cy="220" r="3.6" fill="none" stroke="#D8F26B" stroke-opacity=".8"/><line class="rig__beam" x1="356" y1="228" x2="356" y2="298"/></g><g><rect x="401" y="214" width="30" height="12" rx="2" fill="#16211A" stroke="#D8F26B" stroke-width="1"/><circle cx="409" cy="220" r="3.6" fill="none" stroke="#D8F26B" stroke-opacity=".8"/><circle cx="423" cy="220" r="3.6" fill="none" stroke="#D8F26B" stroke-opacity=".8"/><line class="rig__beam" x1="416" y1="228" x2="416" y2="298"/></g><g><rect x="461" y="214" width="30" height="12" rx="2" fill="#16211A" stroke="#D8F26B" stroke-width="1"/><circle cx="469" cy="220" r="3.6" fill="none" stroke="#D8F26B" stroke-opacity=".8"/><circle cx="483" cy="220" r="3.6" fill="none" stroke="#D8F26B" stroke-opacity=".8"/><line class="rig__beam" x1="476" y1="228" x2="476" y2="298"/></g>
+                  <text x="395" y="196" text-anchor="middle" class="rig__tag">HC-SR04 × 4</text>
                 </g>
 
-            
+                <g class="rig__part" data-part="decide">
+                  <rect x="146" y="112" width="96" height="66" rx="6" fill="#16211A" stroke="#D8F26B" stroke-width="1.2"/>
+                  <rect x="172" y="130" width="44" height="30" rx="2" fill="#0E1611" stroke="#D8F26B" stroke-opacity=".5"/>
+                  <text x="194" y="149" text-anchor="middle" class="rig__tag rig__tag--accent">ESP32</text>
+                  <g stroke="#D8F26B" stroke-opacity=".5"><line x1="154" y1="122" x2="154" y2="168"/><line x1="234" y1="122" x2="234" y2="168"/></g>
+                  <path d="M242 150 H252 V204" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-dasharray="3 4"/>
+                </g>
+
+                <g class="rig__part" data-part="act">
+                  <rect x="168" y="248" width="52" height="24" rx="3" fill="#16211A" stroke="#D8F26B" stroke-width="1"/>
+                  <text x="194" y="264" text-anchor="middle" class="rig__tag">RELAY</text>
+                  <rect x="158" y="292" width="72" height="44" rx="8" fill="#16211A" stroke="#D8F26B" stroke-width="1.2"/>
+                  <g class="rig__impeller"><circle cx="182" cy="314" r="11" fill="none" stroke="#6FA7A0" stroke-width="1.4"/><line x1="182" y1="303" x2="182" y2="325" stroke="#6FA7A0" stroke-width="1.4"/><line x1="171" y1="314" x2="193" y2="314" stroke="#6FA7A0" stroke-width="1.4"/></g>
+                  <text x="212" y="318" text-anchor="middle" class="rig__tag">12V</text>
+                  <path class="rig__pipe" d="M230 322 H262 V300" fill="none" stroke="#6FA7A0" stroke-width="5" stroke-linecap="round" opacity=".75"/>
+                  <path d="M194 236 V248 M194 272 V292" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-dasharray="3 4"/>
+                  <rect x="58" y="300" width="58" height="28" rx="3" fill="#16211A" stroke="currentColor" stroke-opacity=".5"/>
+                  <text x="87" y="318" text-anchor="middle" class="rig__tag">12V DC</text>
+                  <path d="M116 314 H158" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-dasharray="3 4"/>
+                </g>
+
+                <g class="rig__part rig__signal" data-part="talk">
+                  <path d="M250 112 a22 22 0 0 1 22 -22"/>
+                  <path d="M250 96 a38 38 0 0 1 38 -38"/>
+                  <path d="M250 80 a54 54 0 0 1 54 -54"/>
+                  <text x="318" y="44" class="rig__tag">WI-FI · BLYNK CLOUD</text>
+                </g>
+
                 <g class="rig__part" data-part="monitor">
-                  <rect x="430" y="40" width="64" height="112" rx="10" fill="#16211A" stroke="#D8F26B" stroke-width="1.2"/>
-                  <rect x="440" y="56" width="44" height="64" rx="3" fill="#0E1611"/>
-                  <polyline points="444,108 452,96 460,100 468,84 476,90 482,74" fill="none" stroke="#D8F26B" stroke-width="1.4"/>
-                  <circle cx="462" cy="136" r="5" fill="none" stroke="#D8F26B" stroke-opacity=".6"/>
-                  <path d="M336 170 C 380 160 400 120 430 100" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-dasharray="3 4"/>
+                  <rect x="146" y="190" width="96" height="46" rx="4" fill="#0E1611" stroke="#D8F26B" stroke-width="1"/>
+                  <text x="156" y="207" class="rig__tag rig__tag--accent" data-oled-h>AVG 3.6 cm</text>
+                  <text x="156" y="225" class="rig__tag" data-oled-p>PUMP OFF</text>
+                  <rect x="450" y="56" width="64" height="112" rx="10" fill="#16211A" stroke="#D8F26B" stroke-width="1.2"/>
+                  <rect x="460" y="72" width="44" height="64" rx="3" fill="#0E1611"/>
+                  <text x="482" y="98" text-anchor="middle" class="rig__tag rig__tag--accent" data-oled-h2>3.6</text>
+                  <text x="482" y="114" text-anchor="middle" class="rig__tag">cm</text>
+                  <circle cx="482" cy="152" r="5" fill="none" stroke="#D8F26B" stroke-opacity=".6"/>
+                  <path d="M310 70 C 360 70 410 80 450 96" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-dasharray="3 4"/>
+                </g>
+
+                <g class="rig__part" data-part="log">
+                  <rect x="30" y="40" width="92" height="72" rx="4" fill="#16211A" stroke="#D8F26B" stroke-width="1.2"/>
+                  <rect x="30" y="40" width="92" height="14" rx="4" fill="#D8F26B" opacity=".25"/>
+                  <g stroke="#D8F26B" stroke-opacity=".35"><line x1="30" y1="68" x2="122" y2="68"/><line x1="30" y1="82" x2="122" y2="82"/><line x1="30" y1="96" x2="122" y2="96"/><line x1="66" y1="54" x2="66" y2="112"/><line x1="96" y1="54" x2="96" y2="112"/></g>
+                  <text x="76" y="128" text-anchor="middle" class="rig__tag">GOOGLE SHEETS</text>
+                  <path d="M146 140 C 132 140 128 110 122 100" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-dasharray="3 4"/>
+                  <text x="108" y="150" text-anchor="middle" class="rig__tag">IFTTT</text>
                 </g>
               </svg>
             </figure>
@@ -311,73 +309,57 @@
 
           <ol class="steps">
             <li class="step" data-step="sense">
-              <h3>Soil moisture probes</h3>
-              <p>Moisture probes in the paddy report soil water content continuously, and the controller waters only when the readings call for it.</p>
+              <h3>Four ultrasonic sensors</h3>
+              <p>Four HC-SR04 sensors on a wooden bar point down at the water. Each one measures its distance to the water surface.</p>
             </li>
             <li class="step" data-step="decide">
-              <h3>ESP8266 and ESP32 controllers</h3>
-              <p>ESP8266 and ESP32 microcontrollers, programmed in C through the Arduino IDE, compare readings against moisture thresholds and decide when to water.</p>
-            </li>
-            <li class="step" data-step="talk">
-              <h3>ESP-NOW radio between nodes</h3>
-              <p>Nodes communicate over ESP-NOW, a low-latency wireless protocol that keeps the system working in fields with no connectivity.</p>
+              <h3>Water height, averaged</h3>
+              <p>The ESP32 subtracts each reading from that sensor's stored distance to the ground, then averages the four water heights.</p>
             </li>
             <li class="step" data-step="act">
-              <h3>Motorised water valves</h3>
-              <p>Controllers drive water valves directly, opening when the soil runs dry and closing once the field reaches its target level.</p>
+              <h3>Relay and a 12 V pump</h3>
+              <p>Below the pump-on threshold of 2 cm the ESP32 switches a 12 V DC pump through a 5 V relay. At the pump-off threshold of 5 cm it stops.</p>
             </li>
-            <li class="step" data-step="power">
-              <h3>Solar power and a data logger</h3>
-              <p>A solar power unit and an automatic data logger let the system run autonomously for long periods and record every irrigation event.</p>
+            <li class="step" data-step="talk">
+              <h3>Wi-Fi to the Blynk cloud</h3>
+              <p>Readings go over Wi-Fi to the Blynk cloud, so the water level can be watched and the pump switched from a phone or PC.</p>
             </li>
             <li class="step" data-step="monitor">
-              <h3>Blynk app for monitoring</h3>
-              <p>Blynk shows the readings on a phone and lets you override the valves by hand. In the field tests the paddy used less water and needed less labour.</p>
+              <h3>OLED and the Blynk app</h3>
+              <p>An OLED on the board and the Blynk app both show each sensor, the average water height and the pump state.</p>
+            </li>
+            <li class="step" data-step="log">
+              <h3>IFTTT to Google Sheets</h3>
+              <p>An IFTTT webhook writes every reading to a Google Sheet, so the level and pump state can be analysed afterwards.</p>
             </li>
           </ol>
         </div>
 
         <div class="work__actions" data-reveal>
-          <button class="btn btn--more" type="button" data-sheet="d-how" data-sound>How it works, step by step <span class="more__plus" aria-hidden="true">+</span></button>
-          <button class="btn btn--more" type="button" data-sheet="d-evo" data-sound>From thesis rig to simulator <span class="more__plus" aria-hidden="true">+</span></button>
+          <button class="btn btn--more" type="button" data-sheet="d-how" data-sound>Method, results &amp; figures <span class="more__plus" aria-hidden="true">+</span></button>
+          <button class="btn btn--more" type="button" data-sheet="d-evo" data-sound>Thesis rig vs AWD simulator <span class="more__plus" aria-hidden="true">+</span></button>
           <a class="btn" href="#awd" data-sound>Next: the AWD simulator <span aria-hidden="true">↓</span></a>
         </div>
-        <div class="sheet-src" id="d-how" hidden data-kicker="BSc thesis" data-title="How the irrigation rig works">
-<p class="sheet__lead">The rig has six parts. I built it by hand for my BSc thesis and installed it in a rice paddy at BINA.</p>
+        <div class="sheet-src" id="d-how" hidden data-kicker="BSc thesis · December 2021" data-title="Design and development of an automated irrigation system for rice field">
+<p class="sheet__lead">My BSc project report at Bangladesh Agricultural University, December 2021. It had two objectives: build a low-cost automated irrigation system for rice fields in Bangladesh, and measure how accurate its ultrasonic sensors are.</p>
+<dl class="rq"><div><dt class="mono">Question</dt><dd>Can a low-cost controller built from an ESP32 and ultrasonic sensors hold a rice field's water level between set limits, and how accurate are the sensors?</dd></div><div><dt class="mono">Method</dt><dd>Four HC-SR04 sensors, averaged, with water height taken from each sensor's ground-distance reference. Pump-on and pump-off thresholds of 2 and 5 cm, a 12 V pump on a 5 V relay, and Blynk and IFTTT for monitoring and logging. Built and tuned in a model box, then installed in a lysimeter at BINA, Mymensingh. Sensor readings checked against a meter scale.</dd></div><div><dt class="mono">Result</dt><dd>The sensors averaged <strong>96.4% accuracy</strong> against the meter scale. The pump started below 2 cm and stopped at 5 cm, holding the water between the two thresholds.</dd></div><div><dt class="mono">Limits</dt><dd>Tested in a model box and one lysimeter, not over a field season, so water saving was not measured. One fixed pair of thresholds for the whole crop. Wired sensors, mains power, and logging that stops when the internet drops.</dd></div><div><dt class="mono">Next</dt><dd>The thesis recommended stage-wise irrigation scheduling and weather-aware control. Both became the core of the AWD simulator.</dd></div></dl>
+<div class="tfigs"><figure class="tfig"><img src="assets/thesis/circuit.jpg" alt="Circuit: ESP32, four ultrasonic sensors, OLED, 5 V relay and 12 V pump" width="635" height="300" loading="lazy" decoding="async"><figcaption>Circuit: ESP32, four ultrasonic sensors, OLED, 5 V relay and 12 V pump</figcaption></figure><figure class="tfig"><img src="assets/thesis/calibration.jpg" alt="Water height = distance to ground − distance to water surface" width="590" height="365" loading="lazy" decoding="async"><figcaption>Water height = distance to ground − distance to water surface</figcaption></figure><figure class="tfig"><img src="assets/thesis/pump-operation.jpg" alt="Pump operation in the model box over 16 readings" width="455" height="395" loading="lazy" decoding="async"><figcaption>Pump operation in the model box over 16 readings</figcaption></figure><figure class="tfig"><img src="assets/thesis/sensor-accuracy.jpg" alt="Sensor reading against the meter scale in the lysimeter" width="485" height="440" loading="lazy" decoding="async"><figcaption>Sensor reading against the meter scale in the lysimeter</figcaption></figure><figure class="tfig tfig--wide"><img src="assets/thesis/system-output.jpg" alt="Output on the OLED, the Blynk app and Google Sheets" width="1175" height="257" loading="lazy" decoding="async"><figcaption>Output on the OLED, the Blynk app and Google Sheets</figcaption></figure></div>
+<p class="tfigs__src mono">Figures from my ICAMBE 2025 poster of the thesis</p>
 <ol class="how">
-            <li>
-              <h3>Soil moisture probes</h3>
-              <p>Moisture probes in the paddy report soil water content continuously, and the controller waters only when the readings call for it.</p>
-            </li>
-            <li>
-              <h3>ESP8266 and ESP32 controllers</h3>
-              <p>ESP8266 and ESP32 microcontrollers, programmed in C through the Arduino IDE, compare readings against moisture thresholds and decide when to water.</p>
-            </li>
-            <li>
-              <h3>ESP-NOW radio between nodes</h3>
-              <p>Nodes communicate over ESP-NOW, a low-latency wireless protocol that keeps the system working in fields with no connectivity.</p>
-            </li>
-            <li>
-              <h3>Motorised water valves</h3>
-              <p>Controllers drive water valves directly, opening when the soil runs dry and closing once the field reaches its target level.</p>
-            </li>
-            <li>
-              <h3>Solar power and a data logger</h3>
-              <p>A solar power unit and an automatic data logger let the system run autonomously for long periods and record every irrigation event.</p>
-            </li>
-            <li>
-              <h3>Blynk app for monitoring</h3>
-              <p>Blynk shows the readings on a phone and lets you override the valves by hand. In the field tests the paddy used less water and needed less labour.</p>
-            </li>
+  <li><h3>Four ultrasonic sensors</h3><p>Four HC-SR04 sensors on a wooden bar point down at the water. Each one measures its distance to the water surface.</p></li>
+  <li><h3>Water height, averaged</h3><p>The ESP32 subtracts each reading from that sensor's stored distance to the ground, then averages the four water heights.</p></li>
+  <li><h3>Relay and a 12 V pump</h3><p>Below the pump-on threshold of 2 cm the ESP32 switches a 12 V DC pump through a 5 V relay. At the pump-off threshold of 5 cm it stops.</p></li>
+  <li><h3>Wi-Fi to the Blynk cloud</h3><p>Readings go over Wi-Fi to the Blynk cloud, so the water level can be watched and the pump switched from a phone or PC.</p></li>
+  <li><h3>OLED and the Blynk app</h3><p>An OLED on the board and the Blynk app both show each sensor, the average water height and the pump state.</p></li>
+  <li><h3>IFTTT to Google Sheets</h3><p>An IFTTT webhook writes every reading to a Google Sheet, so the level and pump state can be analysed afterwards.</p></li>
 </ol>
-<dl class="rq"><div><dt class="mono">Question</dt><dd>Can a solar-powered controller with no internet connection keep a rice paddy irrigated from soil-moisture readings alone?</dd></div><div><dt class="mono">Method</dt><dd>ESP8266 and ESP32 nodes linked over ESP-NOW, soil-moisture thresholds, motorised valves, a solar supply and a data logger, installed in a rice paddy at BINA. Ultrasonic water-level sensors calibrated against a meter scale in a lysimeter.</dd></div><div><dt class="mono">Result</dt><dd>Water-level sensors reached <strong>96.5% mean accuracy</strong> (RMSE 0.15 cm). In the field the controller watered only below threshold, and the paddy needed less water and labour than usual practice.</dd></div><div><dt class="mono">Limits</dt><dd>A single installation, so the savings were observed rather than measured against a replicated control.</dd></div><div><dt class="mono">Next</dt><dd>This became the simulator: the same logic, tested over whole seasons before going back to the field.</dd></div></dl>
 </div>
-        <div class="sheet-src" id="d-evo" hidden data-kicker="BSc thesis to simulator" data-title="From a hand-built rig to a digital twin">
+        <div class="sheet-src" id="d-evo" hidden data-kicker="BSc thesis to simulator" data-title="From a model box to a digital twin">
         <div class="evo" id="evolution" data-evo>
           <div class="evo__head">
             <span class="mono evo__kicker">Evolution · thesis to open source</span>
-            <h3 class="evo__title" data-split>From a hand-built rig to a <em>digital twin.</em></h3>
-            <p class="evo__lede" data-reveal>I built the solar-powered controller by hand for my BSc thesis and tested it in a working paddy. Later I rebuilt the same idea in software: a four-sensor Safe AWD controller you can run across a whole season in your browser, with the code open on GitHub.</p>
+            <h3 class="evo__title" data-split>From a model box to a <em>digital twin.</em></h3>
+            <p class="evo__lede" data-reveal>The thesis ended with recommendations, two of which mattered most: schedule irrigation by growth stage, and let the weather inform it. A lysimeter can't test either over a season, so I built a simulator that can. It keeps the four ultrasonic sensors and adds what the thesis asked for.</p>
           </div>
 
           <div class="evo__body">
@@ -386,37 +368,41 @@
             <li class="evo__stage">
               <span class="evo__dot"></span>
               <span class="mono evo__year">2021</span>
-              <h4>Built in the field</h4>
-              <p>For my BSc thesis I built the hardware myself: ESP8266/ESP32 nodes on ESP-NOW open valves at soil-moisture thresholds, run on solar power and report to Blynk. Installed and tested in a rice paddy at BINA.</p>
+              <h4>Model box</h4>
+              <p>ESP32, four HC-SR04 sensors on a wooden bar, a relay and a 12 V pump, wired on a breadboard and tuned in a model box until the pump held the water between 2 and 5 cm.</p>
             </li>
             <li class="evo__stage">
               <span class="evo__dot"></span>
               <span class="mono evo__year">2021</span>
-              <h4>Sensor calibration</h4>
-              <p>Ultrasonic water-level sensors checked against a meter scale in the BINA lysimeter: <b>96.5%</b> mean accuracy, RMSE <b>0.15 cm</b>.</p>
+              <h4>Lysimeter at BINA</h4>
+              <p>Installed in a lysimeter at BINA, Mymensingh, and checked against a meter scale: <b>96.4%</b> mean sensor accuracy. Written up as my BSc project report in December 2021.</p>
             </li>
             <li class="evo__stage">
               <span class="evo__dot"></span>
-              <span class="mono evo__year">2024 – 25</span>
-              <h4>Thesis &amp; poster</h4>
-              <p>The field results were written up as my BSc thesis at BAU and presented as a first-author poster at the 1st ICAMBE conference in Mymensingh.</p>
+              <span class="mono evo__year">2025</span>
+              <h4>ICAMBE poster</h4>
+              <p>Presented as a first-author poster at the 1st International Conference on Agricultural Machinery and Bioresource Engineering, BAU, February 2025.</p>
             </li>
             <li class="evo__stage">
               <span class="evo__dot"></span>
               <span class="mono evo__year">2026</span>
-              <h4>The simulator</h4>
-              <p>The prototype's logic, rebuilt as software: four sensors, a consensus filter and a stage-aware state machine, simulated over a 157-day BRRI dhan29 season on ERA5 weather.</p>
+              <h4>The AWD simulator</h4>
+              <p>The same four-sensor idea, now reading field-water tubes below the soil surface, with Safe AWD stage rules and ERA5 weather over a 157-day Boro season.</p>
               <a class="evo__link" href="#awd" data-sound>See the project <span aria-hidden="true">↓</span></a>
             </li>
           </ol>
           </div>
 
           <div class="evo__compare" data-reveal>
-            <div class="evo__row evo__row--head mono"><span></span><span>2021 prototype</span><span>2026 simulator</span></div>
-            <div class="evo__row"><span class="mono">Sensing</span><span>Soil-moisture probes</span><span>Four ultrasonic sensors over field-water tubes</span></div>
-            <div class="evo__row"><span class="mono">Decisions</span><span>Fixed moisture thresholds</span><span>Consensus filter that rejects faulty readings, plus Safe AWD stage rules</span></div>
-            <div class="evo__row"><span class="mono">Evidence</span><span>One installation in a working paddy</span><span>Full-season runs on real weather, with an 18-run sensitivity study</span></div>
-            <div class="evo__row"><span class="mono">Result</span><span>Less water and labour seen in the field</span><span>5.3% less water and 6.1% less pump energy than continuous flooding (simulated)</span></div>
+            <div class="evo__row evo__row--head mono"><span></span><span>2021 thesis rig</span><span>2026 AWD simulator</span></div>
+            <div class="evo__row"><span class="mono">Sensing</span><span>Four HC-SR04 ultrasonic sensors over standing water, averaged</span><span>Four ultrasonic sensors over perforated field-water tubes, so the level can be read below the soil surface</span></div>
+            <div class="evo__row"><span class="mono">Bad readings</span><span>Averaging only, so one faulty sensor pulls the mean</span><span>Consensus filter that rejects outliers before the pump decides</span></div>
+            <div class="evo__row"><span class="mono">Decision</span><span>One pair of thresholds: pump on below 2 cm, off at 5 cm</span><span>Growth-stage state machine: shallow flood, Safe AWD at −15 cm, flood at flowering, drain before harvest</span></div>
+            <div class="evo__row"><span class="mono">Weather</span><span>Not used</span><span>Daily ERA5 rainfall and crop evapotranspiration in the water balance</span></div>
+            <div class="evo__row"><span class="mono">Pump</span><span>12 V DC pump on a 5 V relay</span><span>Pump events, runtime, energy and electricity cost tracked for the season</span></div>
+            <div class="evo__row"><span class="mono">Monitoring</span><span>OLED, Blynk app, IFTTT to Google Sheets</span><span>Runs in the browser, with season charts and CSV, PDF and ZIP export</span></div>
+            <div class="evo__row"><span class="mono">Test bed</span><span>Model box, then a lysimeter at BINA</span><span>157-day BRRI dhan29 season, plus an 18-run sensitivity study</span></div>
+            <div class="evo__row"><span class="mono">Result</span><span>96.4% sensor accuracy; water held between thresholds</span><span>5.3% less water and 6.1% less pump energy than continuous flooding (simulated)</span></div>
           </div>
 
         </div>
@@ -438,7 +424,7 @@
             <a class="pub" href="https://www.researchgate.net/publication/389261751_Automated_Irrigation_for_Rice_Fields_A_Sustainable_Solution_for_Efficient_Water_Management_System_Design_Acknowledgement" target="_blank" rel="noopener" data-sound>
               <span class="pub__year mono">2025</span>
               <span class="pub__title">Automated irrigation for rice fields: a sustainable solution for efficient water management</span>
-              <span class="pub__venue"><span class="pub__tag mono">Conference poster · First author</span><span class="pub__cite"><b>Khan, M. T. H.</b>, Islam, M. A., Al Mamun, M. R., Upoma, S. M., &amp; Rabbani, M. A. (2025, February). <i>Automated irrigation for rice fields: A sustainable solution for efficient water management system design.</i> 1st International Conference on Agricultural Machinery and Bioresource Engineering (ICAMBE), Mymensingh, Bangladesh.</span></span>
+              <span class="pub__venue"><span class="pub__tag mono">Conference poster · First author</span><span class="pub__cite"><b>Khan, M. T. H.</b>, Islam, M. A., Al Mamun, M. R., Upoma, S. M., &amp; Rabbani, M. A. (2025, February 12–13). <i>Automated irrigation for rice fields: A sustainable solution for efficient water management</i> [Poster 57]. 1st International Conference on Agricultural Machinery and Bioresource Engineering (ICAMBE), Mymensingh, Bangladesh.</span></span>
               <span class="pub__arrow" aria-hidden="true">↗</span>
             </a>
           </li>
@@ -460,9 +446,9 @@
           </li>
           <li>
             <a class="pub" href="#work" data-sound>
-              <span class="pub__year mono">2024</span>
-              <span class="pub__title">Design and development of a microcontroller-based automated irrigation for rice field</span>
-              <span class="pub__venue"><span class="pub__tag mono">BSc thesis · Farm Power and Machinery</span><span class="pub__cite"><b>Khan, M. T. H.</b> (2024). <i>Design and development of a microcontroller-based automated irrigation for rice field</i> [BSc thesis]. Bangladesh Agricultural University, Mymensingh.</span></span>
+              <span class="pub__year mono">2021</span>
+              <span class="pub__title">Design and development of an automated irrigation system for rice field</span>
+              <span class="pub__venue"><span class="pub__tag mono">BSc project report · Farm Power and Machinery</span><span class="pub__cite"><b>Khan, M. T. H.</b> (2021). <i>Design and development of an automated irrigation system for rice field</i> [BSc project report]. Bangladesh Agricultural University, Mymensingh.</span></span>
               <span class="pub__arrow" aria-hidden="true">↓</span>
             </a>
           </li>
@@ -500,7 +486,7 @@
             <dl class="proj__metrics">
               <div><dt class="mono">Water saved*</dt><dd>5.3%</dd></div>
               <div><dt class="mono">Pump energy*</dt><dd>−6.1%</dd></div>
-              <div><dt class="mono">Sensor accuracy</dt><dd>96.5%</dd></div>
+              <div><dt class="mono">Sensor accuracy</dt><dd>96.4%</dd></div>
             </dl>
             <p class="proj__note">*Simulated, 2024 season. Sensor accuracy measured at BINA.</p>
             <ul class="chips chips--quiet"><li>TypeScript</li><li>ERA5 reanalysis</li><li>State machines</li><li>Ultrasonic sensing</li></ul>
@@ -512,8 +498,8 @@
           </div>
 
           <div class="sheet-src" id="d-awd" hidden data-kicker="AWD irrigation simulator" data-title="Inside the simulator">
-<dl class="rq"><div><dt class="mono">Question</dt><dd>Can a low-cost, four-sensor controller apply Safe AWD on its own for a whole Boro season, and how much water and energy does it save against continuous flooding?</dd></div><div><dt class="mono">Method</dt><dd>Daily water balance for a 157-day BRRI dhan29 season in Mymensingh on ERA5 weather. Four simulated ultrasonic tube sensors, outlier rejection by consensus, and a growth-stage state machine that sets refill bands and pump triggers. An 18-run sensitivity study over six planting dates and three percolation rates, with the DAD backup trigger on and off.</dd></div><div><dt class="mono">Result</dt><dd><strong>5.3% less irrigation water</strong> and <strong>6.1% less pump energy</strong> than continuous flooding in the default run. Savings ranged from 1.2% to 15.1% across the sensitivity runs.</dd></div><div><dt class="mono">Limits</dt><dd>These are model results, not a field trial. Grain yield is held constant at 7.2 t/ha, so the saving has no yield check yet. Only the sensor calibration (96.5%, RMSE 0.15 cm) was measured in the field.</dd></div><div><dt class="mono">Next</dt><dd>Run the controller on a real Boro plot beside a flooded control, measuring water applied, pump hours and grain yield.</dd></div></dl>
-<p class="sheet__lead">Four ultrasonic sensors read field-water tubes in the corners of a plot, a consensus filter throws out faulty readings, and a stage-aware state machine switches the pump. The simulator runs a full 157-day BRRI dhan29 season in Mymensingh on real ERA5 weather and compares AWD with continuous flooding. It is the software continuation of the solar controller I built and field-tested for my BSc thesis, and it comes with a working IEEE-style manuscript.</p>
+<dl class="rq"><div><dt class="mono">Question</dt><dd>Can a low-cost, four-sensor controller apply Safe AWD on its own for a whole Boro season, and how much water and energy does it save against continuous flooding?</dd></div><div><dt class="mono">Method</dt><dd>Daily water balance for a 157-day BRRI dhan29 season in Mymensingh on ERA5 weather. Four simulated ultrasonic tube sensors, outlier rejection by consensus, and a growth-stage state machine that sets refill bands and pump triggers. An 18-run sensitivity study over six planting dates and three percolation rates, with the DAD backup trigger on and off.</dd></div><div><dt class="mono">Result</dt><dd><strong>5.3% less irrigation water</strong> and <strong>6.1% less pump energy</strong> than continuous flooding in the default run. Savings ranged from 1.2% to 15.1% across the sensitivity runs.</dd></div><div><dt class="mono">Limits</dt><dd>These are model results, not a field trial. Grain yield is held constant at 7.2 t/ha, so the saving has no yield check yet. Only the sensor accuracy (96.4% in the 2021 lysimeter test) was measured.</dd></div><div><dt class="mono">Next</dt><dd>Run the controller on a real Boro plot beside a flooded control, measuring water applied, pump hours and grain yield.</dd></div></dl>
+<p class="sheet__lead">Four ultrasonic sensors read field-water tubes in the corners of a plot, a consensus filter throws out faulty readings, and a stage-aware state machine switches the pump. The simulator runs a full 157-day BRRI dhan29 season in Mymensingh on real ERA5 weather and compares AWD with continuous flooding. It continues the ultrasonic controller from my BSc thesis and builds in the two things the thesis recommended: stage-wise scheduling and weather-aware control. It comes with a working IEEE-style manuscript.</p>
           <div class="viz" data-reveal>
             <div class="viz__head">
               <span class="mono viz__kicker">Inside the simulator</span>
@@ -747,10 +733,10 @@
               <p class="job__org">Bangladesh Institute of Nuclear Agriculture · Apprenticeship</p>
             </div>
             <div class="job__body">
-              <p class="job__sum">Designed, built and field-tested a solar-powered automated irrigation system for rice.</p>
+              <p class="job__sum">Built and tested my thesis irrigation controller in a lysimeter at BINA, and worked on irrigation management research.</p>
               <button class="job__more" type="button" data-sheet="d-job3" data-sound>Details <span class="more__plus" aria-hidden="true">+</span></button>
               <div class="sheet-src" id="d-job3" hidden data-kicker="Experience · Oct 2021 to Aug 2024 · BINA" data-title="Research Assistant">
-              <p>Quantitative research and irrigation management in Mymensingh. Designed, built and field-tested a solar-powered automated irrigation system for rice fields using ESP8266/ESP32 microcontrollers, ESP-NOW wireless links, a data logger and Blynk for remote monitoring.</p>
+              <p>Quantitative research and irrigation management in Mymensingh. Installed my BSc thesis rig in a BINA lysimeter: an ESP32 reading four HC-SR04 ultrasonic sensors, switching a 12 V pump through a relay at set water heights, with Blynk monitoring and IFTTT logging to Google Sheets. Checked the sensors against a meter scale (96.4% mean accuracy).</p>
 </div>
             </div>
           </li>
@@ -919,7 +905,7 @@
             </div>
             <div class="skill" data-reveal>
               <span class="mono">IoT &amp; embedded</span>
-              <ul class="chips"><li>Arduino IDE</li><li>ESP8266 / ESP32</li><li>ESP-NOW</li><li>Ultrasonic sensing</li><li>Blynk</li></ul>
+              <ul class="chips"><li>Arduino IDE</li><li>ESP8266 / ESP32</li><li>ESP-NOW</li><li>Ultrasonic sensing</li><li>Blynk</li><li>IFTTT webhooks</li></ul>
             </div>
             <div class="skill" data-reveal>
               <span class="mono">Design &amp; simulation</span>
@@ -938,7 +924,7 @@
               <p class="edu__school">Bangladesh Agricultural University, Mymensingh</p>
               <dl>
                 <div><dt class="mono">Major</dt><dd>Farm Power and Machinery</dd></div>
-                <div><dt class="mono">Thesis</dt><dd>Design and Development of a Microcontroller-Based Automated Irrigation for Rice Field</dd></div>
+                <div><dt class="mono">Thesis</dt><dd>Design and Development of an Automated Irrigation System for Rice Field (2021)</dd></div>
                 <div><dt class="mono">English</dt><dd>IELTS band 7.0</dd></div>
               </dl>
             </div>
@@ -1061,6 +1047,6 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=202612021209" defer></script>
+  <script src="assets/js/main.js?v=202612021231" defer></script>
 </body>
 </html>

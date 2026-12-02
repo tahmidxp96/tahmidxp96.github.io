@@ -473,7 +473,7 @@
     const water = $(".rig__water", rig);
     const moistEl = $("[data-moisture]", rig);
     const valveEl = $("[data-valve]", rig);
-    let moisture = 42, open = false, current = "", visible = false;
+    let moisture = 3.6, open = false, current = "", visible = false;
 
     let userAt = 0;
     const activate = (key, quiet) => {
@@ -502,16 +502,22 @@
     if ("IntersectionObserver" in window) {
       new IntersectionObserver((en) => { visible = en[0].isIntersecting; }).observe(rig);
     }
+    // Thesis logic: average water height falls; pump on below 2 cm, off at 5 cm.
+    const oledH = $("[data-oled-h]", rig), oledP = $("[data-oled-p]", rig), phoneH = $("[data-oled-h2]", rig);
     setInterval(() => {
       if (!visible) return;
-      if (open) moisture = Math.min(78, moisture + 4 + Math.random() * 2);
-      else moisture = Math.max(28, moisture - 1 - Math.random() * 1.5);
-      if (!open && moisture <= 32) open = true;
-      if (open && moisture >= 74) open = false;
+      if (open) moisture = Math.min(5.6, moisture + .3 + Math.random() * .15);
+      else moisture = Math.max(1.6, moisture - .07 - Math.random() * .06);
+      if (!open && moisture < 2) open = true;
+      if (open && moisture >= 5) open = false;
+      const h = moisture.toFixed(1);
       rig.classList.toggle("is-open", open);
-      if (moistEl) moistEl.textContent = Math.round(moisture);
-      if (valveEl) valveEl.textContent = open ? "Open" : "Closed";
-      if (water) water.setAttribute("y", (352 - (moisture - 28) * 1.3).toFixed(1));
+      if (moistEl) moistEl.textContent = h;
+      if (valveEl) valveEl.textContent = open ? "On" : "Off";
+      if (oledH) oledH.textContent = "AVG " + h + " cm";
+      if (oledP) oledP.textContent = open ? "PUMP ON" : "PUMP OFF";
+      if (phoneH) phoneH.textContent = h;
+      if (water) water.setAttribute("y", (352 - moisture * 12).toFixed(1));
     }, reduced ? 2000 : 600);
   }
 
