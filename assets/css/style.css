@@ -691,3 +691,57 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; }
 }
 .org-logo--seal { height: 64px; padding: 4px; border-radius: 50%; }
 .org-logo--sm.org-logo--seal, .org-logo--seal.org-logo--sm { height: 48px; }
+
+/* ---------- Experience: bullet points, side roles, volunteering ---------- */
+.job__points { list-style: none; margin: 0; padding: 0; }
+.job__points li { position: relative; padding-left: 20px; margin-bottom: .8em; color: var(--paper-dim); }
+.job__points li:last-child { margin-bottom: 0; }
+.job__points li::before { content: ""; position: absolute; left: 0; top: .72em; width: 8px; height: 1px; background: var(--shoot); }
+.side-roles { display: grid; grid-template-columns: 200px 1fr 1fr; gap: clamp(20px, 4vw, 64px); align-items: start; padding: 28px 0; border-bottom: 1px solid var(--line); }
+.side-roles__label { color: var(--paper-dim); padding-top: 4px; }
+.side-role span { color: var(--paper-dim); font-size: .66rem; }
+.side-role h4 { margin: 6px 0 2px; font-family: var(--serif); font-weight: 400; font-size: clamp(22px, 2vw, 30px); line-height: 1.1; }
+.side-role p { margin: 0; color: var(--paper-dim); font-size: 14.5px; }
+
+.volunteer { margin-top: clamp(80px, 11vw, 150px); }
+.volunteer__head { margin-bottom: clamp(36px, 5vw, 64px); }
+.volunteer__kicker { color: var(--shoot); }
+.volunteer__title { margin: 14px 0 0; font-family: var(--serif); font-weight: 400; font-size: clamp(36px, 4.6vw, 72px); line-height: 1; letter-spacing: -.025em; }
+.volunteer__title em { color: var(--shoot); }
+.vgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.vcard {
+  position: relative; padding: clamp(22px, 2.4vw, 32px); border-radius: 18px;
+  background: linear-gradient(160deg, var(--ink-3), var(--ink-2)); border: 1px solid var(--line);
+  transition: border-color .5s var(--ease), transform .7s var(--ease);
+}
+.vcard:hover { border-color: rgba(216, 242, 107, .3); transform: translateY(-4px); }
+.vcard--feature { display: flex; flex-direction: column; }
+.vcard__top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; }
+.vcard__top .org-logo { margin: 0; height: 72px; }
+.vcard__span { color: var(--paper-dim); font-size: .64rem; }
+.vcard h4 { margin: 10px 0 16px; font-family: var(--serif); font-weight: 400; font-size: clamp(24px, 2.2vw, 34px); line-height: 1.05; letter-spacing: -.015em; }
+.vcard--feature h4 { max-width: 20ch; }
+.vroles { list-style: none; margin: 0; padding: 0; }
+.vroles li { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 11px 0; border-top: 1px solid var(--line); }
+.vroles b { font-weight: 500; font-size: 15px; }
+.vroles span { color: var(--paper-dim); font-size: .62rem; white-space: nowrap; }
+.vcard--feature .vroles { margin-top: auto; }
+.vcard__note { margin: 14px 0 0; color: var(--paper-dim); font-size: 14px; }
+.extras--single { grid-template-columns: 1fr; }
+.extras--single ul { columns: 2; column-gap: clamp(40px, 6vw, 96px); }
+.extras--single li { break-inside: avoid; }
+
+@media (max-width: 1024px) {
+  .side-roles { grid-template-columns: 1fr 1fr; }
+  .side-roles__label { grid-column: 1 / -1; }
+}
+@media (max-width: 860px) {
+  .vgrid { grid-template-columns: 1fr; }
+  .vcard--feature { grid-row: auto; }
+  .vcard--feature .vroles { margin-top: 12px; }
+  .extras--single ul { columns: 1; }
+}
+@media (max-width: 520px) {
+  .side-roles { grid-template-columns: 1fr; gap: 18px; }
+  .vroles li { flex-direction: column; gap: 2px; }
+}
