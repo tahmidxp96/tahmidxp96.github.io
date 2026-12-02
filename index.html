@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@500&display=swap&text=%E0%A6%B6%E0%A6%AC%E0%A7%8D%E0%A6%A6%20%E0%A6%AD%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%E0%A6%BE%E0%A6%B0" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=202612020938">
+  <link rel="stylesheet" href="assets/css/style.css?v=202612021134">
 </head>
 <body>
   <!-- Preloader -->
@@ -521,6 +521,73 @@
               <a class="btn" href="#evolution" data-sound>The thesis prototype <span aria-hidden="true">↑</span></a>
             </div>
           </div>
+          <div class="viz" data-reveal>
+            <div class="viz__head">
+              <span class="mono viz__kicker">Inside the simulator</span>
+              <p class="viz__note">All figures are simulation outputs from the project repository for the default 2024 season (transplanting 15 Jan, percolation 1.6 mm/day). Only the sensor calibration was measured.</p>
+            </div>
+            <div class="viz__grid viz__grid--awd">
+              <figure class="viz__card viz__card--wide">
+                <figcaption><b>One season, six rules</b><span>Water level in the field tube (cm) across 157 days after transplanting. Shaded bands are the refill targets; dashed lines are the pump triggers.</span></figcaption>
+                <span class="vz-swipe mono" aria-hidden="true">Swipe to see the whole season →</span><div class="vz-scroll"><svg class="vz-season" viewBox="0 0 760 252" role="img" aria-label="Controller rules across the 157-day Boro season: shallow flood during establishment (days 0 to 14), Safe AWD with a minus 15 centimetre trigger during tillering (15 to 65), mild AWD at minus 10 centimetres at panicle initiation (66 to 90), continuous 5 centimetre flood at flowering (91 to 105), Safe AWD minus 15 again in grain filling (106 to 140), and drainage before harvest (141 to 157).">
+                  <line class="vz-axis" x1="52" y1="80.0" x2="742" y2="80.0"/>
+                  <text class="vz-tick" x="44" y="28.0" text-anchor="end">+10</text>
+                  <text class="vz-tick" x="44" y="84.0" text-anchor="end">0</text>
+                  <text class="vz-tick" x="44" y="140.0" text-anchor="end">-10</text>
+                  <text class="vz-tick" x="44" y="196.0" text-anchor="end">-20</text>
+                  <text class="vz-tick vz-tick--soil" x="742" y="74.0" text-anchor="end">soil surface</text>
+                  <g class="vz-stage" style="--i:0"><rect class="vz-col" x="52.0" y="24.0" width="65.9" height="168.0"/><rect class="vz-band" x="52.0" y="52.0" width="65.9" height="11.2"/><line class="vz-trig" x1="52.0" y1="80.0" x2="117.9" y2="80.0"/><text class="vz-stage-lbl" x="85.0" y="226" text-anchor="middle">Establish</text><text class="vz-stage-day" x="85.0" y="242" text-anchor="middle">0–14</text></g>
+                  <g class="vz-stage" style="--i:1"><rect class="vz-col vz-col--alt" x="117.9" y="24.0" width="224.1" height="168.0"/><rect class="vz-band" x="117.9" y="52.0" width="224.1" height="11.2"/><line class="vz-trig" x1="117.9" y1="164.0" x2="342.1" y2="164.0"/><text class="vz-trig-lbl" x="230.0" y="180.0" text-anchor="middle">-15 cm</text><text class="vz-stage-lbl" x="230.0" y="226" text-anchor="middle">Tillering</text><text class="vz-stage-day" x="230.0" y="242" text-anchor="middle">15–65</text></g>
+                  <g class="vz-stage" style="--i:2"><rect class="vz-col" x="342.1" y="24.0" width="109.9" height="168.0"/><rect class="vz-band" x="342.1" y="57.6" width="109.9" height="5.6"/><line class="vz-trig" x1="342.1" y1="136.0" x2="451.9" y2="136.0"/><text class="vz-trig-lbl" x="397.0" y="152.0" text-anchor="middle">-10 cm</text><text class="vz-stage-lbl" x="397.0" y="226" text-anchor="middle">Panicle init.</text><text class="vz-stage-day" x="397.0" y="242" text-anchor="middle">66–90</text></g>
+                  <g class="vz-stage" style="--i:3"><rect class="vz-col vz-col--alt" x="451.9" y="24.0" width="65.9" height="168.0"/><rect class="vz-band" x="451.9" y="52.0" width="65.9" height="5.6"/><line class="vz-trig" x1="451.9" y1="68.8" x2="517.9" y2="68.8"/><text class="vz-stage-lbl" x="484.9" y="226" text-anchor="middle">Flowering</text><text class="vz-stage-day" x="484.9" y="242" text-anchor="middle">91–105</text></g>
+                  <g class="vz-stage" style="--i:4"><rect class="vz-col" x="517.9" y="24.0" width="153.8" height="168.0"/><rect class="vz-band" x="517.9" y="57.6" width="153.8" height="5.6"/><line class="vz-trig" x1="517.9" y1="164.0" x2="671.7" y2="164.0"/><text class="vz-trig-lbl" x="594.8" y="180.0" text-anchor="middle">-15 cm</text><text class="vz-stage-lbl" x="594.8" y="226" text-anchor="middle">Grain filling</text><text class="vz-stage-day" x="594.8" y="242" text-anchor="middle">106–140</text></g>
+                  <g class="vz-stage" style="--i:5"><rect class="vz-col vz-col--alt" x="671.7" y="24.0" width="70.3" height="168.0"/><rect class="vz-drain" x="671.7" y="80.0" width="70.3" height="112.0"/><text class="vz-stage-lbl" x="706.8" y="226" text-anchor="middle">Ripening</text><text class="vz-stage-day" x="706.8" y="242" text-anchor="middle">141–157</text></g>
+                  <line class="vz-scan" x1="52" y1="24.0" x2="52" y2="192.0"/>
+                </svg></div>
+              </figure>
+              <figure class="viz__card">
+                <figcaption><b>AWD against continuous flooding</b><span>Same weather, soil and pump.</span></figcaption>
+                <div class="vz-legend mono"><span class="vz-key vz-key--awd"></span>Automated AWD <span class="vz-key vz-key--cf"></span>Continuous flooding</div>
+                <ul class="vz-cmp">
+                  <li><span class="vz-cmp__lab">Irrigation water<b>−5.3%</b></span>
+                    <span class="vz-cmp__bar vz-cmp__bar--awd" style="--w:94.7%"><i></i><em>772.6 mm</em></span>
+                    <span class="vz-cmp__bar vz-cmp__bar--cf" style="--w:100.0%"><i></i><em>815.5 mm</em></span></li>
+                  <li><span class="vz-cmp__lab">Pump energy<b>−6.1%</b></span>
+                    <span class="vz-cmp__bar vz-cmp__bar--awd" style="--w:93.9%"><i></i><em>32.5 kWh</em></span>
+                    <span class="vz-cmp__bar vz-cmp__bar--cf" style="--w:100.0%"><i></i><em>34.6 kWh</em></span></li>
+                  <li><span class="vz-cmp__lab">Pump runtime<b>−0.8 h</b></span>
+                    <span class="vz-cmp__bar vz-cmp__bar--awd" style="--w:94.0%"><i></i><em>12.5 h</em></span>
+                    <span class="vz-cmp__bar vz-cmp__bar--cf" style="--w:100.0%"><i></i><em>13.3 h</em></span></li>
+                  <li><span class="vz-cmp__lab">Pump events<b>−3</b></span>
+                    <span class="vz-cmp__bar vz-cmp__bar--awd" style="--w:83.3%"><i></i><em>15</em></span>
+                    <span class="vz-cmp__bar vz-cmp__bar--cf" style="--w:100.0%"><i></i><em>18</em></span></li>
+                  <li><span class="vz-cmp__lab">Electricity, 500 m² plot<b>−৳18</b></span>
+                    <span class="vz-cmp__bar vz-cmp__bar--awd" style="--w:93.9%"><i></i><em>৳276</em></span>
+                    <span class="vz-cmp__bar vz-cmp__bar--cf" style="--w:100.0%"><i></i><em>৳294</em></span></li>
+                </ul>
+              </figure>
+              <figure class="viz__card">
+                <figcaption><b>How much water it saves</b><span>Range across 18 runs: 6 planting dates in 2023 and 2024 × 3 percolation rates.</span></figcaption>
+                <div class="vz-range">
+                  <div class="vz-range__row"><span class="mono">DAD backup on</span><div class="vz-range__track"><i style="--a:7.50%;--b:67.50%"></i><b style="--at:33.12%" title="Default run: 5.3%"></b></div><span class="vz-range__val">1.2–10.8%</span></div>
+                  <div class="vz-range__row"><span class="mono">DAD backup off</span><div class="vz-range__track"><i style="--a:38.75%;--b:94.38%"></i></div><span class="vz-range__val">6.2–15.1%</span></div>
+                  <div class="vz-range__axis mono"><span>0%</span><span>4%</span><span>8%</span><span>12%</span><span>16%</span></div>
+                  <p class="vz-range__note">The days-after-disappearance backup re-floods earlier, trading some savings for a lower risk of crop stress. The dot marks the default run.</p>
+                </div>
+              </figure>
+              <figure class="viz__card viz__card--wide">
+                <figcaption><b>What happens every simulated day</b><span>The loop the engine runs 157 times a season.</span></figcaption>
+                <ol class="vz-loop">
+                  <li style="--i:0"><b>ERA5 weather</b><span>Mymensingh, 2023–24</span></li>
+                  <li style="--i:1"><b>Water balance</b><span>rain + irrigation − ETc − percolation</span></li>
+                  <li style="--i:2"><b>4 ultrasonic sensors</b><span>noise, packet loss, faults</span></li>
+                  <li style="--i:3"><b>Outlier rejection</b><span>range gate 15–55 cm + consensus</span></li>
+                  <li style="--i:4"><b>Stage-aware FSM</b><span>AWD trigger, DAD backup</span></li>
+                  <li style="--i:5"><b>Pump</b><span>60-min watchdog, 120-min rest</span></li>
+                </ol>
+              </figure>
+            </div>
+          </div>
         </article>
 
         <article class="proj" data-reveal>
@@ -528,17 +595,65 @@
           <div class="proj__body">
             <span class="proj__num mono">P/02 · Machine learning · Remote sensing</span>
             <h3>CropPred</h3>
-            <p class="proj__tagline">A spatial digital twin that forecasts district-level rice yields across Bangladesh.</p>
-            <p>CropPred models Aus, Aman and Boro rice yields for all 64 districts. It combines NASA satellite climate data, NOAA ocean indices and Bangladesh Bureau of Statistics census records, uses agronomic features such as growing degree days and root-zone soil moisture, and projects yields to 2029 with an ensemble of XGBoost, random forest and gradient boosting models.</p>
+            <p class="proj__tagline">District rice yield estimates for all 64 districts of Bangladesh and all three seasons.</p>
+            <p>CropPred turns NASA POWER weather into seasonal features such as growing degree days, potential evapotranspiration and flood and drought indices, fits a trend for each district and season, and lets XGBoost model the weather anomalies on top. It publishes forecasts to 2029 as a static Next.js site, and a reproducibility check in CI fails the build if rerunning the pipeline changes the published data.</p>
             <dl class="proj__metrics">
-              <div><dt class="mono">Test R²</dt><dd>97.6%</dd></div>
-              <div><dt class="mono">Test RMSE</dt><dd>0.14 <small>t/ha</small></dd></div>
-              <div><dt class="mono">Forecast</dt><dd>to 2029</dd></div>
+              <div><dt class="mono">Real-yield test R²</dt><dd>85.9%</dd></div>
+              <div><dt class="mono">Test RMSE</dt><dd>0.31 <small>t/ha</small></dd></div>
+              <div><dt class="mono">Coverage</dt><dd>64 <small>districts</small></dd></div>
             </dl>
-            <ul class="chips chips--quiet"><li>Python</li><li>XGBoost</li><li>Next.js</li><li>NASA satellite data</li><li>Ensemble learning</li></ul>
+            <ul class="chips chips--quiet"><li>Python</li><li>XGBoost</li><li>Next.js</li><li>NASA POWER</li><li>pytest</li></ul>
             <div class="proj__links">
-              <a class="btn btn--solid" href="https://tahmidxp96.github.io/CropPred/" target="_blank" rel="noopener" data-sound data-cursor="Launch">Open the live twin <span aria-hidden="true">↗</span></a>
+              <a class="btn btn--solid" href="https://tahmidxp96.github.io/CropPred/" target="_blank" rel="noopener" data-sound data-cursor="Launch">Open the live site <span aria-hidden="true">↗</span></a>
               <a class="btn" href="https://github.com/tahmidxp96/CropPred" target="_blank" rel="noopener" data-sound data-cursor="Code">Source <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          <div class="viz" data-reveal>
+            <div class="viz__head">
+              <span class="mono viz__kicker">Inside the model</span>
+              <p class="viz__note">The yield labels for all 64 districts are simulated placeholders until real BBS yearbook figures are digitised; the weather is real. The only real-yield test so far is below.</p>
+            </div>
+            <div class="viz__grid viz__grid--crop">
+              <figure class="viz__card">
+                <figcaption><b>Three rice seasons</b><span>NASA POWER weather is averaged over each season's months at every district centroid.</span></figcaption>
+                <div class="vz-cal">
+                  <div class="vz-cal__row vz-cal__row--head"><span></span><span class="mono">J</span><span class="mono">F</span><span class="mono">M</span><span class="mono">A</span><span class="mono">M</span><span class="mono">J</span><span class="mono">J</span><span class="mono">A</span><span class="mono">S</span><span class="mono">O</span><span class="mono">N</span><span class="mono">D</span></div>
+                  <div class="vz-cal__row vz-cal__row--aus" style="--r:0"><span><b>Aus</b><small class="mono">Apr–Aug</small></span><i class="" style="--d:0"></i><i class="" style="--d:1"></i><i class="" style="--d:2"></i><i class="on" style="--d:3"></i><i class="on" style="--d:4"></i><i class="on" style="--d:5"></i><i class="on" style="--d:6"></i><i class="on" style="--d:7"></i><i class="" style="--d:8"></i><i class="" style="--d:9"></i><i class="" style="--d:10"></i><i class="" style="--d:11"></i></div>
+                  <div class="vz-cal__row vz-cal__row--aman" style="--r:1"><span><b>Aman</b><small class="mono">Jul–Dec</small></span><i class="" style="--d:0"></i><i class="" style="--d:1"></i><i class="" style="--d:2"></i><i class="" style="--d:3"></i><i class="" style="--d:4"></i><i class="" style="--d:5"></i><i class="on" style="--d:6"></i><i class="on" style="--d:7"></i><i class="on" style="--d:8"></i><i class="on" style="--d:9"></i><i class="on" style="--d:10"></i><i class="on" style="--d:11"></i></div>
+                  <div class="vz-cal__row vz-cal__row--boro" style="--r:2"><span><b>Boro</b><small class="mono">Dec–May</small></span><i class="on" style="--d:0"></i><i class="on" style="--d:1"></i><i class="on" style="--d:2"></i><i class="on" style="--d:3"></i><i class="on" style="--d:4"></i><i class="" style="--d:5"></i><i class="" style="--d:6"></i><i class="" style="--d:7"></i><i class="" style="--d:8"></i><i class="" style="--d:9"></i><i class="" style="--d:10"></i><i class="on" style="--d:11"></i></div>
+                </div>
+              </figure>
+              <figure class="viz__card">
+                <figcaption><b>How a forecast is built</b><span>yield = trend + w × weather effect</span></figcaption>
+                <ol class="vz-pipe">
+                  <li style="--i:0"><b>Monthly weather</b><span>NASA POWER: temperature, rain, humidity, radiation, soil wetness</span></li>
+                  <li style="--i:1"><b>Season features</b><span>growing degree days, day–night range, Hargreaves PET, flood and drought indices</span></li>
+                  <li style="--i:2"><b>Trend + XGBoost</b><span>a straight line per district and season, plus XGBoost on weather anomalies</span></li>
+                  <li style="--i:3"><b>Weight by rolling CV</b><span>w chosen from 0, 0.25, 0.5, 0.75, 1</span></li>
+                  <li style="--i:4"><b>Forecast to 2029</b><span>median with a 10–90% band from held-out errors</span></li>
+                </ol>
+              </figure>
+              <figure class="viz__card">
+                <figcaption><b>Test on real yields</b><span>Trained 2005–2012, scored 2013–2014 · 16 districts · 450 rows</span></figcaption>
+                <ul class="vz-bench">
+                  <li class="is-model"><span class="vz-bench__lab">CropPred model</span><span class="vz-bench__bar" style="--w:43.4%"><i></i></span><span class="vz-bench__val"><b>85.9%</b> R² · 0.309 t/ha</span></li>
+                  <li class=""><span class="vz-bench__lab">Trend only</span><span class="vz-bench__bar" style="--w:43.4%"><i></i></span><span class="vz-bench__val"><b>85.9%</b> R² · 0.309 t/ha</span></li>
+                  <li class=""><span class="vz-bench__lab">Last year's yield</span><span class="vz-bench__bar" style="--w:41.4%"><i></i></span><span class="vz-bench__val"><b>85.4%</b> R² · 0.313 t/ha</span></li>
+                  <li class=""><span class="vz-bench__lab">District-season average</span><span class="vz-bench__bar" style="--w:25.8%"><i></i></span><span class="vz-bench__val"><b>81.5%</b> R² · 0.354 t/ha</span></li>
+                </ul>
+                <div class="vz-bench__axis mono"><span>75%</span><span>R² (higher is better)</span><span>100%</span></div>
+              </figure>
+              <figure class="viz__card">
+                <figcaption><b>Does weather help yet?</b><span>Cross-validated RMSE (t/ha) for each weather weight, 2009–2012</span></figcaption>
+                <svg class="vz-wcurve" viewBox="0 0 360 182" role="img" aria-label="Cross-validated RMSE rises from 0.311 to 0.322 tonnes per hectare as the weather weight goes from 0 to 1, so the model keeps a weight of 0.">
+                  <line class="vz-axis" x1="46" y1="138" x2="346" y2="138"/>
+                  <text class="vz-tick" x="38" y="124.9" text-anchor="end">0.312</text><text class="vz-tick" x="38" y="82.0" text-anchor="end">0.317</text><text class="vz-tick" x="38" y="39.1" text-anchor="end">0.322</text><text class="vz-tick" x="46.0" y="158" text-anchor="middle">0</text><text class="vz-tick" x="121.0" y="158" text-anchor="middle">0.25</text><text class="vz-tick" x="196.0" y="158" text-anchor="middle">0.5</text><text class="vz-tick" x="271.0" y="158" text-anchor="middle">0.75</text><text class="vz-tick" x="346.0" y="158" text-anchor="middle">1</text>
+                  <text class="vz-tick" x="196.0" y="180" text-anchor="middle">weather weight w</text>
+                  <polyline class="vz-line" points="46.0,127.7 121.0,118.3 196.0,99.4 271.0,70.3 346.0,32.6"/>
+                  <circle cx="46.0" cy="127.7" r="5" class="vz-best"/><circle cx="121.0" cy="118.3" r="3.5" class=""/><circle cx="196.0" cy="99.4" r="3.5" class=""/><circle cx="271.0" cy="70.3" r="3.5" class=""/><circle cx="346.0" cy="32.6" r="3.5" class=""/>
+                </svg>
+                <p class="vz-range__note">Not yet. Error rises as weather gets more weight, so cross-validation keeps w = 0 and the trend does the work. Within one season, test R² is 30–35%.</p>
+              </figure>
             </div>
           </div>
         </article>
@@ -882,6 +997,6 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=202612020938" defer></script>
+  <script src="assets/js/main.js?v=202612021134" defer></script>
 </body>
 </html>
