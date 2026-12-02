@@ -1209,3 +1209,4 @@ button.btn { font: inherit; font-size: 14.5px; cursor: pointer; }
   .about__next { grid-template-columns: 1fr; gap: 8px; }
   .rq > div { grid-template-columns: 1fr; gap: 6px; }
 }
+.pubs__note a { color: var(--ink); border-bottom: 1px solid rgba(14, 22, 17, .35); }
