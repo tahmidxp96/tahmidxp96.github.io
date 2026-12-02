@@ -62,7 +62,8 @@
     const grass = $("[data-grass]");
     if (grass) {
       let d = "";
-      for (let x = -10; x < 1460; x += 4 + rand() * 6) {
+      const gap = innerWidth < 860 ? 9 : 4;
+      for (let x = -10; x < 1460; x += gap + rand() * 6) {
         const y = 852 + Math.sin(x / 300) * 6;
         const h = 22 + rand() * 46;
         const lean = (rand() - .5) * 26;
@@ -215,16 +216,18 @@
       else { cursor.classList.remove("is-hover", "is-label"); }
     });
 
+    let raf = 0;
     const loop = () => {
-      const k = reduced ? 1 : .18;
+      const k = reduced ? 1 : .2;
       pos.x = lerp(pos.x, pointer.x, k);
       pos.y = lerp(pos.y, pointer.y, k);
       dot.style.transform = `translate3d(${pointer.x}px, ${pointer.y}px, 0)`;
-      ring.style.transform = `translate3d(${pos.x}px, ${pos.y}px, 0)`;
-      requestAnimationFrame(loop);
+      ring.style.transform = `translate3d(${pos.x.toFixed(1)}px, ${pos.y.toFixed(1)}px, 0)`;
+      // keep animating only while the ring is still catching up
+      raf = (Math.abs(pos.x - pointer.x) > .1 || Math.abs(pos.y - pointer.y) > .1) ? requestAnimationFrame(loop) : 0;
     };
+    window.addEventListener("pointermove", () => { if (!raf) raf = requestAnimationFrame(loop); }, { passive: true });
     cursor.classList.add("is-hidden");
-    requestAnimationFrame(loop);
   }
 
   /* ------------------------------------------------------------------
@@ -330,78 +333,106 @@
      ------------------------------------------------------------------ */
   function initScroll() {
     const hero = $("[data-hero]");
-    const layers = $$(".hero__scene .layer");
-    const drifts = $$("[data-drift]");
+    const layers = $$(".hero__scene .layer").map((el) => ({ el, d: parseFloat(el.dataset.depth || 0) }));
+    const drifts = $$("[data-drift]").map((el) => ({ el, s: parseFloat(el.dataset.drift), x: el.classList.contains("experience__bgword") }));
     const bar = $(".progress span");
     const nav = $("[data-nav]");
     const meta = $(".hero__meta");
     const scrollCue = $(".hero__scroll");
-    let lastY = scrollY, ticking = false;
+    const titleLayer = $(".layer--title");
+    const evo = $("[data-evo]");
+    const evoFill = evo ? $(".evo__fill", evo) : null;
+    const evoStages = evo ? $$(".evo__stage", evo) : [];
     const mouse = { x: 0, y: 0 };
+    const useMouse = fineMQ.matches;
+    let heroH = hero ? hero.offsetHeight : innerHeight;
+    let docH = 1, lastY = Math.max(0, scrollY), travel = 0, navHidden = false, frame = 0;
 
-    if (fineMQ.matches) {
-      window.addEventListener("pointermove", (e) => {
-        pointer.nx = (e.clientX / innerWidth) * 2 - 1;
-        pointer.ny = (e.clientY / innerHeight) * 2 - 1;
-      }, { passive: true });
-    }
+    const measure = () => {
+      heroH = hero ? hero.offsetHeight : innerHeight;
+      docH = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    };
+
+    const setNavHidden = (v) => {
+      if (!nav || v === navHidden) return;
+      navHidden = v;
+      nav.classList.toggle("is-hidden", v);
+    };
 
     const update = () => {
-      const y = scrollY;
-      const h = hero ? hero.offsetHeight : innerHeight;
-      const docH = document.documentElement.scrollHeight - innerHeight;
-      if (bar) bar.style.transform = `scaleX(${docH > 0 ? y / docH : 0})`;
+      frame = 0;
+      // clamp iOS rubber-band overscroll so it never reads as a change of direction
+      const y = clamp(scrollY, 0, docH);
+      if (bar) bar.style.transform = `scaleX(${(y / docH).toFixed(4)})`;
 
       if (nav) {
         nav.classList.toggle("is-scrolled", y > 40);
-        const menuOpen = root.classList.contains("menu-open");
-        nav.classList.toggle("is-hidden", !menuOpen && y > h * .6 && y > lastY + 2);
-        if (y < lastY - 2) nav.classList.remove("is-hidden");
+        const dy = y - lastY;
+        // flip only after 24px of travel in one direction, so jitter and momentum never make it flicker
+        if ((dy > 0 && travel < 0) || (dy < 0 && travel > 0)) travel = 0;
+        travel += dy;
+        if (root.classList.contains("menu-open") || y < heroH * .5) setNavHidden(false);
+        else if (travel > 24) setNavHidden(true);
+        else if (travel < -24) setNavHidden(false);
       }
       lastY = y;
 
+      let easing = false;
       if (!reduced) {
-        mouse.x = lerp(mouse.x, pointer.nx, .06);
-        mouse.y = lerp(mouse.y, pointer.ny, .06);
-        if (y < h * 1.1) {
-          layers.forEach((l) => {
-            const d = parseFloat(l.dataset.depth || 0);
-            // distant layers lag behind the scroll, so nearer hills rise over the title
-            const sy = y * (1 - d) * .62;
-            const mx = mouse.x * d * -18, my = mouse.y * d * -8;
-            l.style.transform = `translate3d(${mx.toFixed(2)}px, ${(sy + my).toFixed(2)}px, 0)`;
-          });
-          if (meta) {
-            const p = clamp(y / (h * .5), 0, 1);
-            meta.style.opacity = String(1 - p);
-            meta.style.transform = `translate3d(0, ${y * .25}px, 0)`;
-            if (scrollCue) scrollCue.style.opacity = String(1 - clamp(y / (h * .2), 0, 1));
-          }
+        if (useMouse) {
+          mouse.x = lerp(mouse.x, pointer.nx, .08);
+          mouse.y = lerp(mouse.y, pointer.ny, .08);
+          easing = Math.abs(mouse.x - pointer.nx) > .002 || Math.abs(mouse.y - pointer.ny) > .002;
         }
-        drifts.forEach((el) => {
-          const r = el.parentElement.getBoundingClientRect();
+        if (y < heroH * 1.05) {
+          for (const { el, d } of layers) {
+            const sy = y * (1 - d) * .6;
+            const mx = mouse.x * d * -16, my = mouse.y * d * -7;
+            el.style.transform = `translate3d(${mx.toFixed(1)}px, ${(sy + my).toFixed(1)}px, 0)`;
+          }
+          if (titleLayer) titleLayer.style.opacity = String(1 - clamp((y - heroH * .15) / (heroH * .55), 0, 1));
+          if (meta) {
+            meta.style.opacity = String(1 - clamp(y / (heroH * .45), 0, 1));
+            meta.style.transform = `translate3d(0, ${(y * .25).toFixed(1)}px, 0)`;
+          }
+          if (scrollCue) scrollCue.style.opacity = String(1 - clamp(y / (heroH * .2), 0, 1));
+        } else {
+          easing = false;
+        }
+        for (const dr of drifts) {
+          const r = dr.el.parentElement.getBoundingClientRect();
+          if (r.bottom < -100 || r.top > innerHeight + 100) continue;
           const prog = (innerHeight - r.top) / (innerHeight + r.height);
-          const s = parseFloat(el.dataset.drift);
-          if (el.classList.contains("experience__bgword")) el.style.transform = `translate3d(${(prog * s * 1400).toFixed(1)}px, 0, 0)`;
-          else el.style.transform = `translate3d(0, ${((prog - .5) * s * 600).toFixed(1)}px, 0)`;
-        });
+          dr.el.style.transform = dr.x
+            ? `translate3d(${(prog * dr.s * 1400).toFixed(1)}px, 0, 0)`
+            : `translate3d(0, ${((prog - .5) * dr.s * 600).toFixed(1)}px, 0)`;
+        }
       }
+      if (evoFill) {
+        const r = evo.getBoundingClientRect();
+        if (r.bottom > -100 && r.top < innerHeight + 100) {
+          const p = clamp((innerHeight * .8 - r.top) / (r.height * .85), 0, 1);
+          evo.style.setProperty("--p", p.toFixed(3));
+          evoStages.forEach((st, i) => st.classList.toggle("is-lit", p >= i / evoStages.length + .02 || p > .97));
+        }
+      }
+      if (easing) request();
     };
 
-    const loop = () => {
-      update();
-      requestAnimationFrame(loop);
-    };
-    if (reduced) {
-      window.addEventListener("scroll", () => {
-        if (ticking) return;
-        ticking = true;
-        requestAnimationFrame(() => { update(); ticking = false; });
+    // Draw only when something changed: a scroll, a resize, or the mouse easing toward the pointer.
+    const request = () => { if (!frame) frame = requestAnimationFrame(update); };
+    window.addEventListener("scroll", request, { passive: true });
+    window.addEventListener("resize", () => { measure(); request(); }, { passive: true });
+    window.addEventListener("load", () => { measure(); request(); });
+    if (useMouse && !reduced) {
+      window.addEventListener("pointermove", (e) => {
+        pointer.nx = (e.clientX / innerWidth) * 2 - 1;
+        pointer.ny = (e.clientY / innerHeight) * 2 - 1;
+        if (scrollY < heroH) request();
       }, { passive: true });
-      update();
-    } else {
-      requestAnimationFrame(loop);
     }
+    measure();
+    update();
   }
 
   /* ------------------------------------------------------------------
