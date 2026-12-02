@@ -534,6 +534,39 @@
   /* ------------------------------------------------------------------
      Lightbox for images such as the award certificate
      ------------------------------------------------------------------ */
+  /* ------------------------------------------------------------------
+     Sponsor rail: drifts on its own, and scrolling the page steers it
+     (faster while you scroll, reversing when you scroll back up)
+     ------------------------------------------------------------------ */
+  function initSponsors() {
+    const rail = $("[data-sponsors]");
+    if (!rail || reduced) return;
+    const sets = $$(".sponsors__set", rail);
+    const wrap = rail.closest(".sponsors");
+    let x = 0, w = 0, dir = -1, boost = 0, lastY = window.scrollY, hover = false, visible = false, raf = 0, hotT = 0;
+    const measure = () => { w = sets[0].getBoundingClientRect().width; };
+    const frame = () => {
+      raf = 0;
+      if (!visible) return;
+      const y = window.scrollY, dy = y - lastY; lastY = y;
+      if (dy) { dir = dy > 0 ? -1 : 1; boost = clamp(boost + Math.abs(dy) * 0.08, 0, 14); }
+      boost *= 0.92;
+      if (boost > 2) { wrap.classList.add("is-hot"); clearTimeout(hotT); hotT = setTimeout(() => wrap.classList.remove("is-hot"), 500); }
+      const v = hover ? 0 : (0.45 + boost) * dir;
+      x += v;
+      if (w) { if (x <= -w) x += w; if (x > 0) x -= w; }
+      const tf = "translate3d(" + x.toFixed(2) + "px,0,0)";
+      sets[0].style.transform = tf; sets[1].style.transform = tf;
+      raf = requestAnimationFrame(frame);
+    };
+    const start = () => { if (!raf) { lastY = window.scrollY; raf = requestAnimationFrame(frame); } };
+    new IntersectionObserver((es) => { visible = es[0].isIntersecting; if (visible) { measure(); start(); } }, { rootMargin: "80px" }).observe(rail);
+    rail.addEventListener("mouseenter", () => { hover = true; });
+    rail.addEventListener("mouseleave", () => { hover = false; });
+    window.addEventListener("resize", measure, { passive: true });
+    $$("img", rail).forEach((im) => im.addEventListener("load", measure));
+  }
+
   function initLightbox() {
     const triggers = $$("[data-lightbox]");
     if (!triggers.length) return;
@@ -649,6 +682,7 @@
   initRig();
   initProjects();
   initLightbox();
+  initSponsors();
 
   const start = () => {
     root.classList.add("is-ready");
