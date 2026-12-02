@@ -421,40 +421,179 @@
   }
 
   /* ------------------------------------------------------------------
-     Project visuals: district heat grid and AWD tube sensors
+     Project visuals: AWD field scene and CropPred dashboard
      ------------------------------------------------------------------ */
   function initProjects() {
     const onScreen = (el) => { const r = el.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; };
-    const grid = $("[data-dgrid]");
-    if (grid) {
-      const cells = [];
-      for (let i = 0; i < 64; i++) { const c = document.createElement("i"); grid.appendChild(c); cells.push(c); }
-      let t = 0;
-      const paint = () => cells.forEach((c, i) => {
-        const x = i % 8, y = Math.floor(i / 8);
-        const v = .5 + .5 * Math.sin(x * .7 + t) * Math.cos(y * .6 - t * .8);
-        c.style.setProperty("--o", (.1 + v * .85).toFixed(2));
-      });
-      paint();
-      if (!reduced) setInterval(() => { if (onScreen(grid)) { t += .45; paint(); } }, 1300);
+    const set = (el, k, v) => el && el.setAttribute(k, v);
+
+    /* ---- AWD: a Boro season, one day per tick, run by the V2 rules ---- */
+    const awd = $("[data-awd]");
+    if (awd) {
+      const SURF = 240, K = 5, Y = (cm) => SURF - cm * K;
+      const nodes = $$("[data-node]", awd);
+      const links = $$("[data-link]", awd);
+      const rice = $$("[data-rice]", awd);
+      const pump = $("[data-pump]", awd);
+      const pond = $("[data-pond]", awd), ripple = $("[data-ripple]", awd), sat = $("[data-sat]", awd);
+      const cloud = $("[data-cloud]", awd), sun = $("[data-sun]", awd);
+      const trace = $("[data-trace]", awd), head = $("[data-head]", awd);
+      const tx = { day: $("[data-day]", awd), stage: $("[data-stage]", awd), level: $("[data-level]", awd), cons: $("[data-cons]", awd), pump: $("[data-pumptxt]", awd) };
+      const stages = [
+        [0, "Establishment · shallow flood", 2, 5, "veg"],
+        [15, "Vegetative · Safe AWD", -15, 5, "veg"],
+        [62, "Flowering · kept flooded", 3, 5, "flower"],
+        [96, "Ripening · Safe AWD", -15, 5, "ripe"],
+        [142, "Drained before harvest", null, null, "ripe"]
+      ];
+      const stageOf = (d) => stages.reduce((a, s) => (d >= s[0] ? s : a), stages[0]);
+      const cx = (d) => 20 + (d / 157) * 460, cy = (l) => 370 + ((8 - l) / 28) * 22;
+      let day, level, shown, pumping, pts, fault, faultLeft, rain;
+      const reset = () => { day = 0; level = 3.5; shown = 3.5; pumping = false; pts = []; fault = -1; faultLeft = 0; rain = 0; };
+      reset();
+      const sim = () => {
+        const st = stageOf(day);
+        const et = 0.5 + 0.3 * Math.sin((day / 157) * Math.PI);
+        rain = Math.random() < 0.11 ? 1 + Math.random() * 3 : 0;
+        level += rain - et - 0.15;
+        if (st[2] !== null) {
+          if (level <= st[2]) pumping = true;
+          if (pumping) level += 2.6;
+          if (level >= st[3]) pumping = false;
+        } else pumping = false;
+        level = clamp(level, -19.5, 7.5);
+        if (faultLeft > 0) faultLeft--; else fault = -1;
+        if (fault < 0 && Math.random() < 0.09) { fault = Math.floor(Math.random() * 4); faultLeft = 2; }
+        pts.push(`${cx(day).toFixed(1)},${cy(level).toFixed(1)}`);
+        // HUD + discrete state
+        tx.day.textContent = String(day + 1).padStart(3, "0");
+        tx.stage.textContent = st[1];
+        awd.dataset.phase = st[4];
+        pump.classList.toggle("is-on", pumping);
+        tx.pump.textContent = pumping ? "PUMP ON" : "PUMP OFF";
+        cloud.classList.toggle("is-on", rain > 0);
+        sun.style.opacity = rain > 0 ? ".25" : "1";
+        const g = Math.min(1, 0.45 + day / 110);
+        rice.forEach((r) => r.setAttribute("transform", r.getAttribute("transform").replace(/scale\([^)]*\)/, `scale(${g.toFixed(3)})`)));
+        nodes.forEach((n, i) => {
+          const bad = i === fault;
+          const val = bad ? level + (Math.random() < .5 ? -1 : 1) * (5 + Math.random() * 6) : level + (Math.random() - .5) * .5;
+          n.classList.toggle("is-fault", bad);
+          n._val = val;
+          const r = $("[data-read]", n); r.textContent = (val >= 0 ? "+" : "−") + Math.abs(val).toFixed(1);
+        });
+        links.forEach((l, i) => l.classList.toggle("is-tx", (day + i) % 3 === 0));
+        tx.cons.textContent = fault >= 0 ? `Consensus 3/4 · T${fault + 1} rejected` : "Consensus 4/4";
+        set(trace, "points", pts.join(" "));
+        set(head, "cx", cx(day).toFixed(1)); set(head, "cy", cy(level).toFixed(1));
+        // sun arcs across the season
+        const a = Math.PI * (day / 157);
+        sun.setAttribute("transform", `translate(${(80 + 300 * day / 157).toFixed(1)} ${(120 - 52 * Math.sin(a)).toFixed(1)})`);
+        cloud.setAttribute("transform", `translate(${(140 + 260 * day / 157).toFixed(1)} 84)`);
+      };
+      const draw = () => {
+        shown += (level - shown) * 0.12;
+        const y = Y(shown);
+        tx.level.textContent = (shown >= 0 ? "+" : "−") + Math.abs(shown).toFixed(1);
+        if (shown > 0) { set(pond, "y", y.toFixed(1)); set(pond, "height", (SURF - y).toFixed(1)); set(ripple, "y1", y.toFixed(1)); set(ripple, "y2", y.toFixed(1)); ripple.style.opacity = 1; }
+        else { set(pond, "height", 0); ripple.style.opacity = 0; }
+        const wt = Math.min(SURF, y);
+        set(sat, "y", Math.max(SURF, y).toFixed(1));
+        nodes.forEach((n) => {
+          const tw = $("[data-tw]", n), beam = $("[data-beam]", n);
+          const v = n.classList.contains("is-fault") ? n._val : shown;
+          const ty = Y(clamp(v, -20, 8));
+          set(tw, "y", Math.max(Y(8), Y(shown)).toFixed(1)); set(tw, "height", (Y(-20) - Math.max(Y(8), Y(shown))).toFixed(1));
+          set(beam, "y2", ty.toFixed(1));
+        });
+        void wt;
+      };
+      if (reduced) { for (let i = 0; i < 46; i++) { sim(); day++; } day--; shown = level; draw(); }
+      else {
+        let last = 0, pause = 0;
+        const loop = (t) => {
+          requestAnimationFrame(loop);
+          if (!onScreen(awd)) return;
+          if (t - last > 230) {
+            last = t;
+            if (pause > 0) { pause--; if (!pause) reset(); }
+            else { sim(); day++; if (day >= 157) pause = 10; }
+          }
+          draw();
+        };
+        requestAnimationFrame(loop);
+      }
     }
-    const tubes = $$(".tube");
-    if (tubes.length) {
-      let level = 70, dir = -1, n = 0;
-      // shared water level, with an occasional faulty sensor that the consensus filter would reject
-      const step = () => {
-        level += dir * (4 + Math.random() * 3);
-        if (level < 22) dir = 1;
-        if (level > 82) dir = -1;
-        const fault = (n++ % 6 === 3) ? Math.floor(Math.random() * 4) : -1;
-        tubes.forEach((tb, i) => {
-          const h = i === fault ? 8 + Math.random() * 88 : level + (Math.random() * 6 - 3);
-          tb.classList.toggle("is-fault", i === fault);
-          tb.firstElementChild.style.setProperty("--h", `${clamp(h, 4, 96).toFixed(0)}%`);
+
+    /* ---- CropPred: a district tile map, a trend-plus-forecast chart and the pipeline ---- */
+    const cp = $("[data-cp]");
+    if (cp) {
+      const hexes = $$("[data-hex]", cp);
+      const sel = $("[data-sel]", cp);
+      const dots = $$("[data-dot]", cp);
+      const fan = $("[data-fan]", cp), trend = $("[data-trend]", cp), fc = $("[data-fc]", cp);
+      const steps = $$("[data-step]", cp), pulse = $("[data-pulse]", cp);
+      const tx = { season: $("[data-season]", cp), dist: $("[data-dist]", cp), yld: $("[data-yield]", cp) };
+      const seasons = [["BORO", 4.3, .5], ["AMAN", 2.6, .4], ["AUS", 2.2, .35]];
+      // deterministic pseudo-random, so each district keeps its own shape
+      const rnd = (a, b) => { const x = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return x - Math.floor(x); };
+      const cx0 = 272, cx1 = 482, cy0 = 74, cy1 = 196;
+      const X = (y) => cx0 + ((y - 2009) / 20) * (cx1 - cx0);
+      let si = 0, di = 0, lo = 0, hi = 1;
+      const yld = (d, y) => {
+        const [, base, sp] = seasons[si];
+        const lvl = base + (rnd(d, si) - .5) * sp * 2;
+        const slope = .02 + rnd(d, 9 + si) * .05;
+        return lvl + slope * (y - 2009);
+      };
+      const Yv = (v) => cy1 - ((v - lo) / (hi - lo)) * (cy1 - cy0);
+      const paintMap = () => {
+        const vals = hexes.map((_, d) => yld(d, 2029));
+        const mn = Math.min(...vals), mx = Math.max(...vals);
+        hexes.forEach((h, d) => h.style.setProperty("--v", ((vals[d] - mn) / (mx - mn)).toFixed(2)));
+        tx.season.textContent = seasons[si][0];
+      };
+      const pick = () => {
+        const h = hexes[di];
+        set(sel, "points", h.getAttribute("points"));
+        tx.dist.textContent = String(di + 1).padStart(2, "0");
+        const obs = [];
+        for (let y = 2009; y <= 2024; y++) obs.push(yld(di, y) + (rnd(di * 31 + y, si) - .5) * .5);
+        const end = yld(di, 2029);
+        lo = Math.min(...obs, end - .6) - .2; hi = Math.max(...obs, end + .6) + .2;
+        dots.forEach((c, i) => set(c, "cy", Yv(obs[i]).toFixed(1)));
+        set(trend, "d", `M${X(2009)} ${Yv(yld(di, 2009)).toFixed(1)} L${X(2024)} ${Yv(yld(di, 2024)).toFixed(1)}`);
+        set(fc, "d", `M${X(2024)} ${Yv(yld(di, 2024)).toFixed(1)} L${X(2029)} ${Yv(end).toFixed(1)}`);
+        const w = .25 + rnd(di, 77) * .35;
+        set(fan, "d", `M${X(2024)} ${Yv(yld(di, 2024)).toFixed(1)} L${X(2029)} ${Yv(end + w).toFixed(1)} L${X(2029)} ${Yv(end - w).toFixed(1)}Z`);
+        tx.yld.textContent = end.toFixed(2);
+        $$("[data-fbar]", cp).forEach((b) => {
+          const [j, k] = b.dataset.fbar.split("-").map(Number);
+          b.style.transform = `scaleY(${(.15 + rnd(di * 7 + k, j + si * 5) * .85).toFixed(2)})`;
         });
       };
-      step();
-      if (!reduced) setInterval(() => { if (onScreen(tubes[0])) step(); }, 1500);
+      paintMap(); pick();
+      if (!reduced) {
+        let n = 0, t0 = 0;
+        const tick = () => {
+          if (!onScreen(cp)) return;
+          n++;
+          di = (di + 7 + Math.floor(rnd(n, 3) * 9)) % 64;
+          if (n % 8 === 0) { si = (si + 1) % 3; paintMap(); }
+          pick();
+        };
+        setInterval(tick, 2200);
+        const run = (t) => {
+          requestAnimationFrame(run);
+          if (!onScreen(cp)) return;
+          if (!t0) t0 = t;
+          const f = ((t - t0) % 5000) / 5000;
+          set(pulse, "cx", (26 + f * 460).toFixed(1));
+          const k = Math.min(4, Math.floor(f * 5));
+          steps.forEach((s, i) => s.classList.toggle("is-on", i <= k));
+        };
+        requestAnimationFrame(run);
+      } else steps.forEach((s) => s.classList.add("is-on"));
     }
   }
 
@@ -730,10 +869,29 @@
     requestAnimationFrame(step);
   }
 
+
+  /* ------------------------------------------------------------------
+     Tenure: keep the "since" figures current without editing the page
+     ------------------------------------------------------------------ */
+  function initTenure() {
+    const now = new Date();
+    const months = (y, m) => (now.getFullYear() - y) * 12 + (now.getMonth() + 1 - m);
+    const fmt = (n) => {
+      const y = Math.floor(n / 12), mo = n % 12;
+      return (y ? y + (y === 1 ? " yr" : " yrs") : "") + (mo ? (y ? " " : "") + mo + (mo === 1 ? " mo" : " mos") : "");
+    };
+    const bat = months(2024, 8), total = months(2021, 10);
+    if (bat < 1 || total < 1) return;
+    const b = $("[data-tenure-bat]"); if (b) b.textContent = fmt(bat);
+    const t = $("[data-tenure-total]"); if (t) t.textContent = String(Math.floor(total / 12));
+    const bar = $("[data-tenure-bat-bar]"); if (bar) bar.style.setProperty("--w", String(bat));
+  }
+
   /* ------------------------------------------------------------------ */
   buildScene();
   splitWords();
   initClock();
+  initTenure();
   initNav();
   initCursor();
   initMagnetic();
