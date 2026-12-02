@@ -901,3 +901,13 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; }
 
 /* Phones and tablets: the irrigation diagram scrolls with the page so it never covers the steps */
 @media (max-width: 860px) { .work__sticky { position: relative; top: auto; z-index: auto; margin-bottom: 8px; } }
+
+/* ---------- Section order (recruiter-first) ---------- */
+.volunteer--solo { margin-top: 0; }
+.awards { padding-top: 0; }
+.about__now { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin: 0 0 clamp(28px, 4vw, 48px); color: var(--paper); font-size: .74rem; }
+.about__now a { color: var(--shoot); border-bottom: 1px solid rgba(216, 242, 107, .35); padding-bottom: 1px; }
+.about__now-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--shoot); animation: pulse 2.4s infinite; }
+@media (max-width: 1180px) { .nav__links { gap: 18px; } .nav__links a { font-size: 13.5px; } }
+@media (max-width: 1180px) and (min-width: 861px) { .nav__brand-text, .sound-toggle__text { display: none; } }
+@media (max-width: 1180px) and (min-width: 861px) { .sound-toggle__bars { display: none; } .sound-toggle__icon { display: block; } .sound-toggle { padding: 0 12px; } }
