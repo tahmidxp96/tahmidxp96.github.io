@@ -435,7 +435,7 @@
             : `translate3d(0, ${((prog - .5) * dr.s * 600).toFixed(1)}px, 0)`;
         }
       }
-      if (evoFill) {
+      if (evoFill && !evo.closest(".sheet-src, .sheet")) {
         const r = evo.getBoundingClientRect();
         if (r.bottom > -100 && r.top < innerHeight + 100) {
           const p = clamp((innerHeight * .8 - r.top) / (r.height * .85), 0, 1);
@@ -473,26 +473,32 @@
     const water = $(".rig__water", rig);
     const moistEl = $("[data-moisture]", rig);
     const valveEl = $("[data-valve]", rig);
-    let moisture = 42, open = false, current = "";
+    let moisture = 42, open = false, current = "", visible = false;
 
-    const activate = (key) => {
+    let userAt = 0;
+    const activate = (key, quiet) => {
       if (key === current) return;
       current = key;
       steps.forEach((s) => s.classList.toggle("is-active", s.dataset.step === key));
       parts.forEach((p) => p.classList.toggle("is-active", p.dataset.part === key));
-      Sound.tick();
+      if (!quiet) Sound.tick();
     };
-    activate(steps[0] ? steps[0].dataset.step : "");
-
-    if ("IntersectionObserver" in window) {
-      const io = new IntersectionObserver((entries) => {
-        entries.forEach((en) => { if (en.isIntersecting) activate(en.target.dataset.step); });
-      }, { rootMargin: "-45% 0px -45% 0px", threshold: 0 });
-      steps.forEach((s) => io.observe(s));
-    }
+    activate(steps[0] ? steps[0].dataset.step : "", true);
+    steps.forEach((s) => {
+      s.tabIndex = 0;
+      const pick = () => { userAt = Date.now(); activate(s.dataset.step); };
+      s.addEventListener("mouseenter", pick);
+      s.addEventListener("click", pick);
+      s.addEventListener("focus", pick);
+    });
+    // walk through the six parts on its own while the diagram is on screen
+    setInterval(() => {
+      if (!visible || reduced || document.hidden || Date.now() - userAt < 6000 || !steps.length) return;
+      const i = steps.findIndex((s) => s.dataset.step === current);
+      activate(steps[(i + 1) % steps.length].dataset.step, true);
+    }, 2400);
 
     // Simulated sensor loop: soil dries, valve opens, field floods, valve closes.
-    let visible = false;
     if ("IntersectionObserver" in window) {
       new IntersectionObserver((en) => { visible = en[0].isIntersecting; }).observe(rig);
     }
@@ -627,6 +633,95 @@
     document.addEventListener("visibilitychange", () => { if (!document.hidden && visible) { clearTimeout(timer); timer = setTimeout(loop, 600); } });
   }
 
+  /* ------------------------------------------------------------------
+     Details sheet: long content lives off the page and slides in on demand
+     ------------------------------------------------------------------ */
+  function initSheets() {
+    const triggers = $$("[data-sheet]");
+    if (!triggers.length) return;
+    const sheet = document.createElement("div");
+    sheet.className = "sheet";
+    sheet.setAttribute("aria-hidden", "true");
+    sheet.innerHTML = '<div class="sheet__scrim" data-close></div>' +
+      '<div class="sheet__panel" role="dialog" aria-modal="true" aria-labelledby="sheet-title" tabindex="-1">' +
+      '<header class="sheet__head"><div><span class="sheet__kicker mono"></span><h2 class="sheet__title" id="sheet-title"></h2></div>' +
+      '<button class="sheet__close" type="button" aria-label="Close details" data-close data-sound>\u00d7</button></header>' +
+      '<div class="sheet__body"></div></div>';
+    body.appendChild(sheet);
+    const panel = $(".sheet__panel", sheet);
+    const content = $(".sheet__body", sheet);
+    const kicker = $(".sheet__kicker", sheet);
+    const title = $(".sheet__title", sheet);
+    let src = null, opener = null, pushed = false, backT = 0;
+
+    const putBack = () => { if (!src) return; while (content.firstChild) src.appendChild(content.firstChild); src = null; };
+    const play = () => {
+      const anim = $$("[data-reveal], [data-split], .viz", content);
+      const evos = $$(".evo", content);
+      const stages = $$(".evo__stage", content);
+      anim.forEach((e) => e.classList.remove("is-in"));
+      evos.forEach((e) => e.style.setProperty("--p", "0"));
+      stages.forEach((e) => e.classList.remove("is-lit"));
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        anim.forEach((e) => e.classList.add("is-in"));
+        evos.forEach((e) => e.style.setProperty("--p", "1"));
+        stages.forEach((e, i) => setTimeout(() => e.classList.add("is-lit"), reduced ? 0 : 350 + i * 260));
+      }));
+    };
+    const open = (id, from) => {
+      const s = document.getElementById(id);
+      if (!s) return;
+      clearTimeout(backT);
+      putBack();
+      src = s; opener = from;
+      sheet.classList.toggle("sheet--paper", s.dataset.theme === "paper");
+      kicker.textContent = s.dataset.kicker || "";
+      title.textContent = s.dataset.title || "";
+      while (s.firstChild) content.appendChild(s.firstChild);
+      content.scrollTop = 0;
+      sheet.classList.add("is-open");
+      sheet.setAttribute("aria-hidden", "false");
+      root.classList.add("sheet-open");
+      body.style.overflow = "hidden";
+      play();
+      panel.focus({ preventScroll: true });
+      if (!pushed) { try { history.pushState({ sheet: id }, ""); pushed = true; } catch (e) { /* ignore */ } }
+    };
+    const close = (fromHistory) => {
+      if (!sheet.classList.contains("is-open")) return;
+      sheet.classList.remove("is-open");
+      sheet.setAttribute("aria-hidden", "true");
+      root.classList.remove("sheet-open");
+      body.style.overflow = "";
+      backT = setTimeout(putBack, 650);
+      if (opener) opener.focus({ preventScroll: true });
+      if (pushed) { pushed = false; if (!fromHistory) history.back(); }
+    };
+
+    triggers.forEach((t) => t.addEventListener("click", (e) => { e.preventDefault(); open(t.dataset.sheet, t); }));
+    sheet.addEventListener("click", (e) => {
+      if (e.target.closest("[data-close]")) { close(); return; }
+      const a = e.target.closest('a[href^="#"]');
+      if (a) {
+        e.preventDefault();
+        const target = document.querySelector(a.getAttribute("href"));
+        close();
+        if (target) setTimeout(() => target.scrollIntoView({ behavior: reduced ? "auto" : "smooth" }), 420);
+      }
+    });
+    window.addEventListener("popstate", () => close(true));
+    document.addEventListener("keydown", (e) => {
+      if (!sheet.classList.contains("is-open")) return;
+      if (e.key === "Escape") { close(); return; }
+      if (e.key !== "Tab") return;
+      const f = $$('a[href], button, [tabindex]:not([tabindex="-1"])', panel).filter((el) => el.offsetParent !== null);
+      if (!f.length) return;
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && (document.activeElement === first || document.activeElement === panel)) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+  }
+
   function initLightbox() {
     const triggers = $$("[data-lightbox]");
     if (!triggers.length) return;
@@ -744,6 +839,7 @@
   initLightbox();
   initSponsors();
   initGlyph();
+  initSheets();
 
   const start = () => {
     root.classList.add("is-ready");
