@@ -55,6 +55,7 @@
     <div class="nav__actions">
       <button class="sound-toggle" type="button" aria-pressed="false" aria-label="Turn sound on" data-magnetic data-cursor="Sound">
         <span class="sound-toggle__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <svg class="sound-toggle__icon" viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path class="wave" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="mute" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg>
         <span class="sound-toggle__text">Sound <b>off</b></span>
       </button>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
@@ -213,8 +214,11 @@
         <div class="work__intro">
           <h2 class="display" data-split>Solar-powered <em>automated irrigation</em> for rice fields</h2>
           <div class="work__meta-wrap" data-reveal>
-            <img class="org-logo org-logo--sm org-logo--seal" src="assets/logos/bina.png" alt="Bangladesh Institute of Nuclear Agriculture logo" width="135" height="134" loading="lazy">
-            <p class="work__meta mono">Research Assistant · Bangladesh Institute of Nuclear Agriculture · 2021 to 2024</p>
+            <div class="work__logos">
+              <img class="org-logo org-logo--sm org-logo--seal" src="assets/logos/bau.png" alt="Bangladesh Agricultural University logo" width="172" height="148" loading="lazy">
+              <img class="org-logo org-logo--sm org-logo--seal" src="assets/logos/bina.png" alt="Bangladesh Institute of Nuclear Agriculture logo" width="135" height="134" loading="lazy">
+            </div>
+            <p class="work__meta mono">BSc thesis, built by hand · Field-tested at BINA · 2021 to 2024</p>
           </div>
         </div>
 
@@ -343,9 +347,9 @@
 
         <div class="evo" id="evolution" data-evo>
           <div class="evo__head">
-            <span class="mono evo__kicker">Evolution · 2021 to 2026</span>
-            <h3 class="evo__title" data-split>From one paddy to a <em>digital twin.</em></h3>
-            <p class="evo__lede" data-reveal>The solar-powered controller was the first version. Five years on, the same idea runs as a four-sensor Safe AWD controller that you can test across a whole season in your browser.</p>
+            <span class="mono evo__kicker">Evolution · thesis to open source</span>
+            <h3 class="evo__title" data-split>From a hand-built rig to a <em>digital twin.</em></h3>
+            <p class="evo__lede" data-reveal>I built the solar-powered controller physically, wire by wire, for my BSc thesis and tested it in a working paddy. Later I rebuilt the same idea in software: a four-sensor Safe AWD controller you can run across a whole season in your browser, with the code open on GitHub.</p>
           </div>
 
           <div class="evo__body">
@@ -354,8 +358,8 @@
             <li class="evo__stage">
               <span class="evo__dot"></span>
               <span class="mono evo__year">2021</span>
-              <h4>Solar prototype</h4>
-              <p>ESP8266/ESP32 nodes on ESP-NOW open valves at soil-moisture thresholds, run on solar power and report to Blynk. Field-tested in a rice paddy at BINA.</p>
+              <h4>Built in the field</h4>
+              <p>For my BSc thesis I built the hardware myself: ESP8266/ESP32 nodes on ESP-NOW open valves at soil-moisture thresholds, run on solar power and report to Blynk. Installed and tested in a rice paddy at BINA.</p>
             </li>
             <li class="evo__stage">
               <span class="evo__dot"></span>
@@ -367,14 +371,14 @@
               <span class="evo__dot"></span>
               <span class="mono evo__year">2024 – 25</span>
               <h4>Thesis &amp; poster</h4>
-              <p>The system became my BSc thesis at BAU and a first-author poster at the 1st ICAMBE conference in Mymensingh.</p>
+              <p>The field results were written up as my BSc thesis at BAU and presented as a first-author poster at the 1st ICAMBE conference in Mymensingh.</p>
             </li>
             <li class="evo__stage">
               <span class="evo__dot"></span>
               <span class="mono evo__year">2026</span>
-              <h4>AWD digital twin</h4>
-              <p>Four sensors, a consensus filter and a stage-aware state machine, simulated over a 157-day BRRI dhan29 season on ERA5 weather.</p>
-              <a class="evo__link" href="https://tahmidxp96.github.io/automated-irrigation-simulator/" target="_blank" rel="noopener" data-sound data-cursor="Launch">Run the simulator <span aria-hidden="true">↗</span></a>
+              <h4>The simulator</h4>
+              <p>The prototype's logic, rebuilt as software: four sensors, a consensus filter and a stage-aware state machine, simulated over a 157-day BRRI dhan29 season on ERA5 weather.</p>
+              <a class="evo__link" href="#awd" data-sound>See the project <span aria-hidden="true">↓</span></a>
             </li>
           </ol>
           </div>
@@ -386,6 +390,12 @@
             <div class="evo__row"><span class="mono">Evidence</span><span>One installation in a working paddy</span><span>Full-season runs on real weather, with an 18-run sensitivity study</span></div>
             <div class="evo__row"><span class="mono">Result</span><span>Less water and labour seen in the field</span><span>5.3% less water and 6.1% less pump energy than continuous flooding (simulated)</span></div>
           </div>
+
+          <a class="evo__next" href="#awd" data-reveal data-sound data-cursor="Next">
+            <span class="mono evo__next-kicker">Next chapter · Project P/01</span>
+            <span class="evo__next-title">The AWD simulator, <em>open source on GitHub</em></span>
+            <span class="evo__next-arrow" aria-hidden="true">↓</span>
+          </a>
         </div>
       </div>
     </section>
@@ -403,10 +413,41 @@
           <p class="projects__lede" data-reveal>Side projects where I turn field questions into software you can open in a browser. Code is on <a href="https://github.com/tahmidxp96" target="_blank" rel="noopener" data-sound>GitHub</a>.</p>
         </div>
 
+        <article class="proj proj--flip proj--awd" id="awd" data-reveal>
+          <div class="proj__visual proj__visual--tubes" aria-hidden="true">
+            <div class="tubes">
+              <div class="tube"><i></i><span class="mono">T1</span></div>
+              <div class="tube"><i></i><span class="mono">T2</span></div>
+              <div class="tube"><i></i><span class="mono">T3</span></div>
+              <div class="tube"><i></i><span class="mono">T4</span></div>
+            </div>
+            <span class="proj__badge mono">Consensus · AWD</span>
+          </div>
+          <div class="proj__body">
+            <span class="proj__num mono">P/01 · From my BSc thesis · Simulation</span>
+            <h3>Automated AWD Irrigation Simulator</h3>
+            <p class="proj__from mono"><a href="#work" data-sound>↑ Started as my BSc thesis rig</a></p>
+            <p class="proj__tagline">A browser-based digital twin of a four-sensor controller for Safe Alternate Wetting and Drying in Boro rice.</p>
+            <p>Four ultrasonic sensors read field-water tubes in the corners of a plot, a consensus filter throws out faulty readings, and a stage-aware state machine switches the pump. The simulator runs a full 157-day BRRI dhan29 season in Mymensingh on real ERA5 weather and compares AWD with continuous flooding. It is the software continuation of the solar controller I built and field-tested for my BSc thesis, and it comes with a working IEEE-style manuscript.</p>
+            <dl class="proj__metrics">
+              <div><dt class="mono">Water saved*</dt><dd>5.3%</dd></div>
+              <div><dt class="mono">Pump energy*</dt><dd>−6.1%</dd></div>
+              <div><dt class="mono">Sensor accuracy</dt><dd>96.5%</dd></div>
+            </dl>
+            <p class="proj__note">*Simulated for the default 2024 season. Sensor accuracy was measured in a 2021 lysimeter calibration at BINA (RMSE 0.15 cm).</p>
+            <ul class="chips chips--quiet"><li>TypeScript</li><li>ERA5 reanalysis</li><li>State machines</li><li>Ultrasonic sensing</li></ul>
+            <div class="proj__links">
+              <a class="btn btn--solid" href="https://tahmidxp96.github.io/automated-irrigation-simulator/" target="_blank" rel="noopener" data-sound data-cursor="Launch">Run the simulator <span aria-hidden="true">↗</span></a>
+              <a class="btn" href="https://github.com/tahmidxp96/automated-irrigation-simulator" target="_blank" rel="noopener" data-sound data-cursor="Code">Code on GitHub <span aria-hidden="true">↗</span></a>
+              <a class="btn" href="#evolution" data-sound>The thesis prototype <span aria-hidden="true">↑</span></a>
+            </div>
+          </div>
+        </article>
+
         <article class="proj" data-reveal>
           <div class="proj__visual proj__visual--grid" aria-hidden="true"><div class="dgrid" data-dgrid></div><span class="proj__badge mono">64 districts</span></div>
           <div class="proj__body">
-            <span class="proj__num mono">P/01 · Machine learning · Remote sensing</span>
+            <span class="proj__num mono">P/02 · Machine learning · Remote sensing</span>
             <h3>CropPred</h3>
             <p class="proj__tagline">A spatial digital twin that forecasts district-level rice yields across Bangladesh.</p>
             <p>CropPred models Aus, Aman and Boro rice yields for all 64 districts. It combines NASA satellite climate data, NOAA ocean indices and Bangladesh Bureau of Statistics census records, uses agronomic features such as growing degree days and root-zone soil moisture, and projects yields to 2029 with an ensemble of XGBoost, random forest and gradient boosting models.</p>
@@ -423,37 +464,8 @@
           </div>
         </article>
 
-        <article class="proj proj--flip" data-reveal>
-          <div class="proj__visual proj__visual--tubes" aria-hidden="true">
-            <div class="tubes">
-              <div class="tube"><i></i><span class="mono">T1</span></div>
-              <div class="tube"><i></i><span class="mono">T2</span></div>
-              <div class="tube"><i></i><span class="mono">T3</span></div>
-              <div class="tube"><i></i><span class="mono">T4</span></div>
-            </div>
-            <span class="proj__badge mono">Consensus · AWD</span>
-          </div>
-          <div class="proj__body">
-            <span class="proj__num mono">P/02 · Embedded systems · Simulation</span>
-            <h3>Automated AWD Irrigation Simulator</h3>
-            <p class="proj__tagline">A browser-based digital twin of a four-sensor controller for Safe Alternate Wetting and Drying in Boro rice.</p>
-            <p>Four ultrasonic sensors read field-water tubes in the corners of a plot, a consensus filter throws out faulty readings, and a stage-aware state machine switches the pump. The simulator runs a full 157-day BRRI dhan29 season in Mymensingh on real ERA5 weather and compares AWD with continuous flooding. It grew out of my 2021 prototype and comes with a working IEEE-style manuscript.</p>
-            <dl class="proj__metrics">
-              <div><dt class="mono">Water saved*</dt><dd>5.3%</dd></div>
-              <div><dt class="mono">Pump energy*</dt><dd>−6.1%</dd></div>
-              <div><dt class="mono">Sensor accuracy</dt><dd>96.5%</dd></div>
-            </dl>
-            <p class="proj__note">*Simulated for the default 2024 season. Sensor accuracy was measured in a 2021 lysimeter calibration at BINA (RMSE 0.15 cm).</p>
-            <ul class="chips chips--quiet"><li>TypeScript</li><li>ERA5 reanalysis</li><li>State machines</li><li>Ultrasonic sensing</li></ul>
-            <div class="proj__links">
-              <a class="btn btn--solid" href="https://tahmidxp96.github.io/automated-irrigation-simulator/" target="_blank" rel="noopener" data-sound data-cursor="Launch">Run the simulator <span aria-hidden="true">↗</span></a>
-              <a class="btn" href="https://github.com/tahmidxp96/automated-irrigation-simulator" target="_blank" rel="noopener" data-sound data-cursor="Code">Source <span aria-hidden="true">↗</span></a>
-              <a class="btn" href="#evolution" data-sound>How it evolved <span aria-hidden="true">↑</span></a>
-            </div>
-          </div>
-        </article>
 
-        <article class="proj" data-reveal>
+        <article class="proj proj--flip" data-reveal>
           <div class="proj__visual proj__visual--glyph" aria-hidden="true">
             <span class="glyph" lang="bn">শব্দ</span>
             <span class="proj__badge mono">145K+ entries</span>
@@ -646,22 +658,47 @@
           </div>
 
           <div class="award__grid">
-            <button class="award__cert" type="button" data-lightbox="assets/img/saiyn-certificate.jpg" data-cursor="View" aria-label="View the SAIYN award certificate">
-              <img src="assets/img/saiyn-certificate.jpg" alt="SAIYN Idea Competition 2023 certificate awarded to the Silage Savvy Team, including Md. Tahmid Hassan Khan" loading="lazy" width="1400" height="710">
-              <span class="award__cert-tag mono">Certificate · view</span>
-            </button>
+            <div class="award__impact">
+              <span class="mono award__sub">Why it matters</span>
+              <ol class="impact">
+                <li>
+                  <span class="impact__n mono">01</span>
+                  <h4>Fodder through the lean months</h4>
+                  <p>Silage keeps green fodder fresh for months, so smallholder dairy and cattle farmers can keep feeding their animals when grass runs short in the dry season and during floods.</p>
+                </li>
+                <li>
+                  <span class="impact__n mono">02</span>
+                  <h4>One machine instead of many steps</h4>
+                  <p>Making silage by hand means separate jobs, from chopping the crop to mixing and packing it airtight. The idea brings them into a single machine, saving labour and time.</p>
+                </li>
+                <li>
+                  <span class="impact__n mono">03</span>
+                  <h4>Sized for small farms</h4>
+                  <p>It follows the appropriate-scale mechanization that ASMIH promotes: affordable, locally serviceable equipment rather than large imported machinery.</p>
+                </li>
+              </ol>
+            </div>
             <dl class="award__facts">
               <div><dt class="mono">Team</dt><dd>Silage Savvy, a three-person team from Bangladesh Agricultural University</dd></div>
               <div><dt class="mono">Idea</dt><dd>All-in-one Silage Machine</dd></div>
+              <div><dt class="mono">Result</dt><dd>Top three ideas, May 2023</dd></div>
               <div><dt class="mono">Organiser</dt><dd>SAIYN, under ASMIH-Bangladesh Phase II at the Department of Farm Power and Machinery, BAU</dd></div>
               <div><dt class="mono">Advisor</dt><dd>Appropriate Scale Mechanization Consortium, University of Illinois Urbana-Champaign</dd></div>
             </dl>
           </div>
 
-          <figure class="award__sponsors">
-            <figcaption class="mono">Supported by Feed the Future (USAID), Kansas State University, University of Illinois, ACI Motors and partners</figcaption>
-            <img src="assets/img/saiyn-sponsors.jpg" alt="Sponsor logos: USAID, Kansas State University, University of Illinois, ACI Motors, SAIYN and partners" loading="lazy" width="1600" height="78">
-          </figure>
+          <div class="sponsors" data-reveal>
+            <span class="mono award__sub">Backed by</span>
+            <ul class="sponsors__wall">
+              <li class="sp sp--ftf"><span class="sp__mark"><b>Feed</b> the <b>Future</b></span><small class="mono">USAID</small></li>
+              <li class="sp sp--ksu"><span class="sp__mark">Kansas State<br>University</span><small class="mono">Partner</small></li>
+              <li class="sp sp--uiuc"><span class="sp__mark">University of<br>Illinois</span><small class="mono">ASMC advisor</small></li>
+              <li class="sp sp--aci"><span class="sp__mark">ACI <i>Motors</i></span><small class="mono">Industry partner</small></li>
+              <li class="sp sp--asmih"><span class="sp__mark">ASMIH<span>Bangladesh</span></span><small class="mono">Innovation hub</small></li>
+              <li class="sp sp--saiyn"><span class="sp__mark">SAIYN</span><small class="mono">Organiser</small></li>
+              <li class="sp sp--bau"><img src="assets/logos/bau.png" alt="" width="172" height="148" loading="lazy"><span class="sp__mark">BAU</span><small class="mono">Host</small></li>
+            </ul>
+          </div>
 
           <a class="btn btn--ink" href="https://www.researchgate.net/publication/373658882_All-in-one_Silage_Machine" target="_blank" rel="noopener" data-sound data-cursor="Open">See the poster on ResearchGate <span aria-hidden="true">↗</span></a>
         </article>

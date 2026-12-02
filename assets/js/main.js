@@ -18,6 +18,16 @@
     set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* ignore */ } }
   };
 
+  /* Always open at the top: on refresh, on revisit and when iOS restores the page from its cache */
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  const toTop = () => {
+    if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  };
+  toTop();
+  window.addEventListener("load", toTop);
+  window.addEventListener("pageshow", (e) => { if (e.persisted) toTop(); });
+
   root.classList.remove("no-js");
   if (reduced) root.classList.add("reduced");
   else root.classList.add("smooth");
