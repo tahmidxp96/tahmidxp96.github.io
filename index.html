@@ -214,7 +214,7 @@
               <img class="org-logo org-logo--sm org-logo--seal" src="assets/logos/bau.png" alt="Bangladesh Agricultural University logo" width="172" height="148" loading="lazy">
               <img class="org-logo org-logo--sm org-logo--seal" src="assets/logos/bina.png" alt="Bangladesh Institute of Nuclear Agriculture logo" width="135" height="134" loading="lazy">
             </div>
-            <p class="work__meta mono">BSc project report, BAU · Tested in a lysimeter at BINA · 2021</p>
+            <p class="work__meta mono">V1 · BSc project report, BAU · Funded and tested at BINA · 2021</p>
           </div>
         </div>
 
@@ -337,12 +337,12 @@
 
         <div class="work__actions" data-reveal>
           <button class="btn btn--more" type="button" data-sheet="d-how" data-sound>Method, results &amp; figures <span class="more__plus" aria-hidden="true">+</span></button>
-          <button class="btn btn--more" type="button" data-sheet="d-evo" data-sound>Thesis rig vs AWD simulator <span class="more__plus" aria-hidden="true">+</span></button>
+          <button class="btn btn--more" type="button" data-sheet="d-evo" data-sound>V1 rig vs V2 redesign <span class="more__plus" aria-hidden="true">+</span></button>
           <a class="btn" href="#awd" data-sound>Next: the AWD simulator <span aria-hidden="true">↓</span></a>
         </div>
         <div class="sheet-src" id="d-how" hidden data-kicker="BSc thesis · December 2021" data-title="Design and development of an automated irrigation system for rice field">
 <p class="sheet__lead">My BSc project report at Bangladesh Agricultural University, December 2021. It had two objectives: build a low-cost automated irrigation system for rice fields in Bangladesh, and measure how accurate its ultrasonic sensors are.</p>
-<dl class="rq"><div><dt class="mono">Question</dt><dd>Can a low-cost controller built from an ESP32 and ultrasonic sensors hold a rice field's water level between set limits, and how accurate are the sensors?</dd></div><div><dt class="mono">Method</dt><dd>Four HC-SR04 sensors, averaged, with water height taken from each sensor's ground-distance reference. Pump-on and pump-off thresholds of 2 and 5 cm, a 12 V pump on a 5 V relay, and Blynk and IFTTT for monitoring and logging. Built and tuned in a model box, then installed in a lysimeter at BINA, Mymensingh. Sensor readings checked against a meter scale.</dd></div><div><dt class="mono">Result</dt><dd>The sensors averaged <strong>96.4% accuracy</strong> against the meter scale. The pump started below 2 cm and stopped at 5 cm, holding the water between the two thresholds.</dd></div><div><dt class="mono">Limits</dt><dd>Tested in a model box and one lysimeter, not over a field season, so water saving was not measured. One fixed pair of thresholds for the whole crop. Wired sensors, mains power, and logging that stops when the internet drops.</dd></div><div><dt class="mono">Next</dt><dd>The thesis recommended stage-wise irrigation scheduling and weather-aware control. Both became the core of the AWD simulator.</dd></div></dl>
+<dl class="rq"><div><dt class="mono">Question</dt><dd>Can a low-cost controller built from an ESP32 and ultrasonic sensors hold a rice field's water level between set limits, and how accurate are the sensors?</dd></div><div><dt class="mono">Method</dt><dd>Four HC-SR04 sensors, averaged, with water height taken from each sensor's ground-distance reference. Pump-on and pump-off thresholds of 2 and 5 cm, a 12 V pump on a 5 V relay, and Blynk and IFTTT for monitoring and logging. Built and tuned in a model box, then installed in a lysimeter at BINA, Mymensingh. Sensor readings checked against a meter scale.</dd></div><div><dt class="mono">Result</dt><dd>The sensors averaged <strong>96.4% accuracy</strong> against the meter scale. The pump started below 2 cm and stopped at 5 cm, holding the water between the two thresholds.</dd></div><div><dt class="mono">Limits</dt><dd>Tested in a model box and one lysimeter, not over a field season, so water saving was not measured. One fixed pair of thresholds for the whole crop. Wired sensors, mains power, and logging that stops when the internet drops.</dd></div><div><dt class="mono">Next</dt><dd>The report recommended wireless sensors, solar power, stage-wise scheduling and weather-aware control. V2 is my redesign with all four (ESP-NOW sensor nodes, solar, Safe AWD stages, ERA5 weather), tested in the AWD simulator.</dd></div></dl>
 <div class="tfigs"><figure class="tfig"><img src="assets/thesis/circuit.jpg" alt="Circuit: ESP32, four ultrasonic sensors, OLED, 5 V relay and 12 V pump" width="635" height="300" loading="lazy" decoding="async"><figcaption>Circuit: ESP32, four ultrasonic sensors, OLED, 5 V relay and 12 V pump</figcaption></figure><figure class="tfig"><img src="assets/thesis/calibration.jpg" alt="Water height = distance to ground − distance to water surface" width="590" height="365" loading="lazy" decoding="async"><figcaption>Water height = distance to ground − distance to water surface</figcaption></figure><figure class="tfig"><img src="assets/thesis/pump-operation.jpg" alt="Pump operation in the model box over 16 readings" width="455" height="395" loading="lazy" decoding="async"><figcaption>Pump operation in the model box over 16 readings</figcaption></figure><figure class="tfig"><img src="assets/thesis/sensor-accuracy.jpg" alt="Sensor reading against the meter scale in the lysimeter" width="485" height="440" loading="lazy" decoding="async"><figcaption>Sensor reading against the meter scale in the lysimeter</figcaption></figure><figure class="tfig tfig--wide"><img src="assets/thesis/system-output.jpg" alt="Output on the OLED, the Blynk app and Google Sheets" width="1175" height="257" loading="lazy" decoding="async"><figcaption>Output on the OLED, the Blynk app and Google Sheets</figcaption></figure></div>
 <p class="tfigs__src mono">Figures from my ICAMBE 2025 poster of the thesis</p>
 <ol class="how">
@@ -354,12 +354,12 @@
   <li><h3>IFTTT to Google Sheets</h3><p>An IFTTT webhook writes every reading to a Google Sheet, so the level and pump state can be analysed afterwards.</p></li>
 </ol>
 </div>
-        <div class="sheet-src" id="d-evo" hidden data-kicker="BSc thesis to simulator" data-title="From a model box to a digital twin">
+        <div class="sheet-src" id="d-evo" hidden data-kicker="BSc thesis to simulator" data-title="V1, built. V2, simulated.">
         <div class="evo" id="evolution" data-evo>
           <div class="evo__head">
             <span class="mono evo__kicker">Evolution · thesis to open source</span>
             <h3 class="evo__title" data-split>From a model box to a <em>digital twin.</em></h3>
-            <p class="evo__lede" data-reveal>The thesis ended with recommendations, two of which mattered most: schedule irrigation by growth stage, and let the weather inform it. A lysimeter can't test either over a season, so I built a simulator that can. It keeps the four ultrasonic sensors and adds what the thesis asked for.</p>
+            <p class="evo__lede" data-reveal>There are two versions. V1 is the rig I built for my BSc thesis with BINA funding. Its report ended with recommendations: wireless sensors, solar power, irrigation by growth stage and weather-aware control. V2 is my redesign with all four. A lysimeter can't test that over a season, so I simulated V2 across a full Boro season instead of building it.</p>
           </div>
 
           <div class="evo__body">
@@ -368,40 +368,42 @@
             <li class="evo__stage">
               <span class="evo__dot"></span>
               <span class="mono evo__year">2021</span>
-              <h4>Model box</h4>
+              <h4>V1 · Model box</h4>
               <p>ESP32, four HC-SR04 sensors on a wooden bar, a relay and a 12 V pump, wired on a breadboard and tuned in a model box until the pump held the water between 2 and 5 cm.</p>
             </li>
             <li class="evo__stage">
               <span class="evo__dot"></span>
               <span class="mono evo__year">2021</span>
-              <h4>Lysimeter at BINA</h4>
-              <p>Installed in a lysimeter at BINA, Mymensingh, and checked against a meter scale: <b>96.4%</b> mean sensor accuracy. Written up as my BSc project report in December 2021.</p>
+              <h4>V1 · Lysimeter at BINA</h4>
+              <p>Funded by BINA and installed in a lysimeter there, in Mymensingh, then checked against a meter scale: <b>96.4%</b> mean sensor accuracy. Written up as my BSc project report in December 2021.</p>
             </li>
             <li class="evo__stage">
               <span class="evo__dot"></span>
               <span class="mono evo__year">2025</span>
-              <h4>ICAMBE poster</h4>
+              <h4>V1 · ICAMBE poster</h4>
               <p>Presented as a first-author poster at the 1st International Conference on Agricultural Machinery and Bioresource Engineering, BAU, February 2025.</p>
             </li>
             <li class="evo__stage">
               <span class="evo__dot"></span>
               <span class="mono evo__year">2026</span>
-              <h4>The AWD simulator</h4>
-              <p>The same four-sensor idea, now reading field-water tubes below the soil surface, with Safe AWD stage rules and ERA5 weather over a 157-day Boro season.</p>
+              <h4>V2 · Redesign, simulated</h4>
+              <p>ESP8266 sensor nodes on solar power read field-water tubes and report to an ESP32 gateway over ESP-NOW. Safe AWD stage rules and ERA5 weather, simulated over a 157-day Boro season.</p>
               <a class="evo__link" href="#awd" data-sound>See the project <span aria-hidden="true">↓</span></a>
             </li>
           </ol>
           </div>
 
           <div class="evo__compare" data-reveal>
-            <div class="evo__row evo__row--head mono"><span></span><span>2021 thesis rig</span><span>2026 AWD simulator</span></div>
+            <div class="evo__row evo__row--head mono"><span></span><span>V1 · 2021 thesis rig, built</span><span>V2 · redesign, simulated</span></div>
             <div class="evo__row"><span class="mono">Sensing</span><span>Four HC-SR04 ultrasonic sensors over standing water, averaged</span><span>Four ultrasonic sensors over perforated field-water tubes, so the level can be read below the soil surface</span></div>
-            <div class="evo__row"><span class="mono">Bad readings</span><span>Averaging only, so one faulty sensor pulls the mean</span><span>Consensus filter that rejects outliers before the pump decides</span></div>
+            <div class="evo__row"><span class="mono">Network</span><span>Sensors wired to one ESP32; Wi-Fi to Blynk, and logging stops without internet</span><span>ESP8266 sensor nodes send to an ESP32 gateway over ESP-NOW, with no internet needed in the field</span></div>
+            <div class="evo__row"><span class="mono">Power</span><span>Mains adapter</span><span>Solar panel and battery on each sensor node, with the energy budget simulated</span></div>
+            <div class="evo__row"><span class="mono">Bad readings</span><span>Averaging only, so one faulty sensor pulls the mean</span><span>Consensus filter that rejects outliers and ESP-NOW timeouts before the pump decides</span></div>
             <div class="evo__row"><span class="mono">Decision</span><span>One pair of thresholds: pump on below 2 cm, off at 5 cm</span><span>Growth-stage state machine: shallow flood, Safe AWD at −15 cm, flood at flowering, drain before harvest</span></div>
             <div class="evo__row"><span class="mono">Weather</span><span>Not used</span><span>Daily ERA5 rainfall and crop evapotranspiration in the water balance</span></div>
             <div class="evo__row"><span class="mono">Pump</span><span>12 V DC pump on a 5 V relay</span><span>Pump events, runtime, energy and electricity cost tracked for the season</span></div>
             <div class="evo__row"><span class="mono">Monitoring</span><span>OLED, Blynk app, IFTTT to Google Sheets</span><span>Runs in the browser, with season charts and CSV, PDF and ZIP export</span></div>
-            <div class="evo__row"><span class="mono">Test bed</span><span>Model box, then a lysimeter at BINA</span><span>157-day BRRI dhan29 season, plus an 18-run sensitivity study</span></div>
+            <div class="evo__row"><span class="mono">Test bed</span><span>Model box, then a lysimeter at BINA</span><span>Simulated only: 157-day BRRI dhan29 season and an 18-run sensitivity study</span></div>
             <div class="evo__row"><span class="mono">Result</span><span>96.4% sensor accuracy; water held between thresholds</span><span>5.3% less water and 6.1% less pump energy than continuous flooding (simulated)</span></div>
           </div>
 
@@ -478,9 +480,9 @@
             <span class="proj__badge mono">Consensus · AWD</span>
           </div>
           <div class="proj__body">
-            <span class="proj__num mono">Simulation · 2026</span>
+            <span class="proj__num mono">V2 redesign · Simulation · 2026</span>
             <h3>Automated AWD Irrigation Simulator</h3>
-            <p class="proj__from mono"><a href="#work" data-sound>↑ Started as my BSc thesis rig</a></p>
+            <p class="proj__from mono"><a href="#work" data-sound>↑ V2 of my BSc thesis rig</a></p>
             <p class="proj__tagline">A browser-based digital twin of a four-sensor controller for Safe Alternate Wetting and Drying in Boro rice.</p>
             <p class="proj__q"><span class="mono">Question</span>How much water can automated Safe AWD save over a full Boro season, and can four cheap sensors run it safely?</p>
             <dl class="proj__metrics">
@@ -499,7 +501,7 @@
 
           <div class="sheet-src" id="d-awd" hidden data-kicker="AWD irrigation simulator" data-title="Inside the simulator">
 <dl class="rq"><div><dt class="mono">Question</dt><dd>Can a low-cost, four-sensor controller apply Safe AWD on its own for a whole Boro season, and how much water and energy does it save against continuous flooding?</dd></div><div><dt class="mono">Method</dt><dd>Daily water balance for a 157-day BRRI dhan29 season in Mymensingh on ERA5 weather. Four simulated ultrasonic tube sensors, outlier rejection by consensus, and a growth-stage state machine that sets refill bands and pump triggers. An 18-run sensitivity study over six planting dates and three percolation rates, with the DAD backup trigger on and off.</dd></div><div><dt class="mono">Result</dt><dd><strong>5.3% less irrigation water</strong> and <strong>6.1% less pump energy</strong> than continuous flooding in the default run. Savings ranged from 1.2% to 15.1% across the sensitivity runs.</dd></div><div><dt class="mono">Limits</dt><dd>These are model results, not a field trial. Grain yield is held constant at 7.2 t/ha, so the saving has no yield check yet. Only the sensor accuracy (96.4% in the 2021 lysimeter test) was measured.</dd></div><div><dt class="mono">Next</dt><dd>Run the controller on a real Boro plot beside a flooded control, measuring water applied, pump hours and grain yield.</dd></div></dl>
-<p class="sheet__lead">Four ultrasonic sensors read field-water tubes in the corners of a plot, a consensus filter throws out faulty readings, and a stage-aware state machine switches the pump. The simulator runs a full 157-day BRRI dhan29 season in Mymensingh on real ERA5 weather and compares AWD with continuous flooding. It continues the ultrasonic controller from my BSc thesis and builds in the two things the thesis recommended: stage-wise scheduling and weather-aware control. It comes with a working IEEE-style manuscript.</p>
+<p class="sheet__lead">Four ultrasonic sensors read field-water tubes in the corners of a plot, a consensus filter throws out faulty readings, and a stage-aware state machine switches the pump. The simulator runs a full 157-day BRRI dhan29 season in Mymensingh on real ERA5 weather and compares AWD with continuous flooding. It simulates V2 of my thesis controller: a redesign with ESP8266 sensor nodes on ESP-NOW and solar power, plus the stage-wise scheduling and weather-aware control my thesis recommended. It comes with a working IEEE-style manuscript.</p>
           <div class="viz" data-reveal>
             <div class="viz__head">
               <span class="mono viz__kicker">Inside the simulator</span>
@@ -733,10 +735,10 @@
               <p class="job__org">Bangladesh Institute of Nuclear Agriculture · Apprenticeship</p>
             </div>
             <div class="job__body">
-              <p class="job__sum">Built and tested my thesis irrigation controller in a lysimeter at BINA, and worked on irrigation management research.</p>
+              <p class="job__sum">Built my BINA-funded thesis irrigation rig, then redesigned it with ESP-NOW sensor nodes and solar power.</p>
               <button class="job__more" type="button" data-sheet="d-job3" data-sound>Details <span class="more__plus" aria-hidden="true">+</span></button>
               <div class="sheet-src" id="d-job3" hidden data-kicker="Experience · Oct 2021 to Aug 2024 · BINA" data-title="Research Assistant">
-              <p>Quantitative research and irrigation management in Mymensingh. Installed my BSc thesis rig in a BINA lysimeter: an ESP32 reading four HC-SR04 ultrasonic sensors, switching a 12 V pump through a relay at set water heights, with Blynk monitoring and IFTTT logging to Google Sheets. Checked the sensors against a meter scale (96.4% mean accuracy).</p>
+              <p>Quantitative research and irrigation management in Mymensingh. Installed my BSc thesis rig in a BINA lysimeter: an ESP32 reading four HC-SR04 ultrasonic sensors, switching a 12 V pump through a relay at set water heights, with Blynk monitoring and IFTTT logging to Google Sheets. Checked the sensors against a meter scale (96.4% mean accuracy). Later redesigned the system (V2) with ESP8266 sensor nodes linked over ESP-NOW, solar-powered nodes and stage-wise control, and simulated the redesign over full seasons.</p>
 </div>
             </div>
           </li>
