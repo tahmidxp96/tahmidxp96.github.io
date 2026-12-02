@@ -207,37 +207,54 @@
     const ring = $(".cursor__ring", cursor);
     const label = $(".cursor__label", cursor);
     const pos = { x: pointer.x, y: pointer.y };
-    let shown = false;
+    let visible = false, raf = 0, idleT = 0;
 
-    window.addEventListener("pointermove", (e) => {
-      if (e.pointerType !== "mouse") return;
-      pointer.x = e.clientX; pointer.y = e.clientY;
-      if (!shown) { pos.x = e.clientX; pos.y = e.clientY; shown = true; cursor.classList.remove("is-hidden"); }
-    }, { passive: true });
-    document.addEventListener("mouseleave", () => cursor.classList.add("is-hidden"));
-    window.addEventListener("pointerdown", () => cursor.classList.add("is-down"));
-    window.addEventListener("pointerup", () => cursor.classList.remove("is-down"));
-
-    document.addEventListener("pointerover", (e) => {
-      const lab = e.target.closest("[data-cursor]");
-      const hov = e.target.closest("a, button, .chips li, [data-tilt]");
-      if (lab) { label.textContent = lab.dataset.cursor; cursor.classList.add("is-label"); cursor.classList.remove("is-hover"); }
-      else if (hov) { cursor.classList.add("is-hover"); cursor.classList.remove("is-label"); }
-      else { cursor.classList.remove("is-hover", "is-label"); }
-    });
-
-    let raf = 0;
+    // The native pointer is hidden only while the custom one is on screen,
+    // so leaving the window, alt-tabbing or a touch/pen input brings it back.
+    const show = (x, y) => {
+      if (!visible) { pos.x = x; pos.y = y; visible = true; cursor.classList.remove("is-hidden"); root.classList.add("cursor-live"); }
+    };
+    const hide = () => {
+      visible = false; cursor.classList.add("is-hidden"); cursor.classList.remove("is-down"); root.classList.remove("cursor-live");
+    };
     const loop = () => {
-      const k = reduced ? 1 : .2;
+      const k = reduced ? 1 : .22;
       pos.x = lerp(pos.x, pointer.x, k);
       pos.y = lerp(pos.y, pointer.y, k);
       dot.style.transform = `translate3d(${pointer.x}px, ${pointer.y}px, 0)`;
       ring.style.transform = `translate3d(${pos.x.toFixed(1)}px, ${pos.y.toFixed(1)}px, 0)`;
-      // keep animating only while the ring is still catching up
       raf = (Math.abs(pos.x - pointer.x) > .1 || Math.abs(pos.y - pointer.y) > .1) ? requestAnimationFrame(loop) : 0;
     };
-    window.addEventListener("pointermove", () => { if (!raf) raf = requestAnimationFrame(loop); }, { passive: true });
-    cursor.classList.add("is-hidden");
+    const kick = () => { if (!raf) raf = requestAnimationFrame(loop); };
+
+    window.addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse") { hide(); return; }
+      pointer.x = e.clientX; pointer.y = e.clientY;
+      show(e.clientX, e.clientY);
+      kick();
+    }, { passive: true });
+    document.documentElement.addEventListener("mouseleave", hide);
+    window.addEventListener("blur", hide);
+    document.addEventListener("visibilitychange", () => { if (document.hidden) hide(); });
+    window.addEventListener("mouseout", (e) => { if (!e.relatedTarget) hide(); });
+    window.addEventListener("pointerdown", (e) => { if (e.pointerType === "mouse") cursor.classList.add("is-down"); });
+    window.addEventListener("pointerup", () => cursor.classList.remove("is-down"));
+    // after scrolling with the wheel the element under the pointer changes; refresh the hover state
+    window.addEventListener("scroll", () => {
+      clearTimeout(idleT);
+      idleT = setTimeout(() => { if (visible) updateHover(document.elementFromPoint(pointer.x, pointer.y)); }, 80);
+    }, { passive: true });
+
+    const updateHover = (el) => {
+      if (!el || !el.closest) { cursor.classList.remove("is-hover", "is-label"); return; }
+      const lab = el.closest("[data-cursor]");
+      const hov = el.closest("a, button, .chips li, [data-tilt]");
+      if (lab) { label.textContent = lab.dataset.cursor; cursor.classList.add("is-label"); cursor.classList.remove("is-hover"); }
+      else if (hov) { cursor.classList.add("is-hover"); cursor.classList.remove("is-label"); }
+      else { cursor.classList.remove("is-hover", "is-label"); }
+    };
+    document.addEventListener("pointerover", (e) => updateHover(e.target));
+    hide();
   }
 
   /* ------------------------------------------------------------------
