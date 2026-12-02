@@ -223,7 +223,7 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; }
   max-width: var(--maxw); margin: 0 auto; padding: 0 var(--gutter);
   display: flex; justify-content: space-between; align-items: flex-end; gap: 32px;
 }
-.hero__lede { max-width: 30ch; margin: 0; font-size: clamp(15px, 1.25vw, 19px); line-height: 1.5; color: var(--paper); }
+.hero__lede { max-width: 34ch; margin: 0; font-size: clamp(15px, 1.25vw, 19px); line-height: 1.5; color: var(--paper); }
 .hero__coords { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; color: var(--paper-dim); }
 .hero__coords b { color: var(--paper); font-weight: 500; }
 .hero__scroll {

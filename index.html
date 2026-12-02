@@ -15,18 +15,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@500&display=swap&text=%20%E0%A6%85%E0%A6%86%E0%A6%87%E0%A6%89%E0%A6%8F%E0%A6%95%E0%A6%96%E0%A6%97%E0%A6%98%E0%A6%9A%E0%A6%9B%E0%A6%9C%E0%A6%9D%E0%A6%9E%E0%A6%9F%E0%A6%A0%E0%A6%A1%E0%A6%A2%E0%A6%A4%E0%A6%A5%E0%A6%A6%E0%A6%A7%E0%A6%A8%E0%A6%AA%E0%A6%AB%E0%A6%AC%E0%A6%AD%E0%A6%AE%E0%A6%AF%E0%A6%B0%E0%A6%B2%E0%A6%B6%E0%A6%B7%E0%A6%B8%E0%A6%B9%E0%A6%BE%E0%A6%BF%E0%A7%8D" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=202612021145">
+  <link rel="stylesheet" href="assets/css/style.css?v=202612021202">
 </head>
 <body>
-  <!-- Preloader -->
-  <div class="loader" aria-hidden="true">
-    <div class="loader__inner">
-      <span class="loader__name">Tahmid Hassan Khan</span>
-      <span class="loader__count"><span data-count>0</span>%</span>
-    </div>
-    <div class="loader__bar"><span></span></div>
-  </div>
-
   <!-- Custom cursor (fine pointers only) -->
   <div class="cursor" aria-hidden="true">
     <div class="cursor__ring"><span class="cursor__label"></span></div>
@@ -56,7 +47,7 @@
       <a href="#contact" data-sound>Contact</a>
     </nav>
     <div class="nav__actions">
-      <button class="sound-toggle" type="button" aria-pressed="false" aria-label="Turn sound on" data-magnetic data-cursor="Sound">
+      <button class="sound-toggle" type="button" aria-pressed="false" aria-label="Turn sound on" data-magnetic>
         <span class="sound-toggle__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
         <svg class="sound-toggle__icon" viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path class="wave" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="mute" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg>
         <span class="sound-toggle__text">Sound <b>off</b></span>
@@ -70,15 +61,15 @@
   <!-- Mobile menu -->
   <div class="menu" id="menu" hidden>
     <nav class="menu__links" aria-label="Mobile">
-      <a href="#about"><span>01</span>About</a>
-      <a href="#experience"><span>02</span>Experience</a>
-      <a href="#work"><span>03</span>Work</a>
-      <a href="#projects"><span>04</span>Projects</a>
-      <a href="#research"><span>05</span>Publications</a>
-      <a href="#awards"><span>06</span>Awards</a>
-      <a href="#toolkit"><span>07</span>Education</a>
-      <a href="#volunteering"><span>08</span>Volunteering</a>
-      <a href="#contact"><span>09</span>Contact</a>
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#work">Work</a>
+      <a href="#projects">Projects</a>
+      <a href="#research">Publications</a>
+      <a href="#awards">Awards</a>
+      <a href="#toolkit">Education</a>
+      <a href="#volunteering">Volunteering</a>
+      <a href="#contact">Contact</a>
     </nav>
     <div class="menu__foot">
       <a href="mailto:tahmidxp96@gmail.com">tahmidxp96@gmail.com</a>
@@ -134,7 +125,7 @@
         </svg>
         <div class="layer layer--title" data-depth="0.38">
           <div class="hero__title-wrap">
-            <p class="hero__eyebrow mono"><span class="dot"></span>Agricultural Engineer · Bangladesh</p>
+            <p class="hero__eyebrow mono">Agricultural engineer, Mymensingh</p>
             <h1 class="hero__title">
               <span class="line"><span>Tahmid</span></span>
               <span class="line line--indent"><span><em>Hassan</em> Khan</span></span>
@@ -144,41 +135,18 @@
       </div>
 
       <div class="hero__meta">
-        <p class="hero__lede" data-reveal>I design smart irrigation systems for rice fields and use field data to help farmers water more precisely and waste less.</p>
-        <div class="hero__coords mono" data-reveal>
-          <span>24.7471° N, 90.4203° E</span>
-          <span>Mymensingh <b data-clock>--:--</b> BST</span>
-        </div>
+        <p class="hero__lede" data-reveal>I build irrigation controllers and crop models. My day job is leaf quality at BAT Bangladesh.</p>
       </div>
-      <a href="#about" class="hero__scroll mono" data-sound data-cursor="Scroll">
+      <a href="#about" class="hero__scroll mono" data-sound>
         <span>Scroll</span><i></i>
       </a>
     </section>
-
-    <!-- MARQUEE -->
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee__track">
-        <span>Precision Agriculture</span><span class="sep">✳</span>
-        <span><em>Smart Irrigation</em></span><span class="sep">✳</span>
-        <span>Water Quality</span><span class="sep">✳</span>
-        <span><em>IoT &amp; Embedded</em></span><span class="sep">✳</span>
-        <span>Environmental Engineering</span><span class="sep">✳</span>
-        <span><em>Resource-Efficient Systems</em></span><span class="sep">✳</span>
-        <span>Precision Agriculture</span><span class="sep">✳</span>
-        <span><em>Smart Irrigation</em></span><span class="sep">✳</span>
-        <span>Water Quality</span><span class="sep">✳</span>
-        <span><em>IoT &amp; Embedded</em></span><span class="sep">✳</span>
-        <span>Environmental Engineering</span><span class="sep">✳</span>
-        <span><em>Resource-Efficient Systems</em></span><span class="sep">✳</span>
-      </div>
-    </div>
 
     <!-- ABOUT -->
 <!-- ABOUT -->
     <section class="section about" id="about">
       <div class="container">
         <header class="section__head">
-          <span class="section__index mono">01</span>
           <span class="section__label mono">About</span>
         </header>
         <p class="about__statement" data-split>
@@ -187,25 +155,25 @@
         <p class="about__now mono" data-reveal><span class="about__now-dot" aria-hidden="true"></span>Now · Agri-Business Product Stewardship Officer at BAT Bangladesh <a href="#experience" data-sound>See experience ↓</a></p>
         <div class="about__grid">
           <div class="about__copy" data-reveal>
-            <p>I'm an agricultural engineer. My research and project work covers automated irrigation, water efficiency and the use of field data in day-to-day operations. I trained in Farm Power and Machinery at Bangladesh Agricultural University, and my thesis was a microcontroller-based irrigation system for rice.</p>
-            <p>At BAT Bangladesh I'm an Agri-Business Product Stewardship Officer, and my work covers leaf quality, compliance, farmer safety and ESG. My research interests are precision agriculture, smart irrigation, environmental engineering, water quality monitoring and resource-efficient agricultural systems.</p>
+            <p>I studied Farm Power and Machinery at Bangladesh Agricultural University. For my thesis I built a microcontroller-based irrigation controller and tested it in a rice paddy at BINA, where I worked as a research assistant.</p>
+            <p>I joined BAT Bangladesh in 2024, first in leaf quality and now in product stewardship, which adds compliance, farmer safety and ESG. In my own time I write software around the same problems, including an irrigation simulator, a rice yield model and a Bangla dictionary for Kindle.</p>
           </div>
           <dl class="stats">
             <div class="stat" data-reveal>
               <dt class="mono">Years in industry</dt>
-              <dd><span data-countup="2">0</span><sup>+</sup></dd>
+              <dd>2<sup>+</sup></dd>
             </div>
             <div class="stat" data-reveal>
               <dt class="mono">Open-source projects</dt>
-              <dd><span data-countup="3">0</span></dd>
+              <dd>3</dd>
             </div>
             <div class="stat" data-reveal>
               <dt class="mono">Publications &amp; posters</dt>
-              <dd><span data-countup="3">0</span></dd>
+              <dd>3</dd>
             </div>
             <div class="stat" data-reveal>
               <dt class="mono">SAIYN Idea Competition</dt>
-              <dd>Top <span data-countup="3">0</span></dd>
+              <dd>Top 3</dd>
             </div>
           </dl>
         </div>
@@ -214,16 +182,14 @@
 
     <!-- EXPERIENCE -->
     <section class="section experience" id="experience">
-      <div class="experience__bgword mono" aria-hidden="true" data-drift="-0.15">Field · Lab · Warehouse</div>
       <div class="container">
         <header class="section__head">
-          <span class="section__index mono">02</span>
           <span class="section__label mono">Experience</span>
         </header>
         <h2 class="display display--sm" data-split>Leaf quality at BAT, <em>irrigation research at BINA.</em></h2>
 
         <ul class="jobs">
-          <li class="job" data-reveal data-cursor="Read">
+          <li class="job" data-reveal>
             <div class="job__when mono">Aug 2026 to Present</div>
             <div class="job__main">
               <img class="org-logo" src="assets/logos/bat-bangladesh.png" alt="BAT Bangladesh logo" width="172" height="79" loading="lazy">
@@ -232,7 +198,7 @@
             </div>
             <div class="job__body">
               <p class="job__sum">Keeping leaf quality and compliance on track across BAT's regional operations, from seedbed to buying.</p>
-              <button class="job__more" type="button" data-sheet="d-job1" data-sound data-cursor="Open">Details <span class="more__plus" aria-hidden="true">+</span></button>
+              <button class="job__more" type="button" data-sheet="d-job1" data-sound>Details <span class="more__plus" aria-hidden="true">+</span></button>
               <div class="sheet-src" id="d-job1" hidden data-kicker="Experience · Aug 2026 to Present · BAT Bangladesh" data-title="Agri-Business Product Stewardship Officer">
               <ul class="job__points">
                 <li>Support consistent leaf quality from seedbed to buying by monitoring quality indicators, reviewing crop-mapping results and giving practical feedback to regional teams.</li>
@@ -242,7 +208,7 @@
 </div>
             </div>
           </li>
-          <li class="job" data-reveal data-cursor="Read">
+          <li class="job" data-reveal>
             <div class="job__when mono">Aug 2024 to Aug 2026</div>
             <div class="job__main">
               <img class="org-logo" src="assets/logos/bat-bangladesh.png" alt="BAT Bangladesh logo" width="172" height="79" loading="lazy">
@@ -251,7 +217,7 @@
             </div>
             <div class="job__body">
               <p class="job__sum">Ran quality checks from the growing cycle to leaf buying, and trained farmers and field teams to keep quality high.</p>
-              <button class="job__more" type="button" data-sheet="d-job2" data-sound data-cursor="Open">Details <span class="more__plus" aria-hidden="true">+</span></button>
+              <button class="job__more" type="button" data-sheet="d-job2" data-sound>Details <span class="more__plus" aria-hidden="true">+</span></button>
               <div class="sheet-src" id="d-job2" hidden data-kicker="Experience · Aug 2024 to Aug 2026 · BAT Bangladesh" data-title="Leaf Quality Officer">
               <ul class="job__points">
                 <li>Supported the supply of quality leaf by monitoring performance through the growing cycle and turning quality-index and crop-mapping findings into practical feedback for regional teams.</li>
@@ -261,7 +227,7 @@
 </div>
             </div>
           </li>
-          <li class="job" data-reveal data-cursor="Read">
+          <li class="job" data-reveal>
             <div class="job__when mono">Oct 2021 to Aug 2024</div>
             <div class="job__main">
               <img class="org-logo org-logo--seal" src="assets/logos/bina.png" alt="Bangladesh Institute of Nuclear Agriculture logo" width="135" height="134" loading="lazy">
@@ -270,7 +236,7 @@
             </div>
             <div class="job__body">
               <p class="job__sum">Designed, built and field-tested a solar-powered automated irrigation system for rice.</p>
-              <button class="job__more" type="button" data-sheet="d-job3" data-sound data-cursor="Open">Details <span class="more__plus" aria-hidden="true">+</span></button>
+              <button class="job__more" type="button" data-sheet="d-job3" data-sound>Details <span class="more__plus" aria-hidden="true">+</span></button>
               <div class="sheet-src" id="d-job3" hidden data-kicker="Experience · Oct 2021 to Aug 2024 · BINA" data-title="Research Assistant">
               <p>Quantitative research and irrigation management in Mymensingh. Designed, built and field-tested a solar-powered automated irrigation system for rice fields using ESP8266/ESP32 microcontrollers, ESP-NOW wireless links, a data logger and Blynk for remote monitoring.</p>
 </div>
@@ -300,7 +266,6 @@
     <section class="section work" id="work">
       <div class="container">
         <header class="section__head">
-          <span class="section__index mono">03</span>
           <span class="section__label mono">Featured work</span>
         </header>
         <div class="work__intro">
@@ -314,7 +279,7 @@
           </div>
         </div>
 
-        <p class="work__lede" data-reveal>A solar-powered controller that waters a rice paddy only when the soil asks for it. <em>No internet, no guesswork.</em></p>
+        <p class="work__lede" data-reveal>It opens the field valve when the soil gets too dry and shuts it once the paddy is wet again. I built it for my BSc thesis and ran it in a working rice field.</p>
 
         <div class="work__layout">
           <div class="work__sticky">
@@ -407,80 +372,68 @@
 
           <ol class="steps">
             <li class="step" data-step="sense">
-              <span class="step__num mono">01 / Sense</span>
-              <h3>Watering by soil moisture</h3>
+              <h3>Soil moisture probes</h3>
               <p>Moisture probes in the paddy report soil water content continuously, and the controller waters only when the readings call for it.</p>
             </li>
             <li class="step" data-step="decide">
-              <span class="step__num mono">02 / Decide</span>
-              <h3>Thresholds on the edge</h3>
+              <h3>ESP8266 and ESP32 controllers</h3>
               <p>ESP8266 and ESP32 microcontrollers, programmed in C through the Arduino IDE, compare readings against moisture thresholds and decide when to water.</p>
             </li>
             <li class="step" data-step="talk">
-              <span class="step__num mono">03 / Talk</span>
-              <h3>No internet required</h3>
+              <h3>ESP-NOW radio between nodes</h3>
               <p>Nodes communicate over ESP-NOW, a low-latency wireless protocol that keeps the system working in fields with no connectivity.</p>
             </li>
             <li class="step" data-step="act">
-              <span class="step__num mono">04 / Act</span>
-              <h3>Valves that open themselves</h3>
+              <h3>Motorised water valves</h3>
               <p>Controllers drive water valves directly, opening when the soil runs dry and closing once the field reaches its target level.</p>
             </li>
             <li class="step" data-step="power">
-              <span class="step__num mono">05 / Endure</span>
               <h3>Solar power and a data logger</h3>
               <p>A solar power unit and an automatic data logger let the system run autonomously for long periods and record every irrigation event.</p>
             </li>
             <li class="step" data-step="monitor">
-              <span class="step__num mono">06 / Monitor</span>
-              <h3>A field in your pocket</h3>
-              <p>The Blynk IoT platform gives real-time remote monitoring and a manual override from a smartphone. Field tests in a rice paddy showed significant water savings and less labour.</p>
+              <h3>Blynk app for monitoring</h3>
+              <p>Blynk shows the readings on a phone and lets you override the valves by hand. In the field tests the paddy used less water and needed less labour.</p>
             </li>
           </ol>
         </div>
 
         <div class="work__actions" data-reveal>
-          <button class="btn btn--more" type="button" data-sheet="d-how" data-sound data-cursor="Open">How it works, step by step <span class="more__plus" aria-hidden="true">+</span></button>
-          <button class="btn btn--more" type="button" data-sheet="d-evo" data-sound data-cursor="Open">From thesis rig to simulator <span class="more__plus" aria-hidden="true">+</span></button>
+          <button class="btn btn--more" type="button" data-sheet="d-how" data-sound>How it works, step by step <span class="more__plus" aria-hidden="true">+</span></button>
+          <button class="btn btn--more" type="button" data-sheet="d-evo" data-sound>From thesis rig to simulator <span class="more__plus" aria-hidden="true">+</span></button>
           <a class="btn" href="#awd" data-sound>Next: the AWD simulator <span aria-hidden="true">↓</span></a>
         </div>
-        <div class="sheet-src" id="d-how" hidden data-kicker="Featured work · BSc thesis" data-title="How the irrigation rig works">
-<p class="sheet__lead">Six parts, one loop: the field is sensed, the controller decides, the valve acts, and the phone shows what happened. Built by hand for my BSc thesis and installed in a working rice paddy at BINA.</p>
+        <div class="sheet-src" id="d-how" hidden data-kicker="BSc thesis" data-title="How the irrigation rig works">
+<p class="sheet__lead">The rig has six parts. I built it by hand for my BSc thesis and installed it in a rice paddy at BINA.</p>
 <ol class="how">
             <li>
-              <span class="step__num mono">01 / Sense</span>
-              <h3>Watering by soil moisture</h3>
+              <h3>Soil moisture probes</h3>
               <p>Moisture probes in the paddy report soil water content continuously, and the controller waters only when the readings call for it.</p>
             </li>
             <li>
-              <span class="step__num mono">02 / Decide</span>
-              <h3>Thresholds on the edge</h3>
+              <h3>ESP8266 and ESP32 controllers</h3>
               <p>ESP8266 and ESP32 microcontrollers, programmed in C through the Arduino IDE, compare readings against moisture thresholds and decide when to water.</p>
             </li>
             <li>
-              <span class="step__num mono">03 / Talk</span>
-              <h3>No internet required</h3>
+              <h3>ESP-NOW radio between nodes</h3>
               <p>Nodes communicate over ESP-NOW, a low-latency wireless protocol that keeps the system working in fields with no connectivity.</p>
             </li>
             <li>
-              <span class="step__num mono">04 / Act</span>
-              <h3>Valves that open themselves</h3>
+              <h3>Motorised water valves</h3>
               <p>Controllers drive water valves directly, opening when the soil runs dry and closing once the field reaches its target level.</p>
             </li>
             <li>
-              <span class="step__num mono">05 / Endure</span>
               <h3>Solar power and a data logger</h3>
               <p>A solar power unit and an automatic data logger let the system run autonomously for long periods and record every irrigation event.</p>
             </li>
             <li>
-              <span class="step__num mono">06 / Monitor</span>
-              <h3>A field in your pocket</h3>
-              <p>The Blynk IoT platform gives real-time remote monitoring and a manual override from a smartphone. Field tests in a rice paddy showed significant water savings and less labour.</p>
+              <h3>Blynk app for monitoring</h3>
+              <p>Blynk shows the readings on a phone and lets you override the valves by hand. In the field tests the paddy used less water and needed less labour.</p>
             </li>
 </ol>
 <div class="verdict"><b class="mono">Result</b><p>In the field, the system watered only when the soil needed it. Tests in a rice paddy showed clear water savings and less labour, and the water-level sensors were calibrated to <strong>96.5%</strong> accuracy (RMSE 0.15 cm).</p></div>
 </div>
-        <div class="sheet-src" id="d-evo" hidden data-kicker="Featured work · evolution" data-title="From a hand-built rig to a digital twin">
+        <div class="sheet-src" id="d-evo" hidden data-kicker="BSc thesis to simulator" data-title="From a hand-built rig to a digital twin">
         <div class="evo" id="evolution" data-evo>
           <div class="evo__head">
             <span class="mono evo__kicker">Evolution · thesis to open source</span>
@@ -527,11 +480,6 @@
             <div class="evo__row"><span class="mono">Result</span><span>Less water and labour seen in the field</span><span>5.3% less water and 6.1% less pump energy than continuous flooding (simulated)</span></div>
           </div>
 
-          <a class="evo__next" href="#awd" data-reveal data-sound data-cursor="Next">
-            <span class="mono evo__next-kicker">Next chapter · Project P/01</span>
-            <span class="evo__next-title">The AWD simulator, <em>open source on GitHub</em></span>
-            <span class="evo__next-arrow" aria-hidden="true">↓</span>
-          </a>
         </div>
 </div>
       </div>
@@ -541,12 +489,11 @@
     <section class="section projects" id="projects">
       <div class="container">
         <header class="section__head">
-          <span class="section__index mono">04</span>
           <span class="section__label mono">Projects &amp; open source</span>
         </header>
         <div class="projects__intro">
-          <h2 class="display display--sm" data-split>Digital twins, <em>field sensors</em> and the odd dictionary.</h2>
-          <p class="projects__lede" data-reveal>Side projects where I turn field questions into software you can open in a browser. Code is on <a href="https://github.com/tahmidxp96" target="_blank" rel="noopener" data-sound>GitHub</a>.</p>
+          <h2 class="display display--sm" data-split>Built in my <em>own time.</em></h2>
+          <p class="projects__lede" data-reveal>All three are open source, and two run in the browser. The code is on <a href="https://github.com/tahmidxp96" target="_blank" rel="noopener" data-sound>GitHub</a>.</p>
         </div>
 
         <article class="proj proj--flip proj--awd" id="awd" data-reveal>
@@ -560,7 +507,7 @@
             <span class="proj__badge mono">Consensus · AWD</span>
           </div>
           <div class="proj__body">
-            <span class="proj__num mono">P/01 · From my BSc thesis · Simulation</span>
+            <span class="proj__num mono">Simulation · 2026</span>
             <h3>Automated AWD Irrigation Simulator</h3>
             <p class="proj__from mono"><a href="#work" data-sound>↑ Started as my BSc thesis rig</a></p>
             <p class="proj__tagline">A browser-based digital twin of a four-sensor controller for Safe Alternate Wetting and Drying in Boro rice.</p>
@@ -572,13 +519,13 @@
             <p class="proj__note">*Simulated, 2024 season. Sensor accuracy measured at BINA.</p>
             <ul class="chips chips--quiet"><li>TypeScript</li><li>ERA5 reanalysis</li><li>State machines</li><li>Ultrasonic sensing</li></ul>
             <div class="proj__links">
-              <button class="btn btn--more" type="button" data-sheet="d-awd" data-sound data-cursor="Open">Results &amp; details <span class="more__plus" aria-hidden="true">+</span></button>
-              <a class="btn btn--solid" href="https://tahmidxp96.github.io/automated-irrigation-simulator/" target="_blank" rel="noopener" data-sound data-cursor="Launch">Run the simulator <span aria-hidden="true">↗</span></a>
-              <a class="btn" href="https://github.com/tahmidxp96/automated-irrigation-simulator" target="_blank" rel="noopener" data-sound data-cursor="Code">Code on GitHub <span aria-hidden="true">↗</span></a>
+              <button class="btn btn--more" type="button" data-sheet="d-awd" data-sound>Results &amp; details <span class="more__plus" aria-hidden="true">+</span></button>
+              <a class="btn btn--solid" href="https://tahmidxp96.github.io/automated-irrigation-simulator/" target="_blank" rel="noopener" data-sound>Run the simulator <span aria-hidden="true">↗</span></a>
+              <a class="btn" href="https://github.com/tahmidxp96/automated-irrigation-simulator" target="_blank" rel="noopener" data-sound>Code on GitHub <span aria-hidden="true">↗</span></a>
             </div>
           </div>
 
-          <div class="sheet-src" id="d-awd" hidden data-kicker="P/01 · Automated AWD Irrigation Simulator" data-title="Inside the simulator">
+          <div class="sheet-src" id="d-awd" hidden data-kicker="AWD irrigation simulator" data-title="Inside the simulator">
 <div class="verdict"><b class="mono">Verdict</b><p>Over a full 157-day Boro season, the four-sensor controller kept to Safe AWD rules and used <strong>5.3% less water</strong> and <strong>6.1% less pump energy</strong> than continuous flooding. Across 18 sensitivity runs the saving ranged from 1.2% to 15.1%. These are simulation results; only the sensor calibration (96.5%, RMSE 0.15 cm) was measured in the field.</p></div>
 <p class="sheet__lead">Four ultrasonic sensors read field-water tubes in the corners of a plot, a consensus filter throws out faulty readings, and a stage-aware state machine switches the pump. The simulator runs a full 157-day BRRI dhan29 season in Mymensingh on real ERA5 weather and compares AWD with continuous flooding. It is the software continuation of the solar controller I built and field-tested for my BSc thesis, and it comes with a working IEEE-style manuscript.</p>
           <div class="viz" data-reveal>
@@ -654,7 +601,7 @@
         <article class="proj" data-reveal>
           <div class="proj__visual proj__visual--grid" aria-hidden="true"><div class="dgrid" data-dgrid></div><span class="proj__badge mono">64 districts</span></div>
           <div class="proj__body">
-            <span class="proj__num mono">P/02 · Machine learning · Remote sensing</span>
+            <span class="proj__num mono">Machine learning</span>
             <h3>CropPred</h3>
             <p class="proj__tagline">District rice yield estimates for all 64 districts of Bangladesh and all three seasons.</p>
             <dl class="proj__metrics">
@@ -664,13 +611,13 @@
             </dl>
             <ul class="chips chips--quiet"><li>Python</li><li>XGBoost</li><li>Next.js</li><li>NASA POWER</li><li>pytest</li></ul>
             <div class="proj__links">
-              <button class="btn btn--more" type="button" data-sheet="d-crop" data-sound data-cursor="Open">Results &amp; details <span class="more__plus" aria-hidden="true">+</span></button>
-              <a class="btn btn--solid" href="https://tahmidxp96.github.io/CropPred/" target="_blank" rel="noopener" data-sound data-cursor="Launch">Open the live site <span aria-hidden="true">↗</span></a>
-              <a class="btn" href="https://github.com/tahmidxp96/CropPred" target="_blank" rel="noopener" data-sound data-cursor="Code">Source <span aria-hidden="true">↗</span></a>
+              <button class="btn btn--more" type="button" data-sheet="d-crop" data-sound>Results &amp; details <span class="more__plus" aria-hidden="true">+</span></button>
+              <a class="btn btn--solid" href="https://tahmidxp96.github.io/CropPred/" target="_blank" rel="noopener" data-sound>Open the live site <span aria-hidden="true">↗</span></a>
+              <a class="btn" href="https://github.com/tahmidxp96/CropPred" target="_blank" rel="noopener" data-sound>Source <span aria-hidden="true">↗</span></a>
             </div>
           </div>
 
-          <div class="sheet-src" id="d-crop" hidden data-kicker="P/02 · CropPred" data-title="Inside the model">
+          <div class="sheet-src" id="d-crop" hidden data-kicker="CropPred" data-title="Inside the model">
 <div class="verdict"><b class="mono">Verdict</b><p>On real yields the model scores <strong>R² 85.9%</strong> with an error of <strong>0.31 t/ha</strong> (2013–2014, 16 districts). Weather does not improve on the district trend yet, so cross-validation keeps its weight at zero. The next step is real BBS yields for all 64 districts.</p></div>
 <p class="sheet__lead">CropPred turns NASA POWER weather into seasonal features such as growing degree days, potential evapotranspiration and flood and drought indices, fits a trend for each district and season, and lets XGBoost model the weather anomalies on top. It publishes forecasts to 2029 as a static Next.js site, and a reproducibility check in CI fails the build if rerunning the pipeline changes the published data.</p>
           <div class="viz" data-reveal>
@@ -735,23 +682,23 @@
             <span class="proj__badge mono">145K+ entries</span>
           </div>
           <div class="proj__body">
-            <span class="proj__num mono">P/03 · Python · NLP tooling</span>
+            <span class="proj__num mono">Python</span>
             <h3>Shobdo Vandar <span class="proj__bn" lang="bn">শব্দ ভান্ডার</span></h3>
             <p class="proj__tagline">An open-source Bengali–English dictionary for Kindle, with more than 145,000 entries.</p>
             <ul class="chips chips--quiet"><li>Python</li><li>SQLite</li><li>GitHub Actions</li><li>Kindle / MOBI</li></ul>
             <div class="proj__links">
-              <button class="btn btn--more" type="button" data-sheet="d-sv" data-sound data-cursor="Open">How it's built <span class="more__plus" aria-hidden="true">+</span></button>
-              <a class="btn" href="https://github.com/tahmidxp96/Shobdo-Vandar" target="_blank" rel="noopener" data-sound data-cursor="Code">Source <span aria-hidden="true">↗</span></a>
+              <button class="btn btn--more" type="button" data-sheet="d-sv" data-sound>How it's built <span class="more__plus" aria-hidden="true">+</span></button>
+              <a class="btn" href="https://github.com/tahmidxp96/Shobdo-Vandar" target="_blank" rel="noopener" data-sound>Source <span aria-hidden="true">↗</span></a>
             </div>
           </div>
-          <div class="sheet-src" id="d-sv" hidden data-kicker="P/03 · Shobdo Vandar" data-title="How the dictionary is built">
+          <div class="sheet-src" id="d-sv" hidden data-kicker="Shobdo Vandar" data-title="How the dictionary is built">
 <div class="verdict"><b class="mono">Verdict</b><p>More than <strong>145,000 entries</strong> in one Kindle dictionary, rebuilt automatically on every change. The repository also works as a guide to making Kindle dictionaries for any language pair.</p></div>
 <p class="sheet__lead">A Python pipeline merges and deduplicates several open lexicons into one database, writes Kindle-compliant XHTML and OPF files, and compiles them with KindleGen. GitHub Actions builds a fresh .mobi automatically, and the repository doubles as a guide to building Kindle dictionaries for any language pair.</p>
 <ol class="how how--compact">
-  <li><span class="step__num mono">01 / Merge</span><h3>Open lexicons in</h3><p>Several open Bengali–English word lists are merged and deduplicated into one SQLite database.</p></li>
-  <li><span class="step__num mono">02 / Write</span><h3>Kindle-ready files</h3><p>The pipeline writes Kindle-compliant XHTML and OPF files, with lookups that work from inside any book.</p></li>
-  <li><span class="step__num mono">03 / Build</span><h3>KindleGen compiles</h3><p>KindleGen turns the files into a single .mobi dictionary.</p></li>
-  <li><span class="step__num mono">04 / Ship</span><h3>GitHub Actions</h3><p>Every change triggers a fresh build, so the download is always current.</p></li>
+  <li><h3>Open lexicons in</h3><p>Several open Bengali–English word lists are merged and deduplicated into one SQLite database.</p></li>
+  <li><h3>Kindle-ready files</h3><p>The pipeline writes Kindle-compliant XHTML and OPF files, with lookups that work from inside any book.</p></li>
+  <li><h3>KindleGen compiles</h3><p>KindleGen turns the files into a single .mobi dictionary.</p></li>
+  <li><h3>GitHub Actions</h3><p>Every change triggers a fresh build, so the download is always current.</p></li>
 </ol>
 </div>
         </article>
@@ -762,14 +709,13 @@
     <section class="section research" id="research">
       <div class="container">
         <header class="section__head">
-          <span class="section__index mono">05</span>
           <span class="section__label mono">Publications</span>
         </header>
-        <h2 class="display display--sm" data-split>Journal papers and a <em>conference poster.</em></h2>
+        <h2 class="display display--sm" data-split>Two papers and <em>a poster.</em></h2>
 
         <ul class="pubs">
           <li>
-            <a class="pub" href="https://www.researchgate.net/publication/389261751_Automated_Irrigation_for_Rice_Fields_A_Sustainable_Solution_for_Efficient_Water_Management_System_Design_Acknowledgement" target="_blank" rel="noopener" data-sound data-cursor="Open">
+            <a class="pub" href="https://www.researchgate.net/publication/389261751_Automated_Irrigation_for_Rice_Fields_A_Sustainable_Solution_for_Efficient_Water_Management_System_Design_Acknowledgement" target="_blank" rel="noopener" data-sound>
               <span class="pub__year mono">2025</span>
               <span class="pub__title">Automated irrigation for rice fields: a sustainable solution for efficient water management</span>
               <span class="pub__venue">Conference poster · 1st ICAMBE, Mymensingh · First author</span>
@@ -777,7 +723,7 @@
             </a>
           </li>
           <li>
-            <a class="pub" href="https://www.researchgate.net/publication/379479936" target="_blank" rel="noopener" data-sound data-cursor="Open">
+            <a class="pub" href="https://www.researchgate.net/publication/379479936" target="_blank" rel="noopener" data-sound>
               <span class="pub__year mono">2024</span>
               <span class="pub__title">Technical evaluation of low-head drip irrigation system</span>
               <span class="pub__venue">Global Research in Environment and Sustainability, 2(1), 19–28</span>
@@ -785,7 +731,7 @@
             </a>
           </li>
           <li>
-            <a class="pub" href="https://doi.org/10.3389/fpubh.2020.559437" target="_blank" rel="noopener" data-sound data-cursor="Open">
+            <a class="pub" href="https://doi.org/10.3389/fpubh.2020.559437" target="_blank" rel="noopener" data-sound>
               <span class="pub__year mono">2020</span>
               <span class="pub__title">Prediction of epidemics trend of COVID-19 in Bangladesh</span>
               <span class="pub__venue">Frontiers in Public Health, 8 · Co-author</span>
@@ -800,7 +746,6 @@
     <section class="section research awards" id="awards">
       <div class="container">
         <header class="section__head">
-          <span class="section__index mono">06</span>
           <span class="section__label mono">Awards</span>
         </header>
         <article class="award" data-reveal>
@@ -812,7 +757,7 @@
             <div>
               <span class="mono award__kicker">Award · May 2023</span>
               <h3>Top three ideas, SAIYN Idea Competition</h3>
-              <p>Our team, <em>Silage Savvy</em>, placed top three with an <em>All-in-one Silage Machine</em>: one frame that chops, mixes, presses and bags silage for small farms.</p>
+              <p>Our team, <em>Silage Savvy</em>, placed top three with an <em>All-in-one Silage Machine</em>: one frame that chops, mixes, presses and bags silage.</p>
             </div>
           </div>
 
@@ -842,8 +787,8 @@
           </div>
 
           <div class="award__actions">
-            <button class="btn btn--more" type="button" data-sheet="d-silage" data-sound data-cursor="Open">See the machine &amp; team <span class="more__plus" aria-hidden="true">+</span></button>
-          <a class="btn btn--ink" href="https://www.researchgate.net/publication/373658882_All-in-one_Silage_Machine" target="_blank" rel="noopener" data-sound data-cursor="Open">See the poster on ResearchGate <span aria-hidden="true">↗</span></a>
+            <button class="btn btn--more" type="button" data-sheet="d-silage" data-sound>See the machine &amp; team <span class="more__plus" aria-hidden="true">+</span></button>
+          <a class="btn btn--ink" href="https://www.researchgate.net/publication/373658882_All-in-one_Silage_Machine" target="_blank" rel="noopener" data-sound>See the poster on ResearchGate <span aria-hidden="true">↗</span></a>
           </div>
           <div class="sheet-src" id="d-silage" hidden data-theme="paper" data-kicker="Award · SAIYN Idea Competition · May 2023" data-title="All-in-one Silage Machine">
 <p class="sheet__lead">Our team, <em>Silage Savvy</em> from Bangladesh Agricultural University, placed in the top three with the idea of an <em>All-in-one Silage Machine</em>. The competition, on the theme “Harnessing Smart Innovation for Shaping the Future Agriculture”, was run by the Smart Agro-Technology Innovation Youth Network (SAIYN) under the Appropriate Scale Mechanization Innovation Hub (ASMIH) Bangladesh, Phase II.</p>
@@ -927,7 +872,6 @@
     <section class="section toolkit" id="toolkit">
       <div class="container">
         <header class="section__head">
-          <span class="section__index mono">07</span>
           <span class="section__label mono">Education &amp; toolkit</span>
         </header>
 
@@ -949,7 +893,7 @@
               <span class="mono">Design &amp; simulation</span>
               <ul class="chips"><li>Fusion 360</li><li>CAD</li><li>Digital twins</li><li>GitHub Actions</li></ul>
             </div>
-            <button class="btn btn--more" type="button" data-sheet="d-train" data-sound data-cursor="Open">Training &amp; coursework <span class="more__plus" aria-hidden="true">+</span></button>
+            <button class="btn btn--more" type="button" data-sheet="d-train" data-sound>Training &amp; coursework <span class="more__plus" aria-hidden="true">+</span></button>
           </div>
 
           <div class="edu" data-reveal>
@@ -995,13 +939,12 @@
     <section class="section volunteering" id="volunteering">
       <div class="container">
         <header class="section__head">
-          <span class="section__index mono">08</span>
           <span class="section__label mono">Leadership &amp; volunteering</span>
         </header>
         <div class="volunteer volunteer--solo">
           <div class="volunteer__head">
             <span class="mono volunteer__kicker">University years · 2017 to 2021</span>
-            <h3 class="volunteer__title" data-split>Clubs, campaigns and <em>classrooms.</em></h3>
+            <h3 class="volunteer__title" data-split>Outside <em>class.</em></h3>
           </div>
           <div class="vgrid">
             <article class="vcard vcard--feature" data-reveal>
@@ -1060,12 +1003,11 @@
       <div class="contact__glow" aria-hidden="true" data-drift="0.2"></div>
       <div class="container">
         <header class="section__head">
-          <span class="section__index mono">09</span>
           <span class="section__label mono">Contact</span>
         </header>
-        <h2 class="contact__title" data-split>Let’s grow <em>something</em> together.</h2>
+        <h2 class="contact__title" data-split>Get in <em>touch.</em></h2>
         <p class="contact__lede" data-reveal>Open to research collaborations, graduate study and roles in precision agriculture, irrigation and water management.</p>
-        <a class="contact__email" href="mailto:tahmidxp96@gmail.com" data-magnetic data-sound data-cursor="Write">
+        <a class="contact__email" href="mailto:tahmidxp96@gmail.com" data-magnetic data-sound>
           <span>tahmidxp96@gmail.com</span>
           <i aria-hidden="true">→</i>
         </a>
@@ -1080,11 +1022,11 @@
   <footer class="footer">
     <div class="container footer__inner">
       <span>© <span data-year>2026</span> Md. Tahmid Hassan Khan</span>
-      <span class="mono">Mymensingh, Bangladesh · <b data-clock>--:--</b></span>
+      <span class="mono">Mymensingh, Bangladesh</span>
       <a href="#top" data-sound class="footer__top">Back to top ↑</a>
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=202612021145" defer></script>
+  <script src="assets/js/main.js?v=202612021202" defer></script>
 </body>
 </html>
