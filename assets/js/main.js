@@ -452,6 +452,44 @@
   }
 
   /* ------------------------------------------------------------------
+     Project visuals: district heat grid and AWD tube sensors
+     ------------------------------------------------------------------ */
+  function initProjects() {
+    const onScreen = (el) => { const r = el.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; };
+    const grid = $("[data-dgrid]");
+    if (grid) {
+      const cells = [];
+      for (let i = 0; i < 64; i++) { const c = document.createElement("i"); grid.appendChild(c); cells.push(c); }
+      let t = 0;
+      const paint = () => cells.forEach((c, i) => {
+        const x = i % 8, y = Math.floor(i / 8);
+        const v = .5 + .5 * Math.sin(x * .7 + t) * Math.cos(y * .6 - t * .8);
+        c.style.setProperty("--o", (.1 + v * .85).toFixed(2));
+      });
+      paint();
+      if (!reduced) setInterval(() => { if (onScreen(grid)) { t += .45; paint(); } }, 1300);
+    }
+    const tubes = $$(".tube");
+    if (tubes.length) {
+      let level = 70, dir = -1, n = 0;
+      // shared water level, with an occasional faulty sensor that the consensus filter would reject
+      const step = () => {
+        level += dir * (4 + Math.random() * 3);
+        if (level < 22) dir = 1;
+        if (level > 82) dir = -1;
+        const fault = (n++ % 6 === 3) ? Math.floor(Math.random() * 4) : -1;
+        tubes.forEach((tb, i) => {
+          const h = i === fault ? 8 + Math.random() * 88 : level + (Math.random() * 6 - 3);
+          tb.classList.toggle("is-fault", i === fault);
+          tb.firstElementChild.style.setProperty("--h", `${clamp(h, 4, 96).toFixed(0)}%`);
+        });
+      };
+      step();
+      if (!reduced) setInterval(() => { if (onScreen(tubes[0])) step(); }, 1500);
+    }
+  }
+
+  /* ------------------------------------------------------------------
      Navigation: mobile menu, active link
      ------------------------------------------------------------------ */
   function initNav() {
@@ -533,6 +571,7 @@
   initMagnetic();
   initScroll();
   initRig();
+  initProjects();
 
   const start = () => {
     root.classList.add("is-ready");

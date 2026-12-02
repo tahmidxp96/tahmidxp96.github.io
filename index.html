@@ -14,6 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@500&display=swap&text=%E0%A6%B6%E0%A6%AC%E0%A7%8D%E0%A6%A6%20%E0%A6%AD%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%E0%A6%BE%E0%A6%B0" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
@@ -46,6 +47,7 @@
     <nav class="nav__links" aria-label="Primary">
       <a href="#about" data-sound>About</a>
       <a href="#work" data-sound>Work</a>
+      <a href="#projects" data-sound>Projects</a>
       <a href="#experience" data-sound>Experience</a>
       <a href="#research" data-sound>Research</a>
       <a href="#contact" data-sound>Contact</a>
@@ -66,9 +68,10 @@
     <nav class="menu__links" aria-label="Mobile">
       <a href="#about"><span>01</span>About</a>
       <a href="#work"><span>02</span>Work</a>
-      <a href="#experience"><span>03</span>Experience</a>
-      <a href="#research"><span>04</span>Research</a>
-      <a href="#contact"><span>05</span>Contact</a>
+      <a href="#projects"><span>03</span>Projects</a>
+      <a href="#experience"><span>04</span>Experience</a>
+      <a href="#research"><span>05</span>Research</a>
+      <a href="#contact"><span>06</span>Contact</a>
     </nav>
     <div class="menu__foot">
       <a href="mailto:tahmidxp96@gmail.com">tahmidxp96@gmail.com</a>
@@ -184,7 +187,7 @@
               <dd><span data-countup="2">0</span><sup>+</sup></dd>
             </div>
             <div class="stat" data-reveal>
-              <dt class="mono">Years of field research</dt>
+              <dt class="mono">Open-source projects</dt>
               <dd><span data-countup="3">0</span></dd>
             </div>
             <div class="stat" data-reveal>
@@ -337,12 +340,93 @@
       </div>
     </section>
 
+
+    <!-- PROJECTS -->
+    <section class="section projects" id="projects">
+      <div class="container">
+        <header class="section__head">
+          <span class="section__index mono">03</span>
+          <span class="section__label mono">Projects &amp; open source</span>
+        </header>
+        <div class="projects__intro">
+          <h2 class="display display--sm" data-split>Digital twins, <em>field sensors</em> and the odd dictionary.</h2>
+          <p class="projects__lede" data-reveal>Side projects where I turn field questions into software you can open in a browser. Code is on <a href="https://github.com/tahmidxp96" target="_blank" rel="noopener" data-sound>GitHub</a>.</p>
+        </div>
+
+        <article class="proj" data-reveal>
+          <div class="proj__visual proj__visual--grid" aria-hidden="true"><div class="dgrid" data-dgrid></div><span class="proj__badge mono">64 districts</span></div>
+          <div class="proj__body">
+            <span class="proj__num mono">P/01 · Machine learning · Remote sensing</span>
+            <h3>CropPred</h3>
+            <p class="proj__tagline">A spatial digital twin that forecasts district-level rice yields across Bangladesh.</p>
+            <p>CropPred models Aus, Aman and Boro rice yields for all 64 districts. It combines NASA satellite climate data, NOAA ocean indices and Bangladesh Bureau of Statistics census records, uses agronomic features such as growing degree days and root-zone soil moisture, and projects yields to 2029 with an ensemble of XGBoost, random forest and gradient boosting models.</p>
+            <dl class="proj__metrics">
+              <div><dt class="mono">Test R²</dt><dd>97.6%</dd></div>
+              <div><dt class="mono">Test RMSE</dt><dd>0.14 <small>t/ha</small></dd></div>
+              <div><dt class="mono">Forecast</dt><dd>to 2029</dd></div>
+            </dl>
+            <ul class="chips chips--quiet"><li>Python</li><li>XGBoost</li><li>Next.js</li><li>NASA satellite data</li><li>Ensemble learning</li></ul>
+            <div class="proj__links">
+              <a class="btn btn--solid" href="https://tahmidxp96.github.io/CropPred/" target="_blank" rel="noopener" data-sound data-cursor="Launch">Open the live twin <span aria-hidden="true">↗</span></a>
+              <a class="btn" href="https://github.com/tahmidxp96/CropPred" target="_blank" rel="noopener" data-sound data-cursor="Code">Source <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="proj proj--flip" data-reveal>
+          <div class="proj__visual proj__visual--tubes" aria-hidden="true">
+            <div class="tubes">
+              <div class="tube"><i></i><span class="mono">T1</span></div>
+              <div class="tube"><i></i><span class="mono">T2</span></div>
+              <div class="tube"><i></i><span class="mono">T3</span></div>
+              <div class="tube"><i></i><span class="mono">T4</span></div>
+            </div>
+            <span class="proj__badge mono">Consensus · AWD</span>
+          </div>
+          <div class="proj__body">
+            <span class="proj__num mono">P/02 · Embedded systems · Simulation</span>
+            <h3>Automated AWD Irrigation Simulator</h3>
+            <p class="proj__tagline">A browser-based digital twin of a four-sensor controller for Safe Alternate Wetting and Drying in Boro rice.</p>
+            <p>Four ultrasonic sensors read field-water tubes in the corners of a plot, a consensus filter throws out faulty readings, and a stage-aware state machine switches the pump. The simulator runs a full 157-day BRRI dhan29 season in Mymensingh on real ERA5 weather and compares AWD with continuous flooding. It grew out of my 2021 prototype and comes with a working IEEE-style manuscript.</p>
+            <dl class="proj__metrics">
+              <div><dt class="mono">Water saved*</dt><dd>5.3%</dd></div>
+              <div><dt class="mono">Pump energy*</dt><dd>−6.1%</dd></div>
+              <div><dt class="mono">Sensor accuracy</dt><dd>96.5%</dd></div>
+            </dl>
+            <p class="proj__note">*Simulated for the default 2024 season. Sensor accuracy was measured in a 2021 lysimeter calibration at BINA (RMSE 0.15 cm).</p>
+            <ul class="chips chips--quiet"><li>TypeScript</li><li>ERA5 reanalysis</li><li>State machines</li><li>Ultrasonic sensing</li></ul>
+            <div class="proj__links">
+              <a class="btn btn--solid" href="https://tahmidxp96.github.io/automated-irrigation-simulator/" target="_blank" rel="noopener" data-sound data-cursor="Launch">Run the simulator <span aria-hidden="true">↗</span></a>
+              <a class="btn" href="https://github.com/tahmidxp96/automated-irrigation-simulator" target="_blank" rel="noopener" data-sound data-cursor="Code">Source <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="proj" data-reveal>
+          <div class="proj__visual proj__visual--glyph" aria-hidden="true">
+            <span class="glyph" lang="bn">শব্দ</span>
+            <span class="proj__badge mono">145K+ entries</span>
+          </div>
+          <div class="proj__body">
+            <span class="proj__num mono">P/03 · Python · NLP tooling</span>
+            <h3>Shobdo Vandar <span class="proj__bn" lang="bn">শব্দ ভান্ডার</span></h3>
+            <p class="proj__tagline">An open-source Bengali–English dictionary for Kindle, with more than 145,000 entries.</p>
+            <p>A Python pipeline merges and deduplicates several open lexicons into one database, writes Kindle-compliant XHTML and OPF files, and compiles them with KindleGen. GitHub Actions builds a fresh .mobi automatically, and the repository doubles as a guide to building Kindle dictionaries for any language pair.</p>
+            <ul class="chips chips--quiet"><li>Python</li><li>SQLite</li><li>GitHub Actions</li><li>Kindle / MOBI</li></ul>
+            <div class="proj__links">
+              <a class="btn" href="https://github.com/tahmidxp96/Shobdo-Vandar" target="_blank" rel="noopener" data-sound data-cursor="Code">Source <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <!-- EXPERIENCE -->
     <section class="section experience" id="experience">
       <div class="experience__bgword mono" aria-hidden="true" data-drift="-0.15">Field · Lab · Warehouse</div>
       <div class="container">
         <header class="section__head">
-          <span class="section__index mono">03</span>
+          <span class="section__index mono">04</span>
           <span class="section__label mono">Experience</span>
         </header>
         <h2 class="display display--sm" data-split>Quality, compliance and research, <em>from field to warehouse.</em></h2>
@@ -388,7 +472,7 @@
     <section class="section research" id="research">
       <div class="container">
         <header class="section__head">
-          <span class="section__index mono">04</span>
+          <span class="section__index mono">05</span>
           <span class="section__label mono">Publications &amp; recognition</span>
         </header>
         <h2 class="display display--sm" data-split>Published work, <em>in print and on the poster wall.</em></h2>
@@ -438,7 +522,7 @@
     <section class="section toolkit" id="toolkit">
       <div class="container">
         <header class="section__head">
-          <span class="section__index mono">05</span>
+          <span class="section__index mono">06</span>
           <span class="section__label mono">Toolkit &amp; education</span>
         </header>
 
@@ -446,19 +530,19 @@
           <div class="skills">
             <div class="skill" data-reveal>
               <span class="mono">Programming</span>
-              <ul class="chips"><li>Python</li><li>C / C++</li><li>R</li><li>LaTeX</li></ul>
+              <ul class="chips"><li>Python</li><li>C / C++</li><li>R</li><li>TypeScript</li><li>JavaScript</li><li>LaTeX</li></ul>
             </div>
             <div class="skill" data-reveal>
               <span class="mono">Data &amp; visualisation</span>
-              <ul class="chips"><li>Microsoft Excel</li><li>GraphPad Prism</li><li>MATLAB</li></ul>
+              <ul class="chips"><li>XGBoost</li><li>Ensemble ML</li><li>Satellite climate data</li><li>Microsoft Excel</li><li>GraphPad Prism</li><li>MATLAB</li></ul>
             </div>
             <div class="skill" data-reveal>
               <span class="mono">IoT &amp; embedded</span>
-              <ul class="chips"><li>Arduino IDE</li><li>ESP8266 / ESP32</li><li>ESP-NOW</li><li>Blynk</li></ul>
+              <ul class="chips"><li>Arduino IDE</li><li>ESP8266 / ESP32</li><li>ESP-NOW</li><li>Ultrasonic sensing</li><li>Blynk</li></ul>
             </div>
             <div class="skill" data-reveal>
               <span class="mono">Design &amp; simulation</span>
-              <ul class="chips"><li>Fusion 360</li><li>CAD</li></ul>
+              <ul class="chips"><li>Fusion 360</li><li>CAD</li><li>Digital twins</li><li>GitHub Actions</li></ul>
             </div>
             <div class="skill" data-reveal>
               <span class="mono">Coursework</span>
@@ -511,7 +595,7 @@
       <div class="contact__glow" aria-hidden="true" data-drift="0.2"></div>
       <div class="container">
         <header class="section__head">
-          <span class="section__index mono">06</span>
+          <span class="section__index mono">07</span>
           <span class="section__label mono">Contact</span>
         </header>
         <h2 class="contact__title" data-split>Let’s grow <em>something</em> together.</h2>
