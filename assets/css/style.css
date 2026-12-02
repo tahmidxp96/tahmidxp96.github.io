@@ -824,3 +824,4 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; }
 
 /* Award: one column on phones */
 @media (max-width: 860px) { .award__grid { grid-template-columns: 1fr; } }
+.spm--tall { padding-top: 8px; padding-bottom: 8px; }
