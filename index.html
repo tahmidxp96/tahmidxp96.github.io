@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@500&display=swap&text=%20%E0%A6%85%E0%A6%86%E0%A6%87%E0%A6%89%E0%A6%8F%E0%A6%95%E0%A6%96%E0%A6%97%E0%A6%98%E0%A6%9A%E0%A6%9B%E0%A6%9C%E0%A6%9D%E0%A6%9E%E0%A6%9F%E0%A6%A0%E0%A6%A1%E0%A6%A2%E0%A6%A4%E0%A6%A5%E0%A6%A6%E0%A6%A7%E0%A6%A8%E0%A6%AA%E0%A6%AB%E0%A6%AC%E0%A6%AD%E0%A6%AE%E0%A6%AF%E0%A6%B0%E0%A6%B2%E0%A6%B6%E0%A6%B7%E0%A6%B8%E0%A6%B9%E0%A6%BE%E0%A6%BF%E0%A7%8D" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=202612021231">
+  <link rel="stylesheet" href="assets/css/style.css?v=202612021340">
 </head>
 <body>
   <!-- Custom cursor (fine pointers only) -->
@@ -62,6 +62,7 @@
   <div class="menu" id="menu" hidden>
     <nav class="menu__links" aria-label="Mobile">
       <a href="#about">Research</a>
+      <a href="#skills">Skills</a>
       <a href="#work">Thesis</a>
       <a href="#research">Publications</a>
       <a href="#projects">Projects</a>
@@ -134,7 +135,15 @@
       </div>
 
       <div class="hero__meta">
-        <p class="hero__lede" data-reveal>Agricultural engineer from Bangladesh. I work on using less water in rice: first an ultrasonic water-level controller for my thesis, then a simulator that runs it through whole seasons.</p>
+        <div class="hero__intro" data-reveal>
+          <p class="hero__lede">Agricultural engineer from Bangladesh. I work on using less water in rice: first an ultrasonic water-level controller for my thesis, then a simulator that runs it through whole seasons.</p>
+          <ul class="hero__skills mono" aria-label="Core skills">
+            <li><a href="#skills" data-sound>Embedded sensing</a></li>
+            <li><a href="#skills" data-sound>Sensor calibration</a></li>
+            <li><a href="#skills" data-sound>Water-balance simulation</a></li>
+            <li><a href="#skills" data-sound>Yield modelling</a></li>
+          </ul>
+        </div>
       </div>
       <a href="#about" class="hero__scroll mono" data-sound>
         <span>Scroll</span><i></i>
@@ -196,6 +205,60 @@
             <a href="#croppred" data-sound>CropPred results ↓</a>
           </li>
         </ol>
+
+        <div class="skillmap" id="skills" data-reveal>
+          <div class="skillmap__head">
+            <span class="mono skillmap__kicker">Research skills</span>
+            <h3 class="skillmap__title">What I can do, and <em>where to check it.</em></h3>
+          </div>
+          <ol class="skillmap__list">
+          <li class="skillmap__row">
+            <div class="skillmap__k"><h3>Embedded systems</h3><span class="mono">ESP32 · C (Arduino) · HC-SR04 · relays</span></div>
+            <p>Built an irrigation controller from an ESP32, four ultrasonic sensors and a relay-switched 12 V pump, with Blynk monitoring and IFTTT logging.</p>
+            <div class="skillmap__ev"><button type="button" class="ev" data-sheet="d-how" data-sound>V1 thesis rig <span aria-hidden="true">+</span></button></div>
+          </li>
+          <li class="skillmap__row">
+            <div class="skillmap__k"><h3>Sensor calibration</h3><span class="mono">Meter-scale reference · accuracy analysis</span></div>
+            <p>Calibrated ultrasonic water-height readings against a meter scale in a BINA lysimeter and reported 96.4% mean accuracy.</p>
+            <div class="skillmap__ev"><button type="button" class="ev" data-sheet="d-how" data-sound>Accuracy figure <span aria-hidden="true">+</span></button></div>
+          </li>
+          <li class="skillmap__row">
+            <div class="skillmap__k"><h3>Bench and lysimeter testing</h3><span class="mono">Model box · lysimeter · threshold control</span></div>
+            <p>Tuned the controller in a model box, then installed it in a lysimeter, logging pump switching at the 2 cm and 5 cm thresholds.</p>
+            <div class="skillmap__ev"><button type="button" class="ev" data-sheet="d-how" data-sound>Pump operation <span aria-hidden="true">+</span></button><button type="button" class="ev" data-sheet="d-evo" data-sound>V1 vs V2 <span aria-hidden="true">+</span></button></div>
+          </li>
+          <li class="skillmap__row">
+            <div class="skillmap__k"><h3>Process simulation</h3><span class="mono">Water balance · state machines · sensitivity analysis</span></div>
+            <p>Simulated a 157-day Boro season with a daily water balance, stage-aware Safe AWD control and consensus filtering, plus an 18-run sensitivity study.</p>
+            <div class="skillmap__ev"><button type="button" class="ev" data-sheet="d-awd" data-sound>Method & results <span aria-hidden="true">+</span></button><a class="ev" href="https://tahmidxp96.github.io/automated-irrigation-simulator/" target="_blank" rel="noopener" data-sound>Run it <span aria-hidden="true">↗</span></a></div>
+          </li>
+          <li class="skillmap__row">
+            <div class="skillmap__k"><h3>Data analysis and ML</h3><span class="mono">Python · XGBoost · cross-validation · baselines</span></div>
+            <p>Built a district rice-yield model, tested it against three baselines on real yields, and reported that weather does not yet help.</p>
+            <div class="skillmap__ev"><button type="button" class="ev" data-sheet="d-crop" data-sound>Method & results <span aria-hidden="true">+</span></button></div>
+          </li>
+          <li class="skillmap__row">
+            <div class="skillmap__k"><h3>Climate and reanalysis data</h3><span class="mono">ERA5 · NASA POWER</span></div>
+            <p>Drove the field water balance with ERA5 weather and built season features for 64 districts from NASA POWER.</p>
+            <div class="skillmap__ev"><button type="button" class="ev" data-sheet="d-awd" data-sound>AWD <span aria-hidden="true">+</span></button><button type="button" class="ev" data-sheet="d-crop" data-sound>CropPred <span aria-hidden="true">+</span></button></div>
+          </li>
+          <li class="skillmap__row">
+            <div class="skillmap__k"><h3>Reproducible open research</h3><span class="mono">GitHub · CI · documented limits</span></div>
+            <p>All code is public. CropPred's CI fails if rerunning the pipeline changes its published data, and each project states its limits.</p>
+            <div class="skillmap__ev"><a class="ev" href="https://github.com/tahmidxp96" target="_blank" rel="noopener" data-sound>GitHub <span aria-hidden="true">↗</span></a></div>
+          </li>
+          <li class="skillmap__row">
+            <div class="skillmap__k"><h3>Scientific writing</h3><span class="mono">Poster · journal articles · report · manuscript</span></div>
+            <p>First-author ICAMBE poster, two co-authored journal articles, a BSc project report, and an IEEE-style manuscript drafted for the simulator.</p>
+            <div class="skillmap__ev"><a class="ev" href="#research" data-sound>Publications <span aria-hidden="true">↓</span></a></div>
+          </li>
+          <li class="skillmap__row">
+            <div class="skillmap__k"><h3>Field data quality</h3><span class="mono">Sampling · lab checks · audits</span></div>
+            <p>At BAT Bangladesh: field and laboratory sampling, quality-index monitoring and compliance reviews across regional operations.</p>
+            <div class="skillmap__ev"><a class="ev" href="#experience" data-sound>Experience <span aria-hidden="true">↓</span></a></div>
+          </li>
+          </ol>
+        </div>
         <p class="about__next" data-reveal><span class="mono">Next</span>In a graduate group I would like to take this from simulation to the field: measure water use and yield under automated AWD against flooded controls, and test yield models on real district data with remote sensing.</p>
       </div>
     </section>
@@ -1048,6 +1111,6 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=202612021231" defer></script>
+  <script src="assets/js/main.js?v=202612021340" defer></script>
 </body>
 </html>
