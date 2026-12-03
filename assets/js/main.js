@@ -788,6 +788,18 @@
   }
 
   /* ------------------------------------------------------------------
+     Pause looping animations while their section is off screen
+     ------------------------------------------------------------------ */
+  function initMotionPause() {
+    if (!("IntersectionObserver" in window)) return;
+    const sel = ".hero, .marquee, .sponsors, .rig, .proj__visual, .silage, .flow, .viz, .svf, .sglimpse, .award__badge, .glyph, .tenure, .about__now, .evo__next";
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => e.target.classList.toggle("is-paused", !e.isIntersecting));
+    }, { rootMargin: "100px 0px" });
+    $$(sel).forEach((el) => io.observe(el));
+  }
+
+  /* ------------------------------------------------------------------
      Tenure: keep the "since" figures current without editing the page
      ------------------------------------------------------------------ */
   function initTenure() {
@@ -858,6 +870,7 @@
   initSponsors();
   initGlyph();
   initSheets();
+  initMotionPause();
 
   const start = () => {
     root.classList.add("is-ready");
