@@ -94,89 +94,13 @@
     }
   }
 
-  /* ------------------------------------------------------------------
-     Custom cursor (mouse / trackpad only)
-     ------------------------------------------------------------------ */
-  const pointer = { x: innerWidth / 2, y: innerHeight / 2, nx: 0, ny: 0 };
-  function initCursor() {
-    if (!fineMQ.matches) return;
-    const cursor = $(".cursor");
-    if (!cursor) return;
-    root.classList.add("has-cursor");
-    const dot = $(".cursor__dot", cursor);
-    const ring = $(".cursor__ring", cursor);
-    const label = $(".cursor__label", cursor);
-    const pos = { x: pointer.x, y: pointer.y };
-    let visible = false, raf = 0, idleT = 0;
-
-    // The native pointer is hidden only while the custom one is on screen,
-    // so leaving the window, alt-tabbing or a touch/pen input brings it back.
-    const show = (x, y) => {
-      if (!visible) { pos.x = x; pos.y = y; visible = true; cursor.classList.remove("is-hidden"); root.classList.add("cursor-live"); }
-    };
-    const hide = () => {
-      visible = false; cursor.classList.add("is-hidden"); cursor.classList.remove("is-down"); root.classList.remove("cursor-live");
-    };
-    const loop = () => {
-      const k = reduced ? 1 : .22;
-      pos.x = lerp(pos.x, pointer.x, k);
-      pos.y = lerp(pos.y, pointer.y, k);
-      dot.style.transform = `translate3d(${pointer.x}px, ${pointer.y}px, 0)`;
-      ring.style.transform = `translate3d(${pos.x.toFixed(1)}px, ${pos.y.toFixed(1)}px, 0)`;
-      raf = (Math.abs(pos.x - pointer.x) > .1 || Math.abs(pos.y - pointer.y) > .1) ? requestAnimationFrame(loop) : 0;
-    };
-    const kick = () => { if (!raf) raf = requestAnimationFrame(loop); };
-
-    window.addEventListener("pointermove", (e) => {
-      if (e.pointerType !== "mouse") { hide(); return; }
-      pointer.x = e.clientX; pointer.y = e.clientY;
-      show(e.clientX, e.clientY);
-      kick();
-    }, { passive: true });
-    document.documentElement.addEventListener("mouseleave", hide);
-    window.addEventListener("blur", hide);
-    document.addEventListener("visibilitychange", () => { if (document.hidden) hide(); });
-    window.addEventListener("mouseout", (e) => { if (!e.relatedTarget) hide(); });
-    window.addEventListener("pointerdown", (e) => { if (e.pointerType === "mouse") cursor.classList.add("is-down"); });
-    window.addEventListener("pointerup", () => cursor.classList.remove("is-down"));
-    // after scrolling with the wheel the element under the pointer changes; refresh the hover state
-    window.addEventListener("scroll", () => {
-      clearTimeout(idleT);
-      idleT = setTimeout(() => { if (visible) updateHover(document.elementFromPoint(pointer.x, pointer.y)); }, 80);
-    }, { passive: true });
-
-    const updateHover = (el) => {
-      if (!el || !el.closest) { cursor.classList.remove("is-hover", "is-label"); return; }
-      const lab = el.closest("[data-cursor]");
-      const hov = el.closest("a, button, .chips li, [data-tilt]");
-      if (lab) { label.textContent = lab.dataset.cursor; cursor.classList.add("is-label"); cursor.classList.remove("is-hover"); }
-      else if (hov) { cursor.classList.add("is-hover"); cursor.classList.remove("is-label"); }
-      else { cursor.classList.remove("is-hover", "is-label"); }
-    };
-    document.addEventListener("pointerover", (e) => updateHover(e.target));
-    hide();
-  }
+  const pointer = { nx: 0, ny: 0 };
 
   /* ------------------------------------------------------------------
-     Magnetic elements + tilt card
+     Tilt card
      ------------------------------------------------------------------ */
   function initMagnetic() {
     if (!fineMQ.matches || reduced) return;
-    $$("[data-magnetic]").forEach((el) => {
-      const strength = el.classList.contains("contact__email") ? .22 : .35;
-      el.style.transition = "transform .6s cubic-bezier(.22,1,.36,1)";
-      el.addEventListener("pointermove", (e) => {
-        const r = el.getBoundingClientRect();
-        const x = e.clientX - (r.left + r.width / 2);
-        const y = e.clientY - (r.top + r.height / 2);
-        el.style.transition = "transform .25s cubic-bezier(.22,1,.36,1)";
-        el.style.transform = `translate(${x * strength}px, ${y * strength}px)`;
-      });
-      el.addEventListener("pointerleave", () => {
-        el.style.transition = "transform .8s cubic-bezier(.22,1,.36,1)";
-        el.style.transform = "";
-      });
-    });
     $$("[data-tilt]").forEach((el) => {
       el.addEventListener("pointermove", (e) => {
         const r = el.getBoundingClientRect();
@@ -926,7 +850,6 @@
   initBackTo();
   initTenure();
   initNav();
-  initCursor();
   initMagnetic();
   initScroll();
   initRig();

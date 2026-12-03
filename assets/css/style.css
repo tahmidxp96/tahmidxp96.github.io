@@ -74,34 +74,6 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; }
 .progress { position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 120; pointer-events: none; }
 .progress span { display: block; height: 100%; background: var(--shoot); transform-origin: 0 50%; transform: scaleX(0); }
 
-/* ---------- Loader ---------- */
-
-/* ---------- Cursor ---------- */
-.cursor { display: none; }
-.has-cursor .cursor { display: block; }
-.has-cursor, .has-cursor * { cursor: none !important; }
-.cursor__dot, .cursor__ring {
-  position: fixed; top: 0; left: 0; z-index: 400; pointer-events: none;
-  border-radius: 50%; will-change: transform;
-}
-.cursor__dot { width: 6px; height: 6px; margin: -3px 0 0 -3px; background: var(--shoot); }
-.cursor__ring {
-  width: 40px; height: 40px; margin: -20px 0 0 -20px;
-  border: 1px solid rgba(238, 232, 218, .45);
-  display: grid; place-items: center;
-  transition: width .45s var(--ease), height .45s var(--ease), margin .45s var(--ease), background-color .35s var(--ease), border-color .35s var(--ease), opacity .3s;
-}
-.cursor__label {
-  font-family: var(--mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase;
-  color: var(--ink); opacity: 0; transform: scale(.6); transition: opacity .25s, transform .35s var(--ease);
-}
-.cursor.is-hover .cursor__ring { width: 64px; height: 64px; margin: -32px 0 0 -32px; border-color: var(--shoot); background: rgba(216, 242, 107, .08); }
-.cursor.is-label .cursor__ring { width: 84px; height: 84px; margin: -42px 0 0 -42px; background: var(--shoot); border-color: var(--shoot); }
-.cursor.is-label .cursor__label { opacity: 1; transform: none; }
-.cursor.is-label .cursor__dot, .cursor.is-hover .cursor__dot { opacity: 0; }
-.cursor.is-down .cursor__ring { width: 30px; height: 30px; margin: -15px 0 0 -15px; }
-.cursor.is-hidden .cursor__ring, .cursor.is-hidden .cursor__dot { opacity: 0; }
-
 /* ---------- Nav ---------- */
 .nav {
   position: fixed; top: 0; left: 0; right: 0; z-index: 100; height: var(--nav-h);
@@ -840,11 +812,6 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; }
   .flow.is-in .flow__steps::after { display: none; }
 }
 
-/* ---------- Cursor: always findable ---------- */
-.cursor__dot { box-shadow: 0 0 0 1.5px rgba(14, 22, 17, .85), 0 0 0 3px rgba(238, 232, 218, .55); }
-.cursor__ring { box-shadow: 0 0 0 1px rgba(14, 22, 17, .35), inset 0 0 0 1px rgba(14, 22, 17, .2); }
-.has-cursor, .has-cursor * { cursor: auto !important; }
-.cursor-live, .cursor-live * { cursor: none !important; }
 
 /* Phones and tablets: the irrigation diagram scrolls with the page so it never covers the steps */
 @media (max-width: 860px) { .work__sticky { position: relative; top: auto; z-index: auto; margin-bottom: 8px; } }
