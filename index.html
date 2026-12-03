@@ -147,7 +147,7 @@
         <div class="about__grid">
           <div class="about__copy" data-reveal>
             <p>Boro rice takes most of the irrigation water in Bangladesh, and fields are usually kept flooded rather than watered by measurement. My BSc thesis at Bangladesh Agricultural University tackled the hardware side: an ESP32 controller that reads the water level with four ultrasonic sensors and runs the pump only below a set height, tested in a lysimeter at BINA.</p>
-            <p>Since then I have worked on the two questions the rig raised. Can a controller follow Safe AWD rules over a full Boro season, and what does it save? And can public weather data predict district rice yields well enough to plan with? Both are open source below, with the limits stated plainly. Both controllers so far follow fixed rules, and fixed rules struggle when the weather shifts or when yield and water pull in opposite directions. That is the problem I want to work on next. Since 2024 I have also worked in leaf quality and compliance at BAT Bangladesh, which taught me how field data is collected and checked at scale.</p>
+            <p>Since then I have worked on the two questions the rig raised. Can a controller follow Safe AWD rules over a full Boro season, and what does it save? And can public weather data predict district rice yields well enough to plan with? Both projects are open source below, and each one says plainly where it falls short. So far my controllers follow fixed rules, which struggle when the weather shifts or when yield and water pull in opposite directions, and that is what I want to work on next. Since 2024 I have also worked in leaf quality and compliance at BAT Bangladesh, which taught me how field data is collected and checked at scale.</p>
           </div>
           <div class="tenure" data-reveal>
             <span class="mono tenure__kicker">Since October 2021</span>
@@ -180,7 +180,7 @@
         </ul>
 
         <div class="path" data-reveal>
-          <p class="path__spine"><span class="mono">The thread</span>Everything here comes back to one question: how far can you trust a measurement from the field before you act on it? I asked it of a sensor in my thesis, of a whole season in the simulator, of public weather data in CropPred, and every working day at BAT. Next I want to ask it of a controller that learns.</p>
+          <p class="path__spine"><span class="mono">The thread</span>I keep coming back to one question: how far can you trust a measurement from the field before you act on it? I asked it of a sensor in my thesis, of a whole season in the simulator, of public weather data in CropPred, and every working day at BAT. Next I want to ask it of a controller that learns.</p>
           <ol class="path__list">
             <li class="path__stop"><a href="#toolkit"><span class="mono path__when">2017</span><b>BAU</b><span class="path__what">Agricultural engineering, farm power and machinery. Ran the Career Club and did part-time design work.</span></a></li>
             <li class="path__stop"><a href="#work"><span class="mono path__when">2021</span><b>Thesis rig</b><span class="path__what">Can four cheap ultrasonic sensors hold a rice field between 2 and 5 cm?</span></a></li>
@@ -201,7 +201,7 @@
           <li class="rq-card">
             <span class="mono rq-card__k">Sensing</span>
             <h3>Cheap sensors you can trust in mud</h3>
-            <p>Low-cost sensors drift, flood and fail. In my thesis, four ultrasonic sensors read the water level to 96.4% accuracy against a meter scale. The simulator adds a consensus filter that rejects a bad sensor before the pump acts.</p>
+            <p>Low-cost sensors drift, and in a wet field they flood and fail. In my thesis, four ultrasonic sensors read the water level to 96.4% accuracy against a meter scale. The simulator adds a consensus filter that rejects a bad sensor before the pump acts.</p>
             <a href="#awd">Consensus filter ↓</a>
           </li>
           <li class="rq-card">
@@ -212,7 +212,7 @@
           </li>
         </ol>
 
-        <p class="about__next" id="next" data-reveal><span class="mono">Next</span>In a graduate group I want to move from fixed rules to controllers that learn: reinforcement learning policies that schedule irrigation and fertiliser from real-time sensor data, run on low-power hardware in the field, and balance yield against water and chemical use. I would build it in steps: a basic policy in simulation, then on a controlled test plot, then more robust policies for messy field conditions, and finally a full system on working farms.</p>
+        <p class="about__next" id="next" data-reveal><span class="mono">Next</span>In a graduate group I want to replace fixed rules with controllers that learn. I have in mind a reinforcement learning policy that schedules irrigation and fertiliser from real-time sensor data and weighs yield against the water and chemicals it uses, running on low-power hardware in the field. I would build it in steps: a basic policy in simulation first, then on a controlled test plot, then policies that hold up in messy field conditions, and finally a full system on working farms.</p>
       </div>
     </section>
 
@@ -435,7 +435,7 @@
           <div class="evo__head">
             <span class="mono evo__kicker">Evolution · thesis to open source</span>
             <h3 class="evo__title" data-split>From a model box to a <em>digital twin.</em></h3>
-            <p class="evo__lede" data-reveal>There are two versions. V1 is the rig I built for my BSc thesis with BINA funding. Its report ended with recommendations: wireless sensors, solar power, irrigation by growth stage and weather-aware control. V2 is my redesign with all four. A lysimeter can't test that over a season, so I simulated V2 across a full Boro season instead of building it.</p>
+            <p class="evo__lede" data-reveal>V1 is the rig I built for my BSc thesis with BINA funding. Its report ended with four recommendations: wireless sensors, solar power, irrigation by growth stage and weather-aware control. V2 is my redesign with all four. I couldn't test that over a season in a lysimeter, so I simulated V2 across a full Boro season instead of building it.</p>
           </div>
 
           <div class="evo__body">
@@ -635,7 +635,7 @@
 
           <div class="sheet-src" id="d-awd" hidden data-seq="projects" data-kicker="AWD irrigation simulator" data-title="Inside the simulator">
 <dl class="rq"><div><dt class="mono">Question</dt><dd>Can a low-cost, four-sensor controller apply Safe AWD on its own for a whole Boro season, and how much water and energy does it save against continuous flooding?</dd></div><div><dt class="mono">Method</dt><dd>Daily water balance for a 157-day BRRI dhan29 season in Mymensingh on ERA5 weather. Four simulated ultrasonic tube sensors, outlier rejection by consensus, and a growth-stage state machine that sets refill bands and pump triggers. An 18-run sensitivity study over six planting dates and three percolation rates, with the DAD backup trigger on and off.</dd></div><div><dt class="mono">Result</dt><dd><strong>5.3% less irrigation water</strong> and <strong>6.1% less pump energy</strong> than continuous flooding in the default run. Savings ranged from 1.2% to 15.1% across the sensitivity runs.</dd></div><div><dt class="mono">Limits</dt><dd>These are model results, not a field trial. Grain yield is held constant at 7.2 t/ha, so the saving has no yield check yet. Only the sensor accuracy (96.4% in the 2021 lysimeter test) was measured.</dd></div><div><dt class="mono">Next</dt><dd>Run the controller on a real Boro plot beside a flooded control, measuring water applied, pump hours and grain yield.</dd></div></dl>
-<p class="sheet__lead">Four ultrasonic sensors read field-water tubes in the corners of a plot, a consensus filter throws out faulty readings, and a stage-aware state machine switches the pump. The simulator runs a full 157-day BRRI dhan29 season in Mymensingh on real ERA5 weather and compares AWD with continuous flooding. It simulates V2 of my thesis controller: a redesign with ESP8266 sensor nodes on ESP-NOW and solar power, plus the stage-wise scheduling and weather-aware control my thesis recommended. It comes with a working IEEE-style manuscript.</p>
+<p class="sheet__lead">Four ultrasonic sensors read field-water tubes in the corners of a plot, a consensus filter throws out faulty readings, and a stage-aware state machine switches the pump. The simulator runs a full 157-day BRRI dhan29 season in Mymensingh on real ERA5 weather and compares AWD with continuous flooding. It simulates V2 of my thesis controller: a redesign with ESP8266 sensor nodes on ESP-NOW and solar power, plus the stage-wise scheduling and weather-aware control my thesis recommended. I have also drafted an IEEE-style manuscript on it.</p>
           <div class="viz" data-reveal>
             <div class="viz__head">
               <span class="mono viz__kicker">Inside the simulator</span>
@@ -824,7 +824,7 @@
           </div>
           <div class="sheet-src" id="d-sv" hidden data-seq="projects" data-kicker="Shobdo Vandar" data-title="How the dictionary is built">
 <div class="verdict"><b class="mono">Verdict</b><p>More than <strong>145,000 entries</strong> in one Kindle dictionary, rebuilt automatically on every change. The repository also works as a guide to making Kindle dictionaries for any language pair.</p></div>
-<p class="sheet__lead">A Python pipeline merges and deduplicates several open lexicons into one database, writes Kindle-compliant XHTML and OPF files, and compiles them with KindleGen. GitHub Actions builds a fresh .mobi automatically, and the repository doubles as a guide to building Kindle dictionaries for any language pair.</p>
+<p class="sheet__lead">A Python pipeline merges and deduplicates several open lexicons into one database, writes Kindle-compliant XHTML and OPF files, and compiles them with KindleGen. GitHub Actions builds a fresh .mobi whenever something changes.</p>
 <figure class="svf">
   <figcaption class="mono">The pipeline</figcaption>
   <div class="svf__flow"><div class="svf__n svf__n--src" style="--i:0"><span class="mono">Input</span><b>Open lexicons</b><small>Several Bengali–English word lists</small></div><span class="svf__arrow" aria-hidden="true"><i></i></span><div class="svf__n " style="--i:1"><span class="mono">Python</span><b>Merge and dedupe</b><small>One clean list of headwords</small></div><span class="svf__arrow" aria-hidden="true"><i></i></span><div class="svf__n svf__n--db" style="--i:2"><span class="mono">SQLite</span><b>One database</b><small>145,000+ entries</small></div><span class="svf__arrow" aria-hidden="true"><i></i></span><div class="svf__n " style="--i:3"><span class="mono">Python</span><b>XHTML + OPF</b><small>Kindle-compliant source files</small></div><span class="svf__arrow" aria-hidden="true"><i></i></span><div class="svf__n " style="--i:4"><span class="mono">KindleGen</span><b>Compile</b><small>A single .mobi dictionary</small></div><span class="svf__arrow" aria-hidden="true"><i></i></span><div class="svf__n svf__n--out" style="--i:5"><span class="mono">Kindle</span><b>Look up any word</b><small>From inside any book</small></div></div>
@@ -903,7 +903,7 @@
           <span class="section__label mono">Experience</span>
         </header>
         <h2 class="display display--sm" data-split>Leaf quality at BAT, <em>irrigation research at BINA.</em></h2>
-        <p class="experience__lede" data-reveal>BINA is where I tested the thesis rig and learned field research. BAT is where I learned what it takes to keep data honest when it passes through many hands, across regions and seasons. Both feed the same question.</p>
+        <p class="experience__lede" data-reveal>At BINA I tested the thesis rig and learned how field research is done. At BAT I have learned what it takes to keep data honest when it passes through many hands, across regions and seasons. In both jobs the question was whether a field measurement could be trusted.</p>
 
         <ul class="jobs">
           <li class="job" data-reveal>
@@ -914,12 +914,12 @@
               <p class="job__org"><a href="https://www.batbangladesh.com/" target="_blank" rel="noopener">BAT Bangladesh</a> · Full-time</p>
             </div>
             <div class="job__body">
-              <p class="job__sum">Keeping leaf quality and compliance on track across BAT's regional operations, from seedbed to buying.</p>
+              <p class="job__sum">I look after leaf quality and compliance across BAT's regional operations, from seedbed to buying.</p>
               <button class="job__more" type="button" data-sheet="d-job1">Details <span class="more__plus" aria-hidden="true">+</span></button>
               <div class="sheet-src" id="d-job1" hidden data-kicker="Experience · Aug 2026 to Present · BAT Bangladesh" data-title="Agri-Business Product Stewardship Officer">
               <ul class="job__points">
-                <li>Support consistent leaf quality from seedbed to buying by monitoring quality indicators, reviewing crop-mapping results and giving practical feedback to regional teams.</li>
-                <li>Help strengthen leaf governance through risk-based compliance reviews, crop-phase checks, SOP reviews and follow-up on corrective actions.</li>
+                <li>Monitor quality indicators and review crop-mapping results from seedbed to buying, then give regional teams practical feedback so leaf quality stays consistent.</li>
+                <li>Help with leaf governance: risk-based compliance reviews, crop-phase checks, SOP reviews and follow-up on corrective actions.</li>
                 <li>Work across teams on ESG, farmer safety, responsible agrochemical practices, traceability and warehouse controls.</li>
               </ul>
 </div>
@@ -937,9 +937,9 @@
               <button class="job__more" type="button" data-sheet="d-job2">Details <span class="more__plus" aria-hidden="true">+</span></button>
               <div class="sheet-src" id="d-job2" hidden data-kicker="Experience · Aug 2024 to Aug 2026 · BAT Bangladesh" data-title="Leaf Quality Officer">
               <ul class="job__points">
-                <li>Supported the supply of quality leaf by monitoring performance through the growing cycle and turning quality-index and crop-mapping findings into practical feedback for regional teams.</li>
+                <li>Monitored leaf performance through the growing cycle and turned quality-index and crop-mapping findings into practical feedback for regional teams.</li>
                 <li>Oversaw quality checks during leaf buying and handling, including bale inspections, moisture and NTRM sampling, grading feedback, and coordination with laboratory and warehouse teams.</li>
-                <li>Built quality awareness among farmers, field teams and seasonal staff through training and briefings, while supporting warehouse hygiene, pest management and EH&amp;S standards.</li>
+                <li>Trained and briefed farmers, field teams and seasonal staff on quality, and supported warehouse hygiene, pest management and EH&amp;S standards.</li>
               </ul>
 </div>
             </div>
@@ -1285,7 +1285,7 @@
             </article>
           </div>
         </div>
-        <p class="bridge" data-reveal><span class="bridge__text">Which brings it to now: field quality at BAT by day, and a research question I want to take into a graduate group.</span> <a href="#contact">Get in touch <span aria-hidden="true">↓</span></a></p>
+        <p class="bridge" data-reveal><span class="bridge__text">These days I do field quality work at BAT, and I have a research question I want to take into a graduate group.</span> <a href="#contact">Get in touch <span aria-hidden="true">↓</span></a></p>
       </div>
     </section>
 
