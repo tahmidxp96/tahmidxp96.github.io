@@ -1190,7 +1190,7 @@ button.btn { font: inherit; font-size: 14.5px; cursor: pointer; }
 
 /* ---------- Research skills map ---------- */
 .hero__intro { display: flex; flex-direction: column; gap: 16px; }
-.hero__skills { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+.hero__skills { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; font-family: var(--sans); font-size: 13px; letter-spacing: 0; text-transform: none; }
 .hero__skills a { display: inline-block; padding: 6px 10px; border: 1px solid rgba(238, 232, 218, .28); border-radius: 999px; color: var(--paper); background: rgba(14, 22, 17, .35); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); transition: border-color .3s, color .3s; }
 .hero__skills a:hover { border-color: var(--shoot); color: var(--shoot); }
 
@@ -1211,7 +1211,7 @@ button.btn { font: inherit; font-size: 14.5px; cursor: pointer; }
 @media (max-width: 860px) {
   .skillmap__row { grid-template-columns: 1fr; gap: 8px; }
   .skillmap__ev { justify-content: flex-start; }
-  .hero__skills { font-size: 12px; gap: 6px; }
+  .hero__skills { gap: 6px; }
   .hero__skills a { padding: 5px 8px; }
 }
 
@@ -1481,3 +1481,21 @@ button.btn { font: inherit; font-size: 14.5px; cursor: pointer; }
 @keyframes sg-step { 0%, 22% { background: rgba(78, 107, 42, .1); border-left-color: #4E6B2A; } 27%, 100% { background: transparent; border-left-color: rgba(14, 22, 17, .12); } }
 @media (max-width: 860px) { .sglimpse { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .sglimpse__steps li { animation: none; } }
+
+/* ------------------------------------------------------------------
+   Touch targets: at least 44 x 44 pt on touch screens (Apple HIG)
+   ------------------------------------------------------------------ */
+@media (pointer: coarse) {
+  .nav__mark { width: 44px; height: 44px; }
+  .hero__skills a { position: relative; padding: 10px 12px; }
+  .hero__skills a::before { content: ""; position: absolute; inset: -4px 0; }
+  .ev, .btn, .job__more { min-height: 44px; }
+  .job__more { padding: 0 2px; border-bottom: 0; }
+  /* Text links keep their look; an invisible pad widens the tap area. */
+  .bridge a, .rq-card a, .about__now a, .projects__lede a, .proj__from a, .pubs__note a,
+  .job__org a, .tenure__role dt a, .footer__nav a, .footer__top { position: relative; }
+  .bridge a::before, .rq-card a::before, .about__now a::before, .projects__lede a::before,
+  .proj__from a::before, .pubs__note a::before, .job__org a::before, .tenure__role dt a::before,
+  .footer__nav a::before, .footer__top::before { content: ""; position: absolute; inset: -12px -6px; }
+  .footer__nav div { gap: 22px; }
+}
