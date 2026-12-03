@@ -1462,32 +1462,6 @@ button.btn { font: inherit; font-size: 0.90625rem; cursor: pointer; }
 .is-paused, .is-paused *, .is-paused *::before, .is-paused *::after { animation-play-state: paused !important; }
 
 /* ------------------------------------------------------------------
-   Light mode: follows the device setting.
-   The page turns light; the night-field hero, the cream sections,
-   the project diagrams and the pop-up sheets keep their own look.
-   ------------------------------------------------------------------ */
-@media (prefers-color-scheme: light) {
-  :root {
-    --ink: #F8F6F0; --ink-2: #F1EEE5; --ink-3: #E9E5DA; --paper: #121A14;
-    --paper-dim: rgba(18, 26, 20, .68); --paper-faint: rgba(18, 26, 20, .16); --line: rgba(18, 26, 20, .12);
-    --shoot: #3F6212; --amber: #8A5A1F; --water: #2F6E66;
-    --ink-rgb: 248, 246, 240; --paper-rgb: 18, 26, 20; --shoot-rgb: 63, 98, 18;
-    color-scheme: light;
-  }
-  .hero, .nav:not(.is-scrolled), .menu, .research, .proj__visual, .rig, .viz, .sheet, .lightbox, .backto {
-  --ink: #0E1611; --ink-2: #131D16; --ink-3: #1A2620; --paper: #EEE8DA;
-  --paper-dim: rgba(238, 232, 218, .62); --paper-faint: rgba(238, 232, 218, .14); --line: rgba(238, 232, 218, .12);
-  --shoot: #D8F26B; --amber: #E7B572; --water: #6FA7A0;
-  --ink-rgb: 14, 22, 17; --paper-rgb: 238, 232, 218; --shoot-rgb: 216, 242, 107;
-  color-scheme: dark;
-    color: var(--paper);
-  }
-  .research { background: var(--paper); color: var(--ink); }
-  .nav.is-scrolled { background: rgba(var(--ink-rgb), .8); }
-  .grain { opacity: .02; }
-}
-
-/* ------------------------------------------------------------------
    Reading text at Apple's 17 pt default on phones
    ------------------------------------------------------------------ */
 @media (max-width: 600px) {
