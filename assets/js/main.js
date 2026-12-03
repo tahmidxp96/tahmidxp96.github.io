@@ -864,33 +864,6 @@
   }
 
   /* ------------------------------------------------------------------
-     Loader
-     ------------------------------------------------------------------ */
-  function runLoader(done) {
-    const loader = $(".loader");
-    if (!loader || reduced) { if (loader) loader.remove(); done(); return; }
-    body.classList.add("is-loading");
-    const count = $("[data-count]", loader);
-    const bar = $(".loader__bar span", loader);
-    const t0 = performance.now(), dur = 1300;
-    const step = (t) => {
-      const p = clamp((t - t0) / dur, 0, 1);
-      const e = 1 - Math.pow(1 - p, 3);
-      count.textContent = Math.round(e * 100);
-      bar.style.transform = `scaleX(${e})`;
-      if (p < 1) requestAnimationFrame(step);
-      else {
-        loader.classList.add("is-done");
-        body.classList.remove("is-loading");
-        setTimeout(done, 250);
-        setTimeout(() => loader.remove(), 1200);
-      }
-    };
-    requestAnimationFrame(step);
-  }
-
-
-  /* ------------------------------------------------------------------
      Tenure: keep the "since" figures current without editing the page
      ------------------------------------------------------------------ */
   function initTenure() {
@@ -965,13 +938,14 @@
 
   const start = () => {
     root.classList.add("is-ready");
-    $$(".hero [data-reveal]").forEach((el, i) => setTimeout(() => el.classList.add("is-in"), 500 + i * 120));
+    $$(".hero [data-reveal]").forEach((el, i) => setTimeout(() => el.classList.add("is-in"), 80 + i * 90));
     initReveals();
   };
+  // Start as soon as the fonts are in, and never wait more than 300 ms.
   if (document.fonts && document.fonts.ready) {
-    Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1500))]).then(() => runLoader(start));
+    Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 300))]).then(start);
   } else {
-    runLoader(start);
+    start();
   }
 
   reduceMQ.addEventListener && reduceMQ.addEventListener("change", (e) => { reduced = e.matches; });
