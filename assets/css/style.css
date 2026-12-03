@@ -1504,3 +1504,16 @@ button.btn { font: inherit; font-size: 0.90625rem; cursor: pointer; }
   .rq-card p, .rq dd, .proj__q, .pub__cite, .skillmap__row > p, .tenure__sub,
   .edu__card dd, .extras li, .award__facts dd, .proj__body > p:not(.proj__tagline):not(.proj__note) { font-size: 1.0625rem; }
 }
+
+/* ------------------------------------------------------------------
+   Increase Contrast: dimmed text goes near full strength, lines darken
+   ------------------------------------------------------------------ */
+@media (prefers-contrast: more) {
+  :root, .hero, .nav, .menu, .research, .proj__visual, .rig, .viz, .sheet, .lightbox, .backto {
+    --paper-dim: rgba(var(--paper-rgb), .9);
+    --paper-faint: rgba(var(--paper-rgb), .42);
+    --line: rgba(var(--paper-rgb), .38);
+  }
+  .research .section__head { color: var(--ink); }
+  .pub__year, .pub__tag, .award__kicker, .award__sub, .sponsors__count, .sglimpse__steps .mono { color: var(--ink); }
+}
