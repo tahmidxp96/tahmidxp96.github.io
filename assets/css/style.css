@@ -188,7 +188,7 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; }
 @keyframes marquee { to { transform: translateX(-50%); } }
 
 /* ---------- Sections ---------- */
-.section { position: relative; padding: clamp(96px, 14vw, 200px) 0; }
+.section { position: relative; padding: clamp(88px, 10vw, 152px) 0; }
 .section__head { display: flex; align-items: center; gap: 14px; margin-bottom: clamp(36px, 6vw, 80px); color: var(--paper-dim); }
 .section__index { color: var(--paper-dim); }
 .section__head::after { content: ""; flex: 1; height: 1px; background: var(--line); }
@@ -818,7 +818,7 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; }
 
 /* ---------- Section order (recruiter-first) ---------- */
 .volunteer--solo { margin-top: 0; }
-.awards { padding-top: clamp(96px, 14vw, 200px); }
+.awards { padding-top: clamp(88px, 10vw, 152px); }
 .about__now { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin: 0 0 clamp(28px, 4vw, 48px); color: var(--paper); font-size: 12px; }
 .about__now a { color: var(--shoot); border-bottom: 1px solid rgba(216, 242, 107, .35); padding-bottom: 1px; }
 .about__now-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--shoot); animation: pulse 2.4s 3; }
@@ -1404,7 +1404,8 @@ button.btn { font: inherit; font-size: 14.5px; cursor: pointer; }
 .backto:focus-visible { outline: 2px solid var(--shoot); outline-offset: 3px; }
 
 /* ---------- Navigation fixes ---------- */
-.skills { padding-top: clamp(40px, 5vw, 72px); }
+/* Sections on the same background as the one before sit closer */
+.skills, .volunteering, .contact { padding-top: clamp(40px, 5vw, 72px); }
 .skills .skillmap { margin-top: 0; }
 .nav__cta { display: inline-flex; align-items: center; height: 38px; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(216, 242, 107, .55); color: var(--shoot); font-size: 13.5px; white-space: nowrap; transition: background-color .3s, color .3s; }
 .nav__cta:hover { background: var(--shoot); color: var(--ink); }
