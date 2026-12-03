@@ -39,8 +39,9 @@
     const stars = $("[data-stars]");
     if (stars) {
       let html = "";
+      // Stars start below the menu bar so none sit between the menu links.
       for (let i = 0; i < 90; i++) {
-        const x = rand() * 1440, y = rand() * 420, r = rand() * 1.1 + .25, o = (rand() * .6 + .15) * (1 - y / 520);
+        const x = rand() * 1440, y = 110 + rand() * 310, r = rand() * 1.1 + .25, o = (rand() * .6 + .15) * (1 - y / 520);
         html += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(2)}" opacity="${o.toFixed(2)}"/>`;
       }
       stars.innerHTML = html;
