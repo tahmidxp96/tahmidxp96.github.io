@@ -1509,3 +1509,13 @@ button.btn { font: inherit; font-size: 0.90625rem; cursor: pointer; }
   .research .section__head { color: var(--ink); }
   .pub__year, .pub__tag, .award__kicker, .award__sub, .sponsors__count, .sglimpse__steps .mono { color: var(--ink); }
 }
+
+/* ------------------------------------------------------------------
+   Reduce Transparency: solid surfaces in place of blur
+   ------------------------------------------------------------------ */
+@media (prefers-reduced-transparency: reduce) {
+  .nav.is-scrolled { background: var(--ink); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .hero__skills a { background: var(--ink); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .sheet__scrim { background: rgba(6, 10, 8, .9); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .backto { background: var(--ink); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
