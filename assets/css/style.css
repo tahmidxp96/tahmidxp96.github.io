@@ -1494,3 +1494,13 @@ button.btn { font: inherit; font-size: 0.90625rem; cursor: pointer; }
   .nav.is-scrolled { background: rgba(var(--ink-rgb), .8); }
   .grain { opacity: .02; }
 }
+
+/* ------------------------------------------------------------------
+   Reading text at Apple's 17 pt default on phones
+   ------------------------------------------------------------------ */
+@media (max-width: 600px) {
+  body,
+  .hero__lede, .evo__stage p, .side-role p, .sheet__lead, .verdict p, .how p,
+  .rq-card p, .rq dd, .proj__q, .pub__cite, .skillmap__row > p, .tenure__sub,
+  .edu__card dd, .extras li, .award__facts dd, .proj__body > p:not(.proj__tagline):not(.proj__note) { font-size: 1.0625rem; }
+}
