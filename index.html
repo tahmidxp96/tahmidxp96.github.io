@@ -146,7 +146,7 @@
         <div class="about__grid">
           <div class="about__copy" data-reveal>
             <p>Boro rice takes most of the irrigation water in Bangladesh, and fields are usually kept flooded rather than watered by measurement. My BSc thesis at Bangladesh Agricultural University tackled the hardware side: an ESP32 controller that reads the water level with four ultrasonic sensors and runs the pump only below a set height, tested in a lysimeter at BINA.</p>
-            <p>Since then I have worked on the two questions the rig raised. Can a controller follow Safe AWD rules over a full Boro season, and what does it save? And can public weather data predict district rice yields well enough to plan with? Both projects are open source below, and each one says plainly where it falls short. So far my controllers follow fixed rules, which struggle when the weather shifts or when yield and water pull in opposite directions, and that is what I want to work on next. Since 2024 I have also worked in leaf quality and compliance at BAT Bangladesh, which taught me how field data is collected and checked at scale.</p>
+            <p>Since then I have worked on the two questions the rig raised. Can a controller follow Safe AWD rules over a full Boro season, and what does it save? And can public weather data predict district rice yields well enough to plan with? Both are open source below, both are now written up as journal manuscripts, and each one says plainly where it falls short. So far my controllers follow fixed rules, which struggle when the weather shifts or when yield and water pull in opposite directions, and that is what I want to work on next. Since 2024 I have also worked in leaf quality and compliance at BAT Bangladesh, which taught me how field data is collected and checked at scale.</p>
           </div>
           <div class="tenure" data-reveal>
             <span class="mono tenure__kicker">Since October 2021</span>
@@ -186,7 +186,7 @@
             <li class="path__stop"><a href="#experience"><span class="mono path__when">2021 to 2024</span><b>BINA</b><span class="path__what">Research assistant. Lysimeter trials and three years of irrigation field work.</span></a></li>
             <li class="path__stop"><a href="#awards"><span class="mono path__when">2023</span><b>Silage machine</b><span class="path__what">A top-three idea at SAIYN: one machine for a smallholder's whole silage job.</span></a></li>
             <li class="path__stop"><a href="#experience"><span class="mono path__when">2024 to now</span><b>BAT Bangladesh</b><span class="path__what">Leaf quality and compliance. Sampling, lab checks and audits across regions.</span></a></li>
-            <li class="path__stop"><a href="#awd"><span class="mono path__when">2026</span><b>V2 and CropPred</b><span class="path__what">The rig's questions, asked over a whole season and across 64 districts.</span></a></li>
+            <li class="path__stop"><a href="#awd"><span class="mono path__when">2026</span><b>V2 and CropPred</b><span class="path__what">The rig's questions, asked over 30 simulated seasons and across 64 districts. Both now journal drafts.</span></a></li>
             <li class="path__stop path__stop--next"><a href="#next"><span class="mono path__when">Next</span><b>Learned control</b><span class="path__what">Reinforcement learning for irrigation and fertiliser, running on the device, from a test plot to real farms.</span></a></li>
           </ol>
         </div>
@@ -200,13 +200,13 @@
           <li class="rq-card">
             <span class="mono rq-card__k">Sensing</span>
             <h3>Cheap sensors you can trust in mud</h3>
-            <p>Low-cost sensors drift, and in a wet field they flood and fail. In my thesis, four ultrasonic sensors read the water level to 96.4% accuracy against a meter scale. The simulator adds a consensus filter that rejects a bad sensor before the pump acts.</p>
+            <p>Low-cost sensors drift, and in a wet field they flood and fail. In my thesis, four ultrasonic sensors read the water level to within 0.04 cm on average of a meter scale. In simulation, four tubes kept a sensor giving false echoes from fooling the pump. One or two tubes did not.</p>
             <a href="#awd">Consensus filter ↓</a>
           </li>
           <li class="rq-card">
             <span class="mono rq-card__k">Prediction</span>
             <h3>District yields from public data</h3>
-            <p>CropPred tests whether NASA POWER weather improves rice yield estimates for Bangladesh beyond a simple trend. So far it does not, and finding out why is the interesting part.</p>
+            <p>CropPred tests whether NASA POWER weather improves district rice yield estimates beyond last season's official figure. On 16 years of real yields it does not. An early 1.6% gain turned out to be the model learning the yearly rise in yields.</p>
             <a href="#croppred">CropPred results ↓</a>
           </li>
         </ol>
@@ -243,17 +243,17 @@
           </li>
           <li class="skillmap__row">
             <div class="skillmap__k"><h3>Process simulation</h3><span class="mono">Water balance · state machines · sensitivity analysis</span></div>
-            <p>Simulated a 157-day Boro season with a daily water balance, stage-aware Safe AWD control and consensus filtering, plus an 18-run sensitivity study.</p>
+            <p>Simulated 30 Boro seasons with a daily water balance, stage-aware Safe AWD control and consensus filtering, then tested seven rule variants, sensor faults and a variance-based sensitivity analysis.</p>
             <div class="skillmap__ev"><button type="button" class="ev" data-sheet="d-awd">Method & results <span aria-hidden="true">+</span></button><a class="ev" href="https://tahmidxp96.github.io/automated-irrigation-simulator/" target="_blank" rel="noopener">Run it <span aria-hidden="true">↗</span></a></div>
           </li>
           <li class="skillmap__row">
             <div class="skillmap__k"><h3>Data analysis and ML</h3><span class="mono">Python · XGBoost · cross-validation · baselines</span></div>
-            <p>Built a district rice-yield model, tested it against three baselines on real yields, and reported that weather does not yet help.</p>
+            <p>Built a district rice-yield panel from 13 BBS yearbooks, tested weather models against five no-weather baselines, and showed that an apparent weather gain was really trend drift.</p>
             <div class="skillmap__ev"><button type="button" class="ev" data-sheet="d-crop">Method & results <span aria-hidden="true">+</span></button></div>
           </li>
           <li class="skillmap__row">
             <div class="skillmap__k"><h3>Climate and reanalysis data</h3><span class="mono">ERA5 · NASA POWER</span></div>
-            <p>Drove the field water balance with ERA5 weather and built season features for 64 districts from NASA POWER.</p>
+            <p>Drove the field water balance with 30 years of ERA5 weather, checked it against NASA POWER and a BMD station, and built season features for 64 districts from NASA POWER.</p>
             <div class="skillmap__ev"><button type="button" class="ev" data-sheet="d-awd">AWD <span aria-hidden="true">+</span></button><button type="button" class="ev" data-sheet="d-crop">CropPred <span aria-hidden="true">+</span></button></div>
           </li>
           <li class="skillmap__row">
@@ -263,7 +263,7 @@
           </li>
           <li class="skillmap__row">
             <div class="skillmap__k"><h3>Scientific writing</h3><span class="mono">Poster · journal articles · report · manuscript</span></div>
-            <p>First-author ICAMBE poster, two co-authored journal articles, a BSc project report, and an IEEE-style manuscript drafted for the simulator.</p>
+            <p>First-author ICAMBE poster, two co-authored journal articles, a BSc project report, and two first-author journal manuscripts in draft: one on the AWD controller, one on CropPred.</p>
             <div class="skillmap__ev"><a class="ev" href="#research">Publications <span aria-hidden="true">↓</span></a></div>
           </li>
           <li class="skillmap__row">
@@ -462,7 +462,7 @@
               <span class="evo__dot"></span>
               <span class="mono evo__year">2026</span>
               <h4>V2 · Redesign, simulated</h4>
-              <p>ESP8266 sensor nodes on solar power read field-water tubes and report to an ESP32 gateway over ESP-NOW. Safe AWD stage rules and ERA5 weather, simulated over a 157-day Boro season.</p>
+              <p>ESP8266 sensor nodes on solar power read field-water tubes and report to an ESP32 gateway over ESP-NOW. Safe AWD stage rules and ERA5 weather, simulated over 30 Boro seasons and written up as a journal manuscript.</p>
               <a class="evo__link" href="#awd">See the project <span aria-hidden="true">↓</span></a>
             </li>
           </ol>
@@ -478,8 +478,8 @@
             <div class="evo__row"><span class="mono">Weather</span><span>Not used</span><span>Daily ERA5 rainfall and crop evapotranspiration in the water balance</span></div>
             <div class="evo__row"><span class="mono">Pump</span><span>12 V DC pump on a 5 V relay</span><span>Pump events, runtime, energy and electricity cost tracked for the season</span></div>
             <div class="evo__row"><span class="mono">Monitoring</span><span>OLED, Blynk app, IFTTT to Google Sheets</span><span>Runs in the browser, with season charts and CSV, PDF and ZIP export</span></div>
-            <div class="evo__row"><span class="mono">Test bed</span><span>Model box, then a lysimeter at BINA</span><span>Simulated only: 157-day BRRI dhan29 season and an 18-run sensitivity study</span></div>
-            <div class="evo__row"><span class="mono">Result</span><span>96.4% sensor accuracy; water held between thresholds</span><span>5.3% less water and 6.1% less pump energy than continuous flooding (simulated)</span></div>
+            <div class="evo__row"><span class="mono">Test bed</span><span>Model box, then a lysimeter at BINA</span><span>Simulated only: 30 Boro seasons of weather, rule variants, sensor faults and a global sensitivity analysis</span></div>
+            <div class="evo__row"><span class="mono">Result</span><span>96.4% sensor accuracy; water held between thresholds</span><span>8.7% less water than continuous flooding on average over 30 seasons, with no yield loss in a crop model (simulated)</span></div>
           </div>
 
         </div>
@@ -619,11 +619,11 @@
             <p class="proj__tagline">A browser-based digital twin of a four-sensor controller for Safe Alternate Wetting and Drying in Boro rice.</p>
             <p class="proj__q"><span class="mono">Question</span>How much water can automated Safe AWD save over a full Boro season, and can four cheap sensors run it safely?</p>
             <dl class="proj__metrics">
-              <div><dt class="mono">Water saved*</dt><dd>5.3%</dd></div>
-              <div><dt class="mono">Pump energy*</dt><dd>−6.1%</dd></div>
-              <div><dt class="mono">Sensor accuracy</dt><dd>96.4%</dd></div>
+              <div><dt class="mono">Water saved*</dt><dd>8.7%</dd></div>
+              <div><dt class="mono">With better rules*</dt><dd>13.2%</dd></div>
+              <div><dt class="mono">Sensor bias</dt><dd>0.04 <small>cm</small></dd></div>
             </dl>
-            <p class="proj__note">*Simulated, 2024 season. Sensor accuracy measured at BINA.</p>
+            <p class="proj__note">*Simulated mean over 30 Boro seasons, 1995–2024. Sensor bias measured at BINA. Written up as a journal manuscript (draft).</p>
             <ul class="chips chips--quiet"><li>TypeScript</li><li>ERA5 reanalysis</li><li>State machines</li><li>Ultrasonic sensing</li></ul>
             <div class="proj__links">
               <button class="btn btn--more" type="button" data-sheet="d-awd">Method, results &amp; limits <span class="more__plus" aria-hidden="true">+</span></button>
@@ -633,12 +633,12 @@
           </div>
 
           <div class="sheet-src" id="d-awd" hidden data-seq="projects" data-kicker="AWD irrigation simulator" data-title="Inside the simulator">
-<dl class="rq"><div><dt class="mono">Question</dt><dd>Can a low-cost, four-sensor controller apply Safe AWD on its own for a whole Boro season, and how much water and energy does it save against continuous flooding?</dd></div><div><dt class="mono">Method</dt><dd>Daily water balance for a 157-day BRRI dhan29 season in Mymensingh on ERA5 weather. Four simulated ultrasonic tube sensors, outlier rejection by consensus, and a growth-stage state machine that sets refill bands and pump triggers. An 18-run sensitivity study over six planting dates and three percolation rates, with the DAD backup trigger on and off.</dd></div><div><dt class="mono">Result</dt><dd><strong>5.3% less irrigation water</strong> and <strong>6.1% less pump energy</strong> than continuous flooding in the default run. Savings ranged from 1.2% to 15.1% across the sensitivity runs.</dd></div><div><dt class="mono">Limits</dt><dd>These are model results, not a field trial. Grain yield is held constant at 7.2 t/ha, so the saving has no yield check yet. Only the sensor accuracy (96.4% in the 2021 lysimeter test) was measured.</dd></div><div><dt class="mono">Next</dt><dd>Run the controller on a real Boro plot beside a flooded control, measuring water applied, pump hours and grain yield.</dd></div></dl>
-<p class="sheet__lead">Four ultrasonic sensors read field-water tubes in the corners of a plot, a consensus filter throws out faulty readings, and a stage-aware state machine switches the pump. The simulator runs a full 157-day BRRI dhan29 season in Mymensingh on real ERA5 weather and compares AWD with continuous flooding. It simulates V2 of my thesis controller: a redesign with ESP8266 sensor nodes on ESP-NOW and solar power, plus the stage-wise scheduling and weather-aware control my thesis recommended. I have also drafted an IEEE-style manuscript on it.</p>
+<dl class="rq"><div><dt class="mono">Question</dt><dd>Which control rules, how many sensors and what fault handling decide how much water an automated four-tube Safe AWD controller saves in Boro rice, and how far can the saving be trusted?</dd></div><div><dt class="mono">Method</dt><dd>A lysimeter calibration of the prototype sensors (measured, n = 14), then a daily water balance for BRRI dhan29 in Mymensingh with sensor noise, outlier rejection, safety interlocks and a flooded reference plot. Thirty seasons of ERA5 weather (1995–2024), seven rule variants, sensor faults, a variance-based sensitivity analysis over published soil ranges, a check against NASA POWER and a BMD rain gauge, AquaCrop for yield, and a partial budget.</dd></div><div><dt class="mono">Result</dt><dd>The baseline rules save <strong>8.7 ± 4.9% of irrigation water</strong> over 30 seasons and use more than continuous flooding in 1% of runs. Using the days-after-disappearance trigger as a longer backstop with a +3 cm refill raises that to <strong>13.2%</strong>. The saving stays positive in every sensitivity run (3.4–14.8%), and AquaCrop shows no yield loss. Four tubes contain a sensor giving false echoes; one or two do not.</dd></div><div><dt class="mono">Limits</dt><dd>Everything except the sensor calibration is simulated. How the flooded reference is defined moves the saving more than any controller setting (3.5–18.4%). The crop model is not calibrated for BRRI dhan29, and four tubes do not catch slow sensor drift.</dd></div><div><dt class="mono">Next</dt><dd>One Boro season with the controller beside flooded control plots, with metered water, tube levels, pump energy, yield and labour logged, plus an in-tube sensor calibration from −20 to +10 cm.</dd></div></dl>
+<p class="sheet__lead">Four ultrasonic sensors read field-water tubes in the corners of a plot, a consensus filter throws out faulty readings, and a stage-aware state machine switches the pump. The simulator runs a full 157-day BRRI dhan29 season in Mymensingh on real ERA5 weather and compares AWD with continuous flooding. It simulates V2 of my thesis controller: a redesign with ESP8266 sensor nodes on ESP-NOW and solar power, plus the stage-wise scheduling and weather-aware control my thesis recommended. The full study, from the lysimeter calibration to 30 simulated seasons, is now a complete journal manuscript in draft.</p>
           <div class="viz" data-reveal>
             <div class="viz__head">
               <span class="mono viz__kicker">Inside the simulator</span>
-              <p class="viz__note">All figures are simulation outputs from the project repository for the default 2024 season (transplanting 15 Jan, percolation 1.6 mm/day). Only the sensor calibration was measured.</p>
+              <p class="viz__note">All figures are simulation outputs. The comparison is the default 2024 season (transplanting 15 Jan, percolation 1.6 mm/day); the savings range covers 30 seasons. Only the sensor calibration was measured.</p>
             </div>
             <div class="viz__grid viz__grid--awd">
               <figure class="viz__card viz__card--wide">
@@ -660,7 +660,7 @@
                 </svg></div>
               </figure>
               <figure class="viz__card">
-                <figcaption><b>AWD against continuous flooding</b><span>Same weather, soil and pump.</span></figcaption>
+                <figcaption><b>AWD against continuous flooding</b><span>Default 2024 season. Same weather, soil and pump.</span></figcaption>
                 <div class="vz-legend mono"><span class="vz-key vz-key--awd"></span>Automated AWD <span class="vz-key vz-key--cf"></span>Continuous flooding</div>
                 <ul class="vz-cmp">
                   <li><span class="vz-cmp__lab">Irrigation water<b>−5.3%</b></span>
@@ -681,18 +681,19 @@
                 </ul>
               </figure>
               <figure class="viz__card">
-                <figcaption><b>How much water it saves</b><span>Range across 18 runs: 6 planting dates in 2023 and 2024 × 3 percolation rates.</span></figcaption>
+                <figcaption><b>How much water it saves</b><span>5th to 95th percentile over 30 seasons (1995–2024), 2,700 runs per rule set. The dot marks the mean.</span></figcaption>
                 <div class="vz-range">
-                  <div class="vz-range__row"><span class="mono">DAD backup on</span><div class="vz-range__track"><i style="--a:7.50%;--b:67.50%"></i><b style="--at:33.12%" title="Default run: 5.3%"></b></div><span class="vz-range__val">1.2–10.8%</span></div>
-                  <div class="vz-range__row"><span class="mono">DAD backup off</span><div class="vz-range__track"><i style="--a:38.75%;--b:94.38%"></i></div><span class="vz-range__val">6.2–15.1%</span></div>
-                  <div class="vz-range__axis mono"><span>0%</span><span>4%</span><span>8%</span><span>12%</span><span>16%</span></div>
-                  <p class="vz-range__note">The days-after-disappearance backup re-floods earlier, trading some savings for a lower risk of crop stress. The dot marks the default run.</p>
+                  <div class="vz-range__row"><span class="mono">Baseline rules</span><div class="vz-range__track"><i style="--a:7.67%;--b:62.33%"></i><b style="--at:29.00%" title="Mean: 8.7%"></b></div><span class="vz-range__val">2.3–18.7%</span></div>
+                  <div class="vz-range__row"><span class="mono">DAD as backstop</span><div class="vz-range__track"><i style="--a:19.67%;--b:83.33%"></i><b style="--at:44.00%" title="Mean: 13.2%"></b></div><span class="vz-range__val">5.9–25.0%</span></div>
+                  <div class="vz-range__row"><span class="mono">DAD backup off</span><div class="vz-range__track"><i style="--a:19.00%;--b:89.67%"></i><b style="--at:46.67%" title="Mean: 14.0%"></b></div><span class="vz-range__val">5.7–26.9%</span></div>
+                  <div class="vz-range__axis mono"><span>0%</span><span>10%</span><span>20%</span><span>30%</span></div>
+                  <p class="vz-range__note">The days-after-disappearance (DAD) backup, not the −15 cm threshold, sets when the pump starts. Used as a longer backstop with a +3 cm refill, it saves about 4.5 points more, at the cost of brief drying past −15 cm. Switching it off saves the most but dries every run past the limit at least once.</p>
                 </div>
               </figure>
               <figure class="viz__card viz__card--wide">
                 <figcaption><b>What happens every simulated day</b><span>The loop the engine runs 157 times a season.</span></figcaption>
                 <ol class="vz-loop">
-                  <li style="--i:0"><b>ERA5 weather</b><span>Mymensingh, 2023–24</span></li>
+                  <li style="--i:0"><b>ERA5 weather</b><span>Mymensingh, 1995–2024</span></li>
                   <li style="--i:1"><b>Water balance</b><span>rain + irrigation − ETc − percolation</span></li>
                   <li style="--i:2"><b>4 ultrasonic sensors</b><span>noise, packet loss, faults</span></li>
                   <li style="--i:3"><b>Outlier rejection</b><span>range gate 15–55 cm + consensus</span></li>
@@ -726,20 +727,21 @@
         <g class="cp-ticks"><text x="272.0" y="209" text-anchor="middle">2009</text><text x="324.5" y="209" text-anchor="middle">2014</text><text x="377.0" y="209" text-anchor="middle">2019</text><text x="429.5" y="209" text-anchor="middle">2024</text><text x="482.0" y="209" text-anchor="middle">2029</text></g>
       </g>
       <g class="cp-feats"><text class="cp-k" x="272" y="228">GDD</text><rect class="cp-fbar" data-fbar="0-0" x="330.0" y="218" width="5" height="12" style="--i:0"/><rect class="cp-fbar" data-fbar="0-1" x="336.6" y="218" width="5" height="12" style="--i:1"/><rect class="cp-fbar" data-fbar="0-2" x="343.2" y="218" width="5" height="12" style="--i:2"/><rect class="cp-fbar" data-fbar="0-3" x="349.8" y="218" width="5" height="12" style="--i:3"/><rect class="cp-fbar" data-fbar="0-4" x="356.4" y="218" width="5" height="12" style="--i:4"/><rect class="cp-fbar" data-fbar="0-5" x="363.0" y="218" width="5" height="12" style="--i:5"/><rect class="cp-fbar" data-fbar="0-6" x="369.6" y="218" width="5" height="12" style="--i:6"/><rect class="cp-fbar" data-fbar="0-7" x="376.2" y="218" width="5" height="12" style="--i:7"/><rect class="cp-fbar" data-fbar="0-8" x="382.8" y="218" width="5" height="12" style="--i:8"/><rect class="cp-fbar" data-fbar="0-9" x="389.4" y="218" width="5" height="12" style="--i:9"/><rect class="cp-fbar" data-fbar="0-10" x="396.0" y="218" width="5" height="12" style="--i:10"/><rect class="cp-fbar" data-fbar="0-11" x="402.6" y="218" width="5" height="12" style="--i:11"/><rect class="cp-fbar" data-fbar="0-12" x="409.2" y="218" width="5" height="12" style="--i:12"/><rect class="cp-fbar" data-fbar="0-13" x="415.8" y="218" width="5" height="12" style="--i:13"/><rect class="cp-fbar" data-fbar="0-14" x="422.4" y="218" width="5" height="12" style="--i:14"/><rect class="cp-fbar" data-fbar="0-15" x="429.0" y="218" width="5" height="12" style="--i:15"/><rect class="cp-fbar" data-fbar="0-16" x="435.6" y="218" width="5" height="12" style="--i:16"/><rect class="cp-fbar" data-fbar="0-17" x="442.2" y="218" width="5" height="12" style="--i:17"/><rect class="cp-fbar" data-fbar="0-18" x="448.8" y="218" width="5" height="12" style="--i:18"/><rect class="cp-fbar" data-fbar="0-19" x="455.4" y="218" width="5" height="12" style="--i:19"/><rect class="cp-fbar" data-fbar="0-20" x="462.0" y="218" width="5" height="12" style="--i:20"/><rect class="cp-fbar" data-fbar="0-21" x="468.6" y="218" width="5" height="12" style="--i:21"/><rect class="cp-fbar" data-fbar="0-22" x="475.2" y="218" width="5" height="12" style="--i:22"/><text class="cp-k" x="272" y="247">PET</text><rect class="cp-fbar" data-fbar="1-0" x="330.0" y="237" width="5" height="12" style="--i:0"/><rect class="cp-fbar" data-fbar="1-1" x="336.6" y="237" width="5" height="12" style="--i:1"/><rect class="cp-fbar" data-fbar="1-2" x="343.2" y="237" width="5" height="12" style="--i:2"/><rect class="cp-fbar" data-fbar="1-3" x="349.8" y="237" width="5" height="12" style="--i:3"/><rect class="cp-fbar" data-fbar="1-4" x="356.4" y="237" width="5" height="12" style="--i:4"/><rect class="cp-fbar" data-fbar="1-5" x="363.0" y="237" width="5" height="12" style="--i:5"/><rect class="cp-fbar" data-fbar="1-6" x="369.6" y="237" width="5" height="12" style="--i:6"/><rect class="cp-fbar" data-fbar="1-7" x="376.2" y="237" width="5" height="12" style="--i:7"/><rect class="cp-fbar" data-fbar="1-8" x="382.8" y="237" width="5" height="12" style="--i:8"/><rect class="cp-fbar" data-fbar="1-9" x="389.4" y="237" width="5" height="12" style="--i:9"/><rect class="cp-fbar" data-fbar="1-10" x="396.0" y="237" width="5" height="12" style="--i:10"/><rect class="cp-fbar" data-fbar="1-11" x="402.6" y="237" width="5" height="12" style="--i:11"/><rect class="cp-fbar" data-fbar="1-12" x="409.2" y="237" width="5" height="12" style="--i:12"/><rect class="cp-fbar" data-fbar="1-13" x="415.8" y="237" width="5" height="12" style="--i:13"/><rect class="cp-fbar" data-fbar="1-14" x="422.4" y="237" width="5" height="12" style="--i:14"/><rect class="cp-fbar" data-fbar="1-15" x="429.0" y="237" width="5" height="12" style="--i:15"/><rect class="cp-fbar" data-fbar="1-16" x="435.6" y="237" width="5" height="12" style="--i:16"/><rect class="cp-fbar" data-fbar="1-17" x="442.2" y="237" width="5" height="12" style="--i:17"/><rect class="cp-fbar" data-fbar="1-18" x="448.8" y="237" width="5" height="12" style="--i:18"/><rect class="cp-fbar" data-fbar="1-19" x="455.4" y="237" width="5" height="12" style="--i:19"/><rect class="cp-fbar" data-fbar="1-20" x="462.0" y="237" width="5" height="12" style="--i:20"/><rect class="cp-fbar" data-fbar="1-21" x="468.6" y="237" width="5" height="12" style="--i:21"/><rect class="cp-fbar" data-fbar="1-22" x="475.2" y="237" width="5" height="12" style="--i:22"/><text class="cp-k" x="272" y="266">Rain</text><rect class="cp-fbar" data-fbar="2-0" x="330.0" y="256" width="5" height="12" style="--i:0"/><rect class="cp-fbar" data-fbar="2-1" x="336.6" y="256" width="5" height="12" style="--i:1"/><rect class="cp-fbar" data-fbar="2-2" x="343.2" y="256" width="5" height="12" style="--i:2"/><rect class="cp-fbar" data-fbar="2-3" x="349.8" y="256" width="5" height="12" style="--i:3"/><rect class="cp-fbar" data-fbar="2-4" x="356.4" y="256" width="5" height="12" style="--i:4"/><rect class="cp-fbar" data-fbar="2-5" x="363.0" y="256" width="5" height="12" style="--i:5"/><rect class="cp-fbar" data-fbar="2-6" x="369.6" y="256" width="5" height="12" style="--i:6"/><rect class="cp-fbar" data-fbar="2-7" x="376.2" y="256" width="5" height="12" style="--i:7"/><rect class="cp-fbar" data-fbar="2-8" x="382.8" y="256" width="5" height="12" style="--i:8"/><rect class="cp-fbar" data-fbar="2-9" x="389.4" y="256" width="5" height="12" style="--i:9"/><rect class="cp-fbar" data-fbar="2-10" x="396.0" y="256" width="5" height="12" style="--i:10"/><rect class="cp-fbar" data-fbar="2-11" x="402.6" y="256" width="5" height="12" style="--i:11"/><rect class="cp-fbar" data-fbar="2-12" x="409.2" y="256" width="5" height="12" style="--i:12"/><rect class="cp-fbar" data-fbar="2-13" x="415.8" y="256" width="5" height="12" style="--i:13"/><rect class="cp-fbar" data-fbar="2-14" x="422.4" y="256" width="5" height="12" style="--i:14"/><rect class="cp-fbar" data-fbar="2-15" x="429.0" y="256" width="5" height="12" style="--i:15"/><rect class="cp-fbar" data-fbar="2-16" x="435.6" y="256" width="5" height="12" style="--i:16"/><rect class="cp-fbar" data-fbar="2-17" x="442.2" y="256" width="5" height="12" style="--i:17"/><rect class="cp-fbar" data-fbar="2-18" x="448.8" y="256" width="5" height="12" style="--i:18"/><rect class="cp-fbar" data-fbar="2-19" x="455.4" y="256" width="5" height="12" style="--i:19"/><rect class="cp-fbar" data-fbar="2-20" x="462.0" y="256" width="5" height="12" style="--i:20"/><rect class="cp-fbar" data-fbar="2-21" x="468.6" y="256" width="5" height="12" style="--i:21"/><rect class="cp-fbar" data-fbar="2-22" x="475.2" y="256" width="5" height="12" style="--i:22"/><text class="cp-k" x="272" y="285">Flood</text><rect class="cp-fbar" data-fbar="3-0" x="330.0" y="275" width="5" height="12" style="--i:0"/><rect class="cp-fbar" data-fbar="3-1" x="336.6" y="275" width="5" height="12" style="--i:1"/><rect class="cp-fbar" data-fbar="3-2" x="343.2" y="275" width="5" height="12" style="--i:2"/><rect class="cp-fbar" data-fbar="3-3" x="349.8" y="275" width="5" height="12" style="--i:3"/><rect class="cp-fbar" data-fbar="3-4" x="356.4" y="275" width="5" height="12" style="--i:4"/><rect class="cp-fbar" data-fbar="3-5" x="363.0" y="275" width="5" height="12" style="--i:5"/><rect class="cp-fbar" data-fbar="3-6" x="369.6" y="275" width="5" height="12" style="--i:6"/><rect class="cp-fbar" data-fbar="3-7" x="376.2" y="275" width="5" height="12" style="--i:7"/><rect class="cp-fbar" data-fbar="3-8" x="382.8" y="275" width="5" height="12" style="--i:8"/><rect class="cp-fbar" data-fbar="3-9" x="389.4" y="275" width="5" height="12" style="--i:9"/><rect class="cp-fbar" data-fbar="3-10" x="396.0" y="275" width="5" height="12" style="--i:10"/><rect class="cp-fbar" data-fbar="3-11" x="402.6" y="275" width="5" height="12" style="--i:11"/><rect class="cp-fbar" data-fbar="3-12" x="409.2" y="275" width="5" height="12" style="--i:12"/><rect class="cp-fbar" data-fbar="3-13" x="415.8" y="275" width="5" height="12" style="--i:13"/><rect class="cp-fbar" data-fbar="3-14" x="422.4" y="275" width="5" height="12" style="--i:14"/><rect class="cp-fbar" data-fbar="3-15" x="429.0" y="275" width="5" height="12" style="--i:15"/><rect class="cp-fbar" data-fbar="3-16" x="435.6" y="275" width="5" height="12" style="--i:16"/><rect class="cp-fbar" data-fbar="3-17" x="442.2" y="275" width="5" height="12" style="--i:17"/><rect class="cp-fbar" data-fbar="3-18" x="448.8" y="275" width="5" height="12" style="--i:18"/><rect class="cp-fbar" data-fbar="3-19" x="455.4" y="275" width="5" height="12" style="--i:19"/><rect class="cp-fbar" data-fbar="3-20" x="462.0" y="275" width="5" height="12" style="--i:20"/><rect class="cp-fbar" data-fbar="3-21" x="468.6" y="275" width="5" height="12" style="--i:21"/><rect class="cp-fbar" data-fbar="3-22" x="475.2" y="275" width="5" height="12" style="--i:22"/></g>
-      <g class="cp-pipe"><line class="cp-pipe-l" x1="26" x2="486" y1="350" y2="350"/><circle class="cp-pulse" data-pulse r="3" cx="26" cy="350"/><g class="cp-step" data-step="0"><circle cx="26" cy="350" r="5"/><text x="26" y="372" text-anchor="start" dx="-6">NASA POWER</text></g><g class="cp-step" data-step="1"><circle cx="141" cy="350" r="5"/><text x="141" y="372" text-anchor="middle" dx="0">Season features</text></g><g class="cp-step" data-step="2"><circle cx="256" cy="350" r="5"/><text x="256" y="372" text-anchor="middle" dx="0">Trend + XGBoost</text></g><g class="cp-step" data-step="3"><circle cx="371" cy="350" r="5"/><text x="371" y="372" text-anchor="middle" dx="0">Baselines</text></g><g class="cp-step" data-step="4"><circle cx="486" cy="350" r="5"/><text x="486" y="372" text-anchor="end" dx="6">Forecast 2029</text></g></g>
+      <g class="cp-pipe"><line class="cp-pipe-l" x1="26" x2="486" y1="350" y2="350"/><circle class="cp-pulse" data-pulse r="3" cx="26" cy="350"/><g class="cp-step" data-step="0"><circle cx="26" cy="350" r="5"/><text x="26" y="372" text-anchor="start" dx="-6">NASA POWER</text></g><g class="cp-step" data-step="1"><circle cx="141" cy="350" r="5"/><text x="141" y="372" text-anchor="middle" dx="0">Season features</text></g><g class="cp-step" data-step="2"><circle cx="256" cy="350" r="5"/><text x="256" y="372" text-anchor="middle" dx="0">Base + weather</text></g><g class="cp-step" data-step="3"><circle cx="371" cy="350" r="5"/><text x="371" y="372" text-anchor="middle" dx="0">Baselines</text></g><g class="cp-step" data-step="4"><circle cx="486" cy="350" r="5"/><text x="486" y="372" text-anchor="end" dx="6">Forecast 2029</text></g></g>
     </svg>
           </div>
           <div class="proj__body">
             <span class="proj__num mono">Machine learning · Yield modelling</span>
             <h3>CropPred</h3>
             <p class="proj__tagline">District rice yield estimates for all 64 districts of Bangladesh and all three seasons.</p>
-            <p class="proj__q"><span class="mono">Question</span>Does public weather data improve district yield estimates beyond a simple trend? So far, no.</p>
+            <p class="proj__q"><span class="mono">Question</span>Does public weather data improve district yield estimates beyond last season's official figure? On real yields, no.</p>
             <dl class="proj__metrics">
-              <div><dt class="mono">Real-yield test R²</dt><dd>85.9%</dd></div>
-              <div><dt class="mono">Test RMSE</dt><dd>0.31 <small>t/ha</small></dd></div>
-              <div><dt class="mono">Coverage</dt><dd>64 <small>districts</small></dd></div>
+              <div><dt class="mono">Test R², 2022–25</dt><dd>94.0%</dd></div>
+              <div><dt class="mono">Test RMSE</dt><dd>0.21 <small>t/ha</small></dd></div>
+              <div><dt class="mono">Real yields</dt><dd>2,861 <small>rows</small></dd></div>
             </dl>
-            <ul class="chips chips--quiet"><li>Python</li><li>XGBoost</li><li>Next.js</li><li>NASA POWER</li><li>pytest</li></ul>
+            <p class="proj__note">Official BBS yields for all 64 districts, 2010–2025. Written up as a journal manuscript (draft).</p>
+            <ul class="chips chips--quiet"><li>Python</li><li>XGBoost</li><li>Next.js</li><li>NASA POWER</li><li>BBS yearbooks</li><li>pytest</li></ul>
             <div class="proj__links">
               <button class="btn btn--more" type="button" data-sheet="d-crop">Method, results &amp; limits <span class="more__plus" aria-hidden="true">+</span></button>
               <a class="btn btn--solid" href="https://tahmidxp96.github.io/CropPred/" target="_blank" rel="noopener">Open the live site <span aria-hidden="true">↗</span></a>
@@ -748,12 +750,12 @@
           </div>
 
           <div class="sheet-src" id="d-crop" hidden data-seq="projects" data-kicker="CropPred" data-title="Inside the model">
-<dl class="rq"><div><dt class="mono">Question</dt><dd>Does seasonal weather from NASA POWER improve district rice yield estimates for Bangladesh beyond a per-district trend?</dd></div><div><dt class="mono">Method</dt><dd>Season features (growing degree days, Hargreaves PET, flood and drought indices) for Aus, Aman and Boro at each district centroid. A linear trend per district and season, XGBoost on the weather anomalies, and the weather weight chosen by rolling cross-validation.</dd></div><div><dt class="mono">Result</dt><dd>On real yields for 2013 and 2014 (16 districts, 450 rows) the model scores <strong>R² 85.9%</strong> and <strong>RMSE 0.31 t/ha</strong>. Weather does not beat the trend yet, so cross-validation keeps its weight at zero.</dd></div><div><dt class="mono">Limits</dt><dd>Yield labels for all 64 districts are simulated placeholders until BBS yearbook figures are digitised. The real-yield test covers 16 districts and two years.</dd></div><div><dt class="mono">Next</dt><dd>Digitise BBS district yields, repeat the test on all 64 districts, and see whether satellite vegetation indices add what weather alone does not.</dd></div></dl>
-<p class="sheet__lead">CropPred turns NASA POWER weather into seasonal features such as growing degree days, potential evapotranspiration and flood and drought indices, fits a trend for each district and season, and lets XGBoost model the weather anomalies on top. It publishes forecasts to 2029 as a static Next.js site, and a reproducibility check in CI fails the build if rerunning the pipeline changes the published data.</p>
+<dl class="rq"><div><dt class="mono">Question</dt><dd>Does seasonal weather from NASA POWER improve district rice yield estimates for Bangladesh beyond the best baseline that uses no weather?</dd></div><div><dt class="mono">Method</dt><dd>District Aus, Aman and Boro yields for 2010–2025 extracted from 13 editions of the BBS yearbook (2,861 district-season-years) and checked against overlapping editions and an independent compilation. Five no-weather baselines, from the district average to persistence with drift, and weather anomalies fitted by XGBoost or ridge regression. Every choice made by rolling cross-validation on 2010–2021, then scored on 2022–2025.</dd></div><div><dt class="mono">Result</dt><dd>A 3:1 blend of last season's yield plus the yearly rise and the district trend scores <strong>R² 94.0%</strong> and <strong>RMSE 0.211 t/ha</strong>. Weather adds no detectable skill: the best weather model changes RMSE by under 0.1%, and shuffling weather between districts does as well as the real thing (p = 0.19–0.68).</dd></div><div><dt class="mono">Limits</dt><dd>Monthly weather at district centroids cannot see floods or cyclones. Daily flood indicators, coastal wind and satellite NDVI did not help either, partly because flood losses show up in BBS harvested area rather than yield. The test covers four harvest years.</dd></div><div><dt class="mono">Next</dt><dd>Choose a journal and submit. After that, try information closer to the field, such as inundation maps or harvested area, for the seasons where persistence misses most.</dd></div></dl>
+<p class="sheet__lead">CropPred started as a weather-driven yield model. Once I rebuilt it on official BBS yearbook yields, the honest question became whether weather adds anything to last season's figure. My first answer was a small, consistent 1.6% gain. On a closer look, the weather model had only learned that yields rise each year, and once the baseline included that rise, the gain was gone. That finding is now the core of a journal manuscript. The live site still publishes forecasts to 2029, and a check in CI fails the build if rerunning the pipeline changes the published data.</p>
           <div class="viz" data-reveal>
             <div class="viz__head">
               <span class="mono viz__kicker">Inside the model</span>
-              <p class="viz__note">The yield labels for all 64 districts are simulated placeholders until real BBS yearbook figures are digitised; the weather is real. The only real-yield test so far is below.</p>
+              <p class="viz__note">Yields are official BBS yearbook figures for all 64 districts, 2010–2025, and the weather is NASA POWER. Results are from the held-out years 2022–2025.</p>
             </div>
             <div class="viz__grid viz__grid--crop">
               <figure class="viz__card">
@@ -770,31 +772,33 @@
                 <ol class="vz-pipe">
                   <li style="--i:0"><b>Monthly weather</b><span>NASA POWER: temperature, rain, humidity, radiation, soil wetness</span></li>
                   <li style="--i:1"><b>Season features</b><span>growing degree days, day–night range, Hargreaves PET, flood and drought indices</span></li>
-                  <li style="--i:2"><b>Trend + XGBoost</b><span>a straight line per district and season, plus XGBoost on weather anomalies</span></li>
-                  <li style="--i:3"><b>Weight by rolling CV</b><span>w chosen from 0, 0.25, 0.5, 0.75, 1</span></li>
+                  <li style="--i:2"><b>No-weather base</b><span>last season's yield plus the yearly rise, blended 3:1 with a district trend</span></li>
+                  <li style="--i:3"><b>Weather term, weight by CV</b><span>XGBoost or ridge on weather anomalies, w chosen from 0 to 1</span></li>
                   <li style="--i:4"><b>Forecast to 2029</b><span>median with a 10–90% band from held-out errors</span></li>
                 </ol>
               </figure>
               <figure class="viz__card">
-                <figcaption><b>Test on real yields</b><span>Trained 2005–2012, scored 2013–2014 · 16 districts · 450 rows</span></figcaption>
+                <figcaption><b>Test on real yields</b><span>Trained 2010–2021, scored 2022–2025 · 64 districts · 632 rows</span></figcaption>
                 <ul class="vz-bench">
-                  <li class="is-model"><span class="vz-bench__lab">CropPred model</span><span class="vz-bench__bar" style="--w:43.4%"><i></i></span><span class="vz-bench__val"><b>85.9%</b> R² · 0.309 t/ha</span></li>
-                  <li class=""><span class="vz-bench__lab">Trend only</span><span class="vz-bench__bar" style="--w:43.4%"><i></i></span><span class="vz-bench__val"><b>85.9%</b> R² · 0.309 t/ha</span></li>
-                  <li class=""><span class="vz-bench__lab">Last year's yield</span><span class="vz-bench__bar" style="--w:41.4%"><i></i></span><span class="vz-bench__val"><b>85.4%</b> R² · 0.313 t/ha</span></li>
-                  <li class=""><span class="vz-bench__lab">District-season average</span><span class="vz-bench__bar" style="--w:25.8%"><i></i></span><span class="vz-bench__val"><b>81.5%</b> R² · 0.354 t/ha</span></li>
+                  <li class="is-model"><span class="vz-bench__lab">Selected base (blend)</span><span class="vz-bench__bar" style="--w:84.9%"><i></i></span><span class="vz-bench__val"><b>94.0%</b> R² · 0.211 t/ha</span></li>
+                  <li class=""><span class="vz-bench__lab">Last year's yield + yearly rise</span><span class="vz-bench__bar" style="--w:84.3%"><i></i></span><span class="vz-bench__val"><b>93.7%</b> R² · 0.215 t/ha</span></li>
+                  <li class=""><span class="vz-bench__lab">Last year's yield</span><span class="vz-bench__bar" style="--w:82.4%"><i></i></span><span class="vz-bench__val"><b>92.9%</b> R² · 0.228 t/ha</span></li>
+                  <li class=""><span class="vz-bench__lab">Trend only</span><span class="vz-bench__bar" style="--w:69.3%"><i></i></span><span class="vz-bench__val"><b>87.7%</b> R² · 0.301 t/ha</span></li>
+                  <li class=""><span class="vz-bench__lab">District-season average</span><span class="vz-bench__bar" style="--w:19.0%"><i></i></span><span class="vz-bench__val"><b>67.6%</b> R² · 0.489 t/ha</span></li>
                 </ul>
-                <div class="vz-bench__axis mono"><span>75%</span><span>R² (higher is better)</span><span>100%</span></div>
+                <div class="vz-bench__axis mono"><span>60%</span><span>R² (higher is better)</span><span>100%</span></div>
               </figure>
               <figure class="viz__card">
-                <figcaption><b>Does weather help yet?</b><span>Cross-validated RMSE (t/ha) for each weather weight, 2009–2012</span></figcaption>
-                <svg class="vz-wcurve" viewBox="0 0 360 182" role="img" aria-label="Cross-validated RMSE rises from 0.311 to 0.322 tonnes per hectare as the weather weight goes from 0 to 1, so the model keeps a weight of 0.">
-                  <line class="vz-axis" x1="46" y1="138" x2="346" y2="138"/>
-                  <text class="vz-tick" x="38" y="124.9" text-anchor="end">0.312</text><text class="vz-tick" x="38" y="82.0" text-anchor="end">0.317</text><text class="vz-tick" x="38" y="39.1" text-anchor="end">0.322</text><text class="vz-tick" x="46.0" y="158" text-anchor="middle">0</text><text class="vz-tick" x="121.0" y="158" text-anchor="middle">0.25</text><text class="vz-tick" x="196.0" y="158" text-anchor="middle">0.5</text><text class="vz-tick" x="271.0" y="158" text-anchor="middle">0.75</text><text class="vz-tick" x="346.0" y="158" text-anchor="middle">1</text>
-                  <text class="vz-tick" x="196.0" y="180" text-anchor="middle">weather weight w</text>
-                  <polyline class="vz-line" points="46.0,127.7 121.0,118.3 196.0,99.4 271.0,70.3 346.0,32.6"/>
-                  <circle cx="46.0" cy="127.7" r="5" class="vz-best"/><circle cx="121.0" cy="118.3" r="3.5" class=""/><circle cx="196.0" cy="99.4" r="3.5" class=""/><circle cx="271.0" cy="70.3" r="3.5" class=""/><circle cx="346.0" cy="32.6" r="3.5" class=""/>
-                </svg>
-                <p class="vz-range__note">Not yet. Error rises as weather gets more weight, so cross-validation keeps w = 0 and the trend does the work. Within one season, test R² is 30–35%.</p>
+                <figcaption><b>Does weather help?</b><span>Test RMSE (t/ha), 2022–2025, with each weather term added to the selected base at full weight</span></figcaption>
+                <ul class="vz-bench">
+                  <li class="is-model"><span class="vz-bench__lab">Base, no weather</span><span class="vz-bench__bar" style="--w:56.0%"><i></i></span><span class="vz-bench__val"><b>0.2112</b> t/ha</span></li>
+                  <li class=""><span class="vz-bench__lab">+ ridge, with lags</span><span class="vz-bench__bar" style="--w:56.0%"><i></i></span><span class="vz-bench__val"><b>0.2112</b> t/ha</span></li>
+                  <li class=""><span class="vz-bench__lab">+ ridge</span><span class="vz-bench__bar" style="--w:69.0%"><i></i></span><span class="vz-bench__val"><b>0.2138</b> t/ha</span></li>
+                  <li class=""><span class="vz-bench__lab">+ XGBoost</span><span class="vz-bench__bar" style="--w:72.0%"><i></i></span><span class="vz-bench__val"><b>0.2144</b> t/ha</span></li>
+                  <li class=""><span class="vz-bench__lab">+ XGBoost, with lags</span><span class="vz-bench__bar" style="--w:85.5%"><i></i></span><span class="vz-bench__val"><b>0.2171</b> t/ha</span></li>
+                </ul>
+                <div class="vz-bench__axis mono"><span>0.200</span><span>RMSE (lower is better)</span><span>0.220</span></div>
+                <p class="vz-range__note">No. Every weather term leaves the error the same or higher, and flood, cyclone and NDVI indicators did no better (0.2113 to 0.2150).</p>
               </figure>
             </div>
           </div>
@@ -844,7 +848,7 @@
 </ol>
 </div>
         </article>
-        <p class="bridge" data-reveal><span class="bridge__text">Along the way, the work went into a poster, a report and two co-authored papers.</span> <a href="#research">Publications <span aria-hidden="true">↓</span></a></p>
+        <p class="bridge" data-reveal><span class="bridge__text">Along the way, the work went into a poster, a report, two co-authored papers and two manuscripts of my own.</span> <a href="#research">Publications <span aria-hidden="true">↓</span></a></p>
       </div>
     </section>
 
@@ -854,10 +858,26 @@
         <header class="section__head">
           <span class="section__label mono">Publications</span>
         </header>
-        <h2 class="display display--sm" data-split>Papers, a poster and <em>my thesis.</em></h2>
-        <p class="pubs__note" data-reveal>Full citations as published, with my name in bold. Also on <a href="https://www.researchgate.net/profile/Tahmid-Hassan-Khan-2" target="_blank" rel="noopener">ResearchGate ↗</a></p>
+        <h2 class="display display--sm" data-split>Papers, drafts, a poster and <em>my thesis.</em></h2>
+        <p class="pubs__note" data-reveal>Full citations as published, with my name in bold. Two manuscripts are in preparation. Also on <a href="https://www.researchgate.net/profile/Tahmid-Hassan-Khan-2" target="_blank" rel="noopener">ResearchGate ↗</a></p>
 
         <ul class="pubs">
+          <li>
+            <a class="pub" href="#awd">
+              <span class="pub__year mono">Draft</span>
+              <span class="pub__title">Design rules for automated alternate wetting and drying in Boro rice: a four-sensor ultrasonic controller tested by prototype calibration and simulation</span>
+              <span class="pub__venue"><span class="pub__tag mono">Journal manuscript · First author · In preparation</span><span class="pub__cite"><b>Khan, M. T. H.</b> (in preparation). <i>Design rules for automated alternate wetting and drying in Boro rice: A four-sensor ultrasonic controller tested by prototype calibration and simulation.</i></span></span>
+              <span class="pub__arrow" aria-hidden="true">↓</span>
+            </a>
+          </li>
+          <li>
+            <a class="pub" href="#croppred">
+              <span class="pub__year mono">Draft</span>
+              <span class="pub__title">Does gridded weather add skill beyond persistence? An out-of-sample test on official district rice yields in Bangladesh</span>
+              <span class="pub__venue"><span class="pub__tag mono">Journal manuscript · First author · In preparation</span><span class="pub__cite"><b>Khan, M. T. H.</b> (in preparation). <i>Does gridded weather add skill beyond persistence? An out-of-sample test on official district rice yields in Bangladesh.</i></span></span>
+              <span class="pub__arrow" aria-hidden="true">↓</span>
+            </a>
+          </li>
           <li>
             <a class="pub" href="https://www.researchgate.net/publication/389261751_Automated_Irrigation_for_Rice_Fields_A_Sustainable_Solution_for_Efficient_Water_Management_System_Design_Acknowledgement" target="_blank" rel="noopener">
               <span class="pub__year mono">2025</span>
