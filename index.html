@@ -206,7 +206,7 @@
           <li class="rq-card">
             <span class="mono rq-card__k">Prediction</span>
             <h3>District yields from public data</h3>
-            <p>CropPred tests whether NASA POWER weather improves district rice yield estimates beyond last season's official figure. On 16 years of real yields it does not. An early 1.6% gain turned out to be the model learning the yearly rise in yields.</p>
+            <p>CropPred tests whether NASA POWER weather improves district rice yield estimates beyond last season's official figure. On 16 years of real yields it does not. An early 1.6% gain turned out to be the model learning the yearly rise in yields. It now also forecasts district production, where planted area matters far more than weather.</p>
             <a href="#croppred">CropPred results ↓</a>
           </li>
         </ol>
@@ -248,7 +248,7 @@
           </li>
           <li class="skillmap__row">
             <div class="skillmap__k"><h3>Data analysis and ML</h3><span class="mono">Python · XGBoost · cross-validation · baselines</span></div>
-            <p>Built a district rice-yield panel from 13 BBS yearbooks, tested weather models against five no-weather baselines, and showed that an apparent weather gain was really trend drift.</p>
+            <p>Built a district rice-yield panel from 13 BBS yearbooks, tested weather and market factors out of sample against no-weather baselines, showed that an apparent weather gain was really trend drift, and extended it to production forecasts.</p>
             <div class="skillmap__ev"><button type="button" class="ev" data-sheet="d-crop">Method & results <span aria-hidden="true">+</span></button></div>
           </li>
           <li class="skillmap__row">
@@ -733,14 +733,14 @@
           <div class="proj__body">
             <span class="proj__num mono">Machine learning · Yield modelling</span>
             <h3>CropPred</h3>
-            <p class="proj__tagline">District rice yield estimates for all 64 districts of Bangladesh and all three seasons.</p>
+            <p class="proj__tagline">District rice yield and production estimates for all 64 districts of Bangladesh and all three seasons.</p>
             <p class="proj__q"><span class="mono">Question</span>Does public weather data improve district yield estimates beyond last season's official figure? On real yields, no.</p>
             <dl class="proj__metrics">
-              <div><dt class="mono">Test R², 2022–25</dt><dd>94.0%</dd></div>
-              <div><dt class="mono">Test RMSE</dt><dd>0.21 <small>t/ha</small></dd></div>
+              <div><dt class="mono">Yield R², 2022–25</dt><dd>93.6%</dd></div>
+              <div><dt class="mono">Production missed</dt><dd>5.3%</dd></div>
               <div><dt class="mono">Real yields</dt><dd>2,861 <small>rows</small></dd></div>
             </dl>
-            <p class="proj__note">Official BBS yields for all 64 districts, 2010–2025. Written up as a journal manuscript (draft).</p>
+            <p class="proj__note">Held-out test on official BBS figures for all 64 districts. The weather finding is written up as a journal manuscript (draft).</p>
             <ul class="chips chips--quiet"><li>Python</li><li>XGBoost</li><li>Next.js</li><li>NASA POWER</li><li>BBS yearbooks</li><li>pytest</li></ul>
             <div class="proj__links">
               <button class="btn btn--more" type="button" data-sheet="d-crop">Method, results &amp; limits <span class="more__plus" aria-hidden="true">+</span></button>
@@ -750,8 +750,8 @@
           </div>
 
           <div class="sheet-src" id="d-crop" hidden data-seq="projects" data-kicker="CropPred" data-title="Inside the model">
-<dl class="rq"><div><dt class="mono">Question</dt><dd>Does seasonal weather from NASA POWER improve district rice yield estimates for Bangladesh beyond the best baseline that uses no weather?</dd></div><div><dt class="mono">Method</dt><dd>District Aus, Aman and Boro yields for 2010–2025 extracted from 13 editions of the BBS yearbook (2,861 district-season-years) and checked against overlapping editions and an independent compilation. Five no-weather baselines, from the district average to persistence with drift, and weather anomalies fitted by XGBoost or ridge regression. Every choice made by rolling cross-validation on 2010–2021, then scored on 2022–2025.</dd></div><div><dt class="mono">Result</dt><dd>A 3:1 blend of last season's yield plus the yearly rise and the district trend scores <strong>R² 94.0%</strong> and <strong>RMSE 0.211 t/ha</strong>. Weather adds no detectable skill: the best weather model changes RMSE by under 0.1%, and shuffling weather between districts does as well as the real thing (p = 0.19–0.68).</dd></div><div><dt class="mono">Limits</dt><dd>Monthly weather at district centroids cannot see floods or cyclones. Daily flood indicators, coastal wind and satellite NDVI did not help either, partly because flood losses show up in BBS harvested area rather than yield. The test covers four harvest years.</dd></div><div><dt class="mono">Next</dt><dd>Choose a journal and submit. After that, try information closer to the field, such as inundation maps or harvested area, for the seasons where persistence misses most.</dd></div></dl>
-<p class="sheet__lead">CropPred started as a weather-driven yield model. Once I rebuilt it on official BBS yearbook yields, the honest question became whether weather adds anything to last season's figure. My first answer was a small, consistent 1.6% gain. On a closer look, the weather model had only learned that yields rise each year, and once the baseline included that rise, the gain was gone. That finding is now the core of a journal manuscript. The live site still publishes forecasts to 2029, and a check in CI fails the build if rerunning the pipeline changes the published data.</p>
+<dl class="rq"><div><dt class="mono">Question</dt><dd>Does seasonal weather from NASA POWER improve district rice yield estimates for Bangladesh beyond the best baseline that uses no weather?</dd></div><div><dt class="mono">Method</dt><dd>District Aus, Aman and Boro yields for 2010–2025 extracted from 13 editions of the BBS yearbook (2,861 district-season-years) and checked against overlapping editions and an independent compilation. Five no-weather baselines, from the district average to persistence with drift, and weather anomalies fitted by XGBoost or ridge regression. Every choice made by rolling cross-validation on 2010–2021, then scored on 2022–2025. Production is forecast as last year's area times forecast yield, and prices, COVID, variety mix and competing crops were each tested before planting-time use.</dd></div><div><dt class="mono">Result</dt><dd>A 3:1 blend of last season's yield plus the yearly rise and the district trend scores <strong>R² 94.0%</strong> and <strong>RMSE 0.211 t/ha</strong>. Weather adds no detectable skill: the best weather model changes RMSE by under 0.1%, and shuffling weather between districts does as well as the real thing (p = 0.19–0.68). The live model now uses a smoothed yield level that treats each new figure as partly noise (<strong>R² 93.6%</strong>, weather weight 0), and misses <strong>5.3% of production</strong>, against 5.5% for last year's production. None of the other factors cut the error by even 1%, so none is used.</dd></div><div><dt class="mono">Limits</dt><dd>Monthly weather at district centroids cannot see floods or cyclones. Daily flood indicators, coastal wind and satellite NDVI did not help either, partly because flood losses show up in BBS harvested area rather than yield. The test covers four harvest years.</dd></div><div><dt class="mono">Next</dt><dd>Choose a journal and submit. About 85% of the year-to-year change in district production is planted area, so area is the part to improve. After that, try information closer to the field, such as inundation maps or harvested area, for the seasons where persistence misses most.</dd></div></dl>
+<p class="sheet__lead">CropPred started as a weather-driven yield model. Once I rebuilt it on official BBS yearbook yields, the honest question became whether weather adds anything to last season's figure. My first answer was a small, consistent 1.6% gain. On a closer look, the weather model had only learned that yields rise each year, and once the baseline included that rise, the gain was gone. That finding is now the core of a journal manuscript. Since then the live site has added production forecasts and an out-of-sample test of every other likely driver. It publishes forecasts to 2029, and a check in CI fails the build if rerunning the pipeline changes the published data.</p>
           <div class="viz" data-reveal>
             <div class="viz__head">
               <span class="mono viz__kicker">Inside the model</span>
@@ -772,16 +772,17 @@
                 <ol class="vz-pipe">
                   <li style="--i:0"><b>Monthly weather</b><span>NASA POWER: temperature, rain, humidity, radiation, soil wetness</span></li>
                   <li style="--i:1"><b>Season features</b><span>growing degree days, day–night range, Hargreaves PET, flood and drought indices</span></li>
-                  <li style="--i:2"><b>No-weather base</b><span>last season's yield plus the yearly rise, blended 3:1 with a district trend</span></li>
+                  <li style="--i:2"><b>No-weather base</b><span>a smoothed yield level with the yearly rise, chosen by CV from nine candidates</span></li>
                   <li style="--i:3"><b>Weather term, weight by CV</b><span>XGBoost or ridge on weather anomalies, w chosen from 0 to 1</span></li>
-                  <li style="--i:4"><b>Forecast to 2029</b><span>median with a 10–90% band from held-out errors</span></li>
+                  <li style="--i:4"><b>Yield × area to 2029</b><span>production from last year's area, with a 10–90% band from held-out errors</span></li>
                 </ol>
               </figure>
               <figure class="viz__card">
                 <figcaption><b>Test on real yields</b><span>Trained 2010–2021, scored 2022–2025 · 64 districts · 632 rows</span></figcaption>
                 <ul class="vz-bench">
-                  <li class="is-model"><span class="vz-bench__lab">Selected base (blend)</span><span class="vz-bench__bar" style="--w:84.9%"><i></i></span><span class="vz-bench__val"><b>94.0%</b> R² · 0.211 t/ha</span></li>
+                  <li class=""><span class="vz-bench__lab">Manuscript base (blend)</span><span class="vz-bench__bar" style="--w:84.9%"><i></i></span><span class="vz-bench__val"><b>94.0%</b> R² · 0.211 t/ha</span></li>
                   <li class=""><span class="vz-bench__lab">Last year's yield + yearly rise</span><span class="vz-bench__bar" style="--w:84.3%"><i></i></span><span class="vz-bench__val"><b>93.7%</b> R² · 0.215 t/ha</span></li>
+                  <li class="is-model"><span class="vz-bench__lab">Live model (smoothed level)</span><span class="vz-bench__bar" style="--w:84.1%"><i></i></span><span class="vz-bench__val"><b>93.6%</b> R² · 0.217 t/ha</span></li>
                   <li class=""><span class="vz-bench__lab">Last year's yield</span><span class="vz-bench__bar" style="--w:82.4%"><i></i></span><span class="vz-bench__val"><b>92.9%</b> R² · 0.228 t/ha</span></li>
                   <li class=""><span class="vz-bench__lab">Trend only</span><span class="vz-bench__bar" style="--w:69.3%"><i></i></span><span class="vz-bench__val"><b>87.7%</b> R² · 0.301 t/ha</span></li>
                   <li class=""><span class="vz-bench__lab">District-season average</span><span class="vz-bench__bar" style="--w:19.0%"><i></i></span><span class="vz-bench__val"><b>67.6%</b> R² · 0.489 t/ha</span></li>
@@ -799,6 +800,16 @@
                 </ul>
                 <div class="vz-bench__axis mono"><span>0.200</span><span>RMSE (lower is better)</span><span>0.220</span></div>
                 <p class="vz-range__note">No. Every weather term leaves the error the same or higher, and flood, cyclone and NDVI indicators did no better (0.2113 to 0.2150).</p>
+              </figure>
+              <figure class="viz__card viz__card--wide">
+                <figcaption><b>From yield to production</b><span>Share of total district production missed, 2022–2025 (WAPE, lower is better)</span></figcaption>
+                <ul class="vz-bench">
+                  <li class="is-model"><span class="vz-bench__lab">Last year's area × CropPred yield</span><span class="vz-bench__bar" style="--w:66.0%"><i></i></span><span class="vz-bench__val"><b>5.28%</b> · Aus 12.8%, Aman 6.2%, Boro 4.0%</span></li>
+                  <li class=""><span class="vz-bench__lab">Last year's production</span><span class="vz-bench__bar" style="--w:68.3%"><i></i></span><span class="vz-bench__val"><b>5.46%</b></span></li>
+                  <li class=""><span class="vz-bench__lab">3-year median area × CropPred yield</span><span class="vz-bench__bar" style="--w:74.8%"><i></i></span><span class="vz-bench__val"><b>5.98%</b></span></li>
+                </ul>
+                <div class="vz-bench__axis mono"><span>0%</span><span>Production missed</span><span>8%</span></div>
+                <p class="vz-range__note">Most of the change in production is planted area, not yield. Last harvest's paddy and competing-crop prices, the 2020 COVID season, HYV and hybrid share, and wheat, maize, potato, tobacco and mustard area were each tested before planting. None cut the cross-validated error by 1%, so last year's area stays. National season totals land within ±7%, Boro within ±2.3%.</p>
               </figure>
             </div>
           </div>

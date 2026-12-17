@@ -11,7 +11,7 @@ The site covers my research on sensor-based irrigation control, low-cost field s
 - **Research:** where my work is heading, toward irrigation controllers that learn their decisions on the device.
 - **Skills:** the tools and methods I use in the field and in the lab.
 - **Featured work:** my undergraduate thesis, an ultrasonic, sensor-driven irrigation controller, shown as a diagram that steps through how the system works as you scroll.
-- **Projects:** an alternate wetting and drying (AWD) field simulation that plays out a Boro rice season, and CropPred, a district-level yield forecasting dashboard.
+- **Projects:** an alternate wetting and drying (AWD) field simulation that plays out a Boro rice season, and CropPred, a district-level rice yield and production forecasting dashboard.
 - **Publications:** papers and a poster.
 - **Experience:** jobs and roles, with tenure figures that stay current on their own.
 - **Background:** awards, toolkit and volunteering.
