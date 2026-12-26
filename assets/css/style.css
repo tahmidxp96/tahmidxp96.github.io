@@ -1507,3 +1507,67 @@ button.btn { font: inherit; font-size: 0.90625rem; cursor: pointer; }
 }
 /* Large text sizes: long headline words wrap instead of widening the page */
 .win__big, .win__t { overflow-wrap: anywhere; }
+
+/* ---------- Hobby projects: three equal cards ---------- */
+.hobby { padding-top: clamp(72px, 9vw, 128px); }
+.hobby__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 3vw, 44px); }
+.hob { display: flex; flex-direction: column; min-width: 0; }
+.hob .proj__visual { margin-bottom: 22px; }
+.hob .proj__visual svg { width: 100%; height: 100%; }
+.hob:hover .proj__visual { border-color: rgba(var(--shoot-rgb), .3); }
+.hob:hover .glyph { color: var(--shoot); }
+.hob .glyph { font-size: clamp(3.5rem, 6vw, 5.5rem); }
+.hob h3 { margin: 10px 0 12px; font-family: var(--serif); font-weight: 400; font-size: clamp(1.875rem, 2.5vw, 2.375rem); line-height: 1.05; letter-spacing: -.02em; }
+.hob h3 .proj__bn { font-size: .6em; }
+.hob__tag { margin: 0 0 10px; line-height: 1.45; color: var(--paper); }
+.hob__note { margin: 0; font-size: 0.875rem; color: var(--paper-dim); }
+.hob .chips { margin: 18px 0 24px; }
+.hob .proj__links { margin-top: auto; }
+.hob .btn { padding: 11px 17px; }
+.hob__credit { font-size: 0.875rem; color: var(--paper-dim); max-width: 66ch; }
+.hob__credit a { color: var(--paper); border-bottom: 1px solid var(--shoot); }
+@media (max-width: 1000px) {
+  .hobby__grid { grid-template-columns: minmax(0, 1fr); gap: 64px; }
+}
+@media (min-width: 640px) and (max-width: 1000px) {
+  .hob { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); column-gap: 32px; align-content: center; }
+  .hob .proj__visual { grid-row: 1 / span 6; align-self: center; margin: 0; aspect-ratio: 5 / 4; }
+  .hob > :not(.proj__visual) { grid-column: 2; }
+}
+
+.sheet__body > .svf { margin-top: 28px; }
+
+/* keyboard */
+.kb-case { fill: var(--ink-3); stroke: rgba(var(--paper-rgb), .22); }
+.kb-keys rect { fill: rgba(var(--paper-rgb), .09); }
+.kb-lit { fill: var(--c); opacity: .12; animation: kb-wave 4.8s ease-in-out infinite; animation-delay: calc(var(--i) * .16s - 4.8s); }
+@keyframes kb-wave { 0%, 60%, 100% { opacity: .12; } 25% { opacity: .95; } }
+.kb-knob { fill: var(--ink-2); stroke: rgba(var(--paper-rgb), .5); stroke-width: 1.5; }
+.kb-knob-l { stroke: var(--shoot); stroke-width: 2; stroke-linecap: round; }
+.kb-screen { fill: #070B08; stroke: rgba(var(--paper-rgb), .35); }
+.kb-face { fill: var(--shoot); transform-box: fill-box; transform-origin: center; animation: kb-blink 3.6s linear infinite; }
+.kb-smile { fill: none; stroke: var(--shoot); stroke-width: 1.8; stroke-linecap: round; }
+@keyframes kb-blink { 0%, 92%, 100% { transform: none; } 96% { transform: scaleY(.1); } }
+
+/* Mac and TV: both screens run the same scene */
+.tb-shell { fill: #070B08; stroke: rgba(var(--paper-rgb), .32); stroke-width: 1.5; }
+.tb-base { fill: rgba(var(--paper-rgb), .28); }
+.tb-stand { stroke: rgba(var(--paper-rgb), .32); stroke-width: 4; stroke-linecap: round; }
+.tb-bg { fill: #35503F; }
+.tb-hill { fill: #263B2D; }
+.tb-hill2 { fill: #1A2A20; }
+.tb-paper { fill: var(--paper); }
+.tb-dot { fill: var(--amber); }
+.tb-txt { fill: none; stroke: rgba(var(--ink-rgb), .45); stroke-width: 2; stroke-linecap: round; }
+.tb-cur { fill: var(--shoot); stroke: var(--ink); stroke-width: .6; transform: translate(60px, 19px); }
+.tb-win { animation: tb-drag 7s var(--ease-in-out) infinite; }
+.tb-cur { animation: tb-cur 7s var(--ease-in-out) infinite; }
+@keyframes tb-drag { 0%, 15% { transform: none; } 45%, 65% { transform: translate(60px, 16px); } 95%, 100% { transform: none; } }
+@keyframes tb-cur { 0%, 15% { transform: translate(60px, 19px); } 45%, 65% { transform: translate(120px, 35px); } 95%, 100% { transform: translate(60px, 19px); } }
+.tb-waves path { fill: none; stroke: var(--shoot); stroke-width: 3; stroke-linecap: round; opacity: .25; animation: tb-wave 2s linear infinite; animation-delay: calc(var(--i) * .25s); }
+@keyframes tb-wave { 0%, 70%, 100% { opacity: .2; } 25% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .kb-lit, .kb-face, .tb-win, .tb-cur, .tb-waves path { animation: none; }
+  .kb-lit { opacity: .6; }
+  .tb-waves path { opacity: .8; }
+}
