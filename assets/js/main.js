@@ -14,14 +14,26 @@
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
 
-  /* Always open at the top: on refresh, on revisit and when iOS restores the page from its cache */
+  /* Open at the top on refresh, on revisit and when iOS restores the page from its cache.
+     A link that names a section, such as /#contact, opens at that section instead. */
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   const toTop = () => {
     if (location.hash) history.replaceState(null, "", location.pathname + location.search);
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   };
-  toTop();
-  window.addEventListener("load", toTop);
+  const navEntry = performance.getEntriesByType ? performance.getEntriesByType("navigation")[0] : null;
+  const linked = navEntry && navEntry.type === "reload" ? null : document.getElementById(location.hash.slice(1));
+  if (linked) {
+    const toLinked = () => linked.scrollIntoView({ behavior: "instant" });
+    let moved = false;
+    ["wheel", "touchstart", "keydown", "pointerdown"].forEach((t) => window.addEventListener(t, () => { moved = true; }, { once: true, passive: true }));
+    toLinked();
+    // fonts and images can shift the page while it loads, so settle once more unless the visitor has moved
+    window.addEventListener("load", () => { if (!moved) toLinked(); });
+  } else {
+    toTop();
+    window.addEventListener("load", toTop);
+  }
   window.addEventListener("pageshow", (e) => { if (e.persisted) toTop(); });
 
   root.classList.remove("no-js");
@@ -615,7 +627,7 @@
       '<div class="sheet__panel" role="dialog" aria-modal="true" aria-labelledby="sheet-title" tabindex="-1">' +
       '<header class="sheet__head"><div><span class="sheet__kicker mono"></span><h2 class="sheet__title" id="sheet-title"></h2></div>' +
       '<button class="sheet__close" type="button" aria-label="Close details" data-close>\u00d7</button></header>' +
-      '<div class="sheet__body"></div>' +
+      '<div class="sheet__body" tabindex="0" role="region" aria-labelledby="sheet-title"></div>' +
       '<nav class="sheet__seq" aria-label="More projects" hidden><button type="button" class="sheet__step" data-step-to="-1"><span aria-hidden="true">←</span> <b></b></button><button type="button" class="sheet__step sheet__step--next" data-step-to="1"><b></b> <span aria-hidden="true">→</span></button></nav></div>';
     body.appendChild(sheet);
     const panel = $(".sheet__panel", sheet);

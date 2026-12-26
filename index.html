@@ -11,12 +11,38 @@
   <meta property="og:description" content="Field sensing, irrigation control and learned decision-making for farms.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://tahmidxp96.github.io/">
+  <meta property="og:site_name" content="Tahmid Hassan Khan">
+  <meta property="og:image" content="https://tahmidxp96.github.io/assets/og-image.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Tahmid Hassan Khan, agricultural engineer, over a rice field at dusk">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://tahmidxp96.github.io/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Md. Tahmid Hassan Khan",
+    "alternateName": "Tahmid Hassan Khan",
+    "url": "https://tahmidxp96.github.io/",
+    "image": "https://tahmidxp96.github.io/assets/og-image.jpg",
+    "jobTitle": "Agricultural Engineer",
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "Bangladesh Agricultural University" },
+    "knowsAbout": ["Irrigation control", "Low-cost field sensing", "Crop yield modelling", "Precision agriculture"],
+    "sameAs": [
+      "https://www.linkedin.com/in/tahmidxp96/",
+      "https://github.com/tahmidxp96",
+      "https://www.researchgate.net/profile/Tahmid-Hassan-Khan-2"
+    ]
+  }
+  </script>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@500&display=swap&text=%20%E0%A6%85%E0%A6%86%E0%A6%87%E0%A6%89%E0%A6%8F%E0%A6%95%E0%A6%96%E0%A6%97%E0%A6%98%E0%A6%9A%E0%A6%9B%E0%A6%9C%E0%A6%9D%E0%A6%9E%E0%A6%9F%E0%A6%A0%E0%A6%A1%E0%A6%A2%E0%A6%A4%E0%A6%A5%E0%A6%A6%E0%A6%A7%E0%A6%A8%E0%A6%AA%E0%A6%AB%E0%A6%AC%E0%A6%AD%E0%A6%AE%E0%A6%AF%E0%A6%B0%E0%A6%B2%E0%A6%B6%E0%A6%B7%E0%A6%B8%E0%A6%B9%E0%A6%BE%E0%A6%BF%E0%A7%8D" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=202612040100">
+  <link rel="stylesheet" href="assets/css/style.css?v=202612260500">
 </head>
 <body>
   <div class="grain" aria-hidden="true"></div>
@@ -26,8 +52,8 @@
 
   <!-- Header -->
   <header class="nav" data-nav>
-    <a href="#top" class="nav__brand" aria-label="Back to top">
-      <span class="nav__mark">T<em>h</em></span>
+    <a href="#top" class="nav__brand" aria-label="Tahmid Hassan Khan, back to top">
+      <span class="nav__mark" aria-hidden="true">T<em>h</em></span>
       <span class="nav__brand-text">Tahmid Hassan Khan</span>
     </a>
     <nav class="nav__links" aria-label="Primary">
@@ -137,7 +163,7 @@
     <section class="section about" id="about">
       <div class="container">
         <header class="section__head">
-          <span class="section__label mono">Research</span>
+          <h2 class="section__label mono">Research</h2>
         </header>
         <p class="about__statement" data-split>
           Fields change every day. Can cheap sensors and a controller that <em>learns as it goes</em> decide what a crop needs?
@@ -200,7 +226,7 @@
           <li class="rq-card">
             <span class="mono rq-card__k">Sensing</span>
             <h3>Cheap sensors you can trust in mud</h3>
-            <p>Low-cost sensors drift, and in a wet field they flood and fail. In my thesis, four ultrasonic sensors read the water level to within 0.04 cm on average of a meter scale. In simulation, four tubes kept a sensor giving false echoes from fooling the pump. One or two tubes did not.</p>
+            <p>Low-cost sensors drift, and in a wet field they flood and fail. In my thesis, four ultrasonic sensors read the water level with an average bias of 0.04 cm against a meter scale. In simulation, four tubes kept a sensor giving false echoes from fooling the pump. One or two tubes did not.</p>
             <a href="#awd">Consensus filter ↓</a>
           </li>
           <li class="rq-card">
@@ -219,7 +245,7 @@
     <section class="section skills" id="skills">
       <div class="container">
         <header class="section__head">
-          <span class="section__label mono">Skills</span>
+          <h2 class="section__label mono">Skills</h2>
         </header>
         <div class="skillmap" data-reveal>
           <div class="skillmap__head">
@@ -643,7 +669,7 @@
             <div class="viz__grid viz__grid--awd">
               <figure class="viz__card viz__card--wide">
                 <figcaption><b>One season, six rules</b><span>Water level in the field tube (cm) across 157 days after transplanting. Shaded bands are the refill targets; dashed lines are the pump triggers.</span></figcaption>
-                <span class="vz-swipe mono" aria-hidden="true">Swipe to see the whole season →</span><div class="vz-scroll"><svg class="vz-season" viewBox="0 0 760 252" role="img" aria-label="Controller rules across the 157-day Boro season: shallow flood during establishment (days 0 to 14), Safe AWD with a minus 15 centimetre trigger during tillering (15 to 65), mild AWD at minus 10 centimetres at panicle initiation (66 to 90), continuous 5 centimetre flood at flowering (91 to 105), Safe AWD minus 15 again in grain filling (106 to 140), and drainage before harvest (141 to 157).">
+                <span class="vz-swipe mono" aria-hidden="true">Swipe to see the whole season →</span><div class="vz-scroll" tabindex="0" role="region" aria-label="Season chart, scrolls sideways"><svg class="vz-season" viewBox="0 0 760 252" role="img" aria-label="Controller rules across the 157-day Boro season: shallow flood during establishment (days 0 to 14), Safe AWD with a minus 15 centimetre trigger during tillering (15 to 65), mild AWD at minus 10 centimetres at panicle initiation (66 to 90), continuous 5 centimetre flood at flowering (91 to 105), Safe AWD minus 15 again in grain filling (106 to 140), and drainage before harvest (141 to 157).">
                   <line class="vz-axis" x1="52" y1="80.0" x2="742" y2="80.0"/>
                   <text class="vz-tick" x="44" y="28.0" text-anchor="end">+10</text>
                   <text class="vz-tick" x="44" y="84.0" text-anchor="end">0</text>
@@ -1014,7 +1040,7 @@
     <section class="section research awards" id="awards">
       <div class="container">
         <header class="section__head">
-          <span class="section__label mono">Awards</span>
+          <h2 class="section__label mono">Awards</h2>
         </header>
         <article class="award" data-reveal>
           <div class="award__top">
@@ -1191,7 +1217,7 @@
     <section class="section toolkit" id="toolkit">
       <div class="container">
         <header class="section__head">
-          <span class="section__label mono">Education</span>
+          <h2 class="section__label mono">Education</h2>
         </header>
 
         <div class="toolkit__grid">
@@ -1259,7 +1285,7 @@
     <section class="section volunteering" id="volunteering">
       <div class="container">
         <header class="section__head">
-          <span class="section__label mono">Leadership</span>
+          <h2 class="section__label mono">Leadership</h2>
         </header>
         <div class="volunteer volunteer--solo">
           <div class="volunteer__head">
@@ -1358,6 +1384,6 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=202612040100" defer></script>
+  <script src="assets/js/main.js?v=202612260500" defer></script>
 </body>
 </html>
