@@ -50,10 +50,13 @@ Everything below is written in plain JavaScript using browser APIs such as `Inte
 ```
 .
 ├── index.html            # the whole site, one page
+├── robots.txt            # points search engines to the sitemap
+├── sitemap.xml
 └── assets/
     ├── css/style.css     # all styles
     ├── js/main.js        # all interactions
     ├── favicon.svg
+    ├── og-image.jpg      # preview picture for shared links
     ├── logos/            # logos of organisations named on the site
     └── thesis/           # photos and figures from the thesis project
 ```
