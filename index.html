@@ -146,7 +146,7 @@
         <div class="about__grid">
           <div class="about__copy" data-reveal>
             <p>Boro rice takes most of the irrigation water in Bangladesh, and fields are usually kept flooded rather than watered by measurement. My BSc thesis at Bangladesh Agricultural University tackled the hardware side: an ESP32 controller that reads the water level with four ultrasonic sensors and runs the pump only below a set height, tested in a lysimeter at BINA.</p>
-            <p>Since then I have worked on the two questions the rig raised. Can a controller follow Safe AWD rules over a full Boro season, and what does it save? And can public weather data predict district rice yields well enough to plan with? Both are open source below, both are now written up as journal manuscripts, and each one says plainly where it falls short. So far my controllers follow fixed rules, which struggle when the weather shifts or when yield and water pull in opposite directions, and that is what I want to work on next. Since 2024 I have also worked in leaf quality and compliance at BAT Bangladesh, which taught me how field data is collected and checked at scale.</p>
+            <p>Since then I have worked on the two questions the rig raised. Can a controller follow Safe AWD rules over a full Boro season, and what does it save? And can public weather data predict district rice yields well enough to plan with? Both are open source below, and each one says plainly where it falls short. So far my controllers follow fixed rules, which struggle when the weather shifts or when yield and water pull in opposite directions, and that is what I want to work on next. Since 2024 I have also worked in leaf quality and compliance at BAT Bangladesh, which taught me how field data is collected and checked at scale.</p>
           </div>
           <div class="tenure" data-reveal>
             <span class="mono tenure__kicker">Since October 2021</span>
@@ -186,7 +186,7 @@
             <li class="path__stop"><a href="#experience"><span class="mono path__when">2021 to 2024</span><b>BINA</b><span class="path__what">Research assistant. Lysimeter trials and three years of irrigation field work.</span></a></li>
             <li class="path__stop"><a href="#awards"><span class="mono path__when">2023</span><b>Silage machine</b><span class="path__what">A top-three idea at SAIYN: one machine for a smallholder's whole silage job.</span></a></li>
             <li class="path__stop"><a href="#experience"><span class="mono path__when">2024 to now</span><b>BAT Bangladesh</b><span class="path__what">Leaf quality and compliance. Sampling, lab checks and audits across regions.</span></a></li>
-            <li class="path__stop"><a href="#awd"><span class="mono path__when">2026</span><b>V2 and CropPred</b><span class="path__what">The rig's questions, asked over 30 simulated seasons and across 64 districts. Both now journal drafts.</span></a></li>
+            <li class="path__stop"><a href="#awd"><span class="mono path__when">2026</span><b>V2 and CropPred</b><span class="path__what">The rig's questions, asked over 30 simulated seasons and across 64 districts.</span></a></li>
             <li class="path__stop path__stop--next"><a href="#next"><span class="mono path__when">Next</span><b>Learned control</b><span class="path__what">Reinforcement learning for irrigation and fertiliser, running on the device, from a test plot to real farms.</span></a></li>
           </ol>
         </div>
@@ -262,8 +262,8 @@
             <div class="skillmap__ev"><a class="ev" href="https://github.com/tahmidxp96" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></div>
           </li>
           <li class="skillmap__row">
-            <div class="skillmap__k"><h3>Scientific writing</h3><span class="mono">Poster · journal articles · report · manuscript</span></div>
-            <p>First-author ICAMBE poster, two co-authored journal articles, a BSc project report, and two first-author journal manuscripts in draft: one on the AWD controller, one on CropPred.</p>
+            <div class="skillmap__k"><h3>Scientific writing</h3><span class="mono">Poster · journal articles · report</span></div>
+            <p>First-author ICAMBE poster, two co-authored journal articles and a BSc project report.</p>
             <div class="skillmap__ev"><a class="ev" href="#research">Publications <span aria-hidden="true">↓</span></a></div>
           </li>
           <li class="skillmap__row">
@@ -462,7 +462,7 @@
               <span class="evo__dot"></span>
               <span class="mono evo__year">2026</span>
               <h4>V2 · Redesign, simulated</h4>
-              <p>ESP8266 sensor nodes on solar power read field-water tubes and report to an ESP32 gateway over ESP-NOW. Safe AWD stage rules and ERA5 weather, simulated over 30 Boro seasons and written up as a journal manuscript.</p>
+              <p>ESP8266 sensor nodes on solar power read field-water tubes and report to an ESP32 gateway over ESP-NOW. Safe AWD stage rules and ERA5 weather, simulated over 30 Boro seasons.</p>
               <a class="evo__link" href="#awd">See the project <span aria-hidden="true">↓</span></a>
             </li>
           </ol>
@@ -623,7 +623,7 @@
               <div><dt class="mono">With better rules*</dt><dd>13.2%</dd></div>
               <div><dt class="mono">Sensor bias</dt><dd>0.04 <small>cm</small></dd></div>
             </dl>
-            <p class="proj__note">*Simulated mean over 30 Boro seasons, 1995–2024. Sensor bias measured at BINA. Written up as a journal manuscript (draft).</p>
+            <p class="proj__note">*Simulated mean over 30 Boro seasons, 1995–2024. Sensor bias measured at BINA.</p>
             <ul class="chips chips--quiet"><li>TypeScript</li><li>ERA5 reanalysis</li><li>State machines</li><li>Ultrasonic sensing</li></ul>
             <div class="proj__links">
               <button class="btn btn--more" type="button" data-sheet="d-awd">Method, results &amp; limits <span class="more__plus" aria-hidden="true">+</span></button>
@@ -634,7 +634,7 @@
 
           <div class="sheet-src" id="d-awd" hidden data-seq="projects" data-kicker="AWD irrigation simulator" data-title="Inside the simulator">
 <dl class="rq"><div><dt class="mono">Question</dt><dd>Which control rules, how many sensors and what fault handling decide how much water an automated four-tube Safe AWD controller saves in Boro rice, and how far can the saving be trusted?</dd></div><div><dt class="mono">Method</dt><dd>A lysimeter calibration of the prototype sensors (measured, n = 14), then a daily water balance for BRRI dhan29 in Mymensingh with sensor noise, outlier rejection, safety interlocks and a flooded reference plot. Thirty seasons of ERA5 weather (1995–2024), seven rule variants, sensor faults, a variance-based sensitivity analysis over published soil ranges, a check against NASA POWER and a BMD rain gauge, AquaCrop for yield, and a partial budget.</dd></div><div><dt class="mono">Result</dt><dd>The baseline rules save <strong>8.7 ± 4.9% of irrigation water</strong> over 30 seasons and use more than continuous flooding in 1% of runs. Using the days-after-disappearance trigger as a longer backstop with a +3 cm refill raises that to <strong>13.2%</strong>. The saving stays positive in every sensitivity run (3.4–14.8%), and AquaCrop shows no yield loss. Four tubes contain a sensor giving false echoes; one or two do not.</dd></div><div><dt class="mono">Limits</dt><dd>Everything except the sensor calibration is simulated. How the flooded reference is defined moves the saving more than any controller setting (3.5–18.4%). The crop model is not calibrated for BRRI dhan29, and four tubes do not catch slow sensor drift.</dd></div><div><dt class="mono">Next</dt><dd>One Boro season with the controller beside flooded control plots, with metered water, tube levels, pump energy, yield and labour logged, plus an in-tube sensor calibration from −20 to +10 cm.</dd></div></dl>
-<p class="sheet__lead">Four ultrasonic sensors read field-water tubes in the corners of a plot, a consensus filter throws out faulty readings, and a stage-aware state machine switches the pump. The simulator runs a full 157-day BRRI dhan29 season in Mymensingh on real ERA5 weather and compares AWD with continuous flooding. It simulates V2 of my thesis controller: a redesign with ESP8266 sensor nodes on ESP-NOW and solar power, plus the stage-wise scheduling and weather-aware control my thesis recommended. The full study, from the lysimeter calibration to 30 simulated seasons, is now a complete journal manuscript in draft.</p>
+<p class="sheet__lead">Four ultrasonic sensors read field-water tubes in the corners of a plot, a consensus filter throws out faulty readings, and a stage-aware state machine switches the pump. The simulator runs a full 157-day BRRI dhan29 season in Mymensingh on real ERA5 weather and compares AWD with continuous flooding. It simulates V2 of my thesis controller: a redesign with ESP8266 sensor nodes on ESP-NOW and solar power, plus the stage-wise scheduling and weather-aware control my thesis recommended. Each simulated day runs the same loop: weather into the water balance, four noisy sensor readings, outlier rejection, then the stage rules decide whether the pump runs.</p>
           <div class="viz" data-reveal>
             <div class="viz__head">
               <span class="mono viz__kicker">Inside the simulator</span>
@@ -740,7 +740,7 @@
               <div><dt class="mono">Production missed</dt><dd>5.3%</dd></div>
               <div><dt class="mono">Real yields</dt><dd>2,861 <small>rows</small></dd></div>
             </dl>
-            <p class="proj__note">Held-out test on official BBS figures for all 64 districts. The weather finding is written up as a journal manuscript (draft).</p>
+            <p class="proj__note">Held-out test on official BBS figures for all 64 districts.</p>
             <ul class="chips chips--quiet"><li>Python</li><li>XGBoost</li><li>Next.js</li><li>NASA POWER</li><li>BBS yearbooks</li><li>pytest</li></ul>
             <div class="proj__links">
               <button class="btn btn--more" type="button" data-sheet="d-crop">Method, results &amp; limits <span class="more__plus" aria-hidden="true">+</span></button>
@@ -750,8 +750,8 @@
           </div>
 
           <div class="sheet-src" id="d-crop" hidden data-seq="projects" data-kicker="CropPred" data-title="Inside the model">
-<dl class="rq"><div><dt class="mono">Question</dt><dd>Does seasonal weather from NASA POWER improve district rice yield estimates for Bangladesh beyond the best baseline that uses no weather?</dd></div><div><dt class="mono">Method</dt><dd>District Aus, Aman and Boro yields for 2010–2025 extracted from 13 editions of the BBS yearbook (2,861 district-season-years) and checked against overlapping editions and an independent compilation. Five no-weather baselines, from the district average to persistence with drift, and weather anomalies fitted by XGBoost or ridge regression. Every choice made by rolling cross-validation on 2010–2021, then scored on 2022–2025. Production is forecast as last year's area times forecast yield, and prices, COVID, variety mix and competing crops were each tested before planting-time use.</dd></div><div><dt class="mono">Result</dt><dd>A 3:1 blend of last season's yield plus the yearly rise and the district trend scores <strong>R² 94.0%</strong> and <strong>RMSE 0.211 t/ha</strong>. Weather adds no detectable skill: the best weather model changes RMSE by under 0.1%, and shuffling weather between districts does as well as the real thing (p = 0.19–0.68). The live model now uses a smoothed yield level that treats each new figure as partly noise (<strong>R² 93.6%</strong>, weather weight 0), and misses <strong>5.3% of production</strong>, against 5.5% for last year's production. None of the other factors cut the error by even 1%, so none is used.</dd></div><div><dt class="mono">Limits</dt><dd>Monthly weather at district centroids cannot see floods or cyclones. Daily flood indicators, coastal wind and satellite NDVI did not help either, partly because flood losses show up in BBS harvested area rather than yield. The test covers four harvest years.</dd></div><div><dt class="mono">Next</dt><dd>Choose a journal and submit. About 85% of the year-to-year change in district production is planted area, so area is the part to improve. After that, try information closer to the field, such as inundation maps or harvested area, for the seasons where persistence misses most.</dd></div></dl>
-<p class="sheet__lead">CropPred started as a weather-driven yield model. Once I rebuilt it on official BBS yearbook yields, the honest question became whether weather adds anything to last season's figure. My first answer was a small, consistent 1.6% gain. On a closer look, the weather model had only learned that yields rise each year, and once the baseline included that rise, the gain was gone. That finding is now the core of a journal manuscript. Since then the live site has added production forecasts and an out-of-sample test of every other likely driver. It publishes forecasts to 2029, and a check in CI fails the build if rerunning the pipeline changes the published data.</p>
+<dl class="rq"><div><dt class="mono">Question</dt><dd>Does seasonal weather from NASA POWER improve district rice yield estimates for Bangladesh beyond the best baseline that uses no weather?</dd></div><div><dt class="mono">Method</dt><dd>District Aus, Aman and Boro yields for 2010–2025 extracted from 13 editions of the BBS yearbook (2,861 district-season-years) and checked against overlapping editions and an independent compilation. Five no-weather baselines, from the district average to persistence with drift, and weather anomalies fitted by XGBoost or ridge regression. Every choice made by rolling cross-validation on 2010–2021, then scored on 2022–2025. Production is forecast as last year's area times forecast yield, and prices, COVID, variety mix and competing crops were each tested before planting-time use.</dd></div><div><dt class="mono">Result</dt><dd>A 3:1 blend of last season's yield plus the yearly rise and the district trend scores <strong>R² 94.0%</strong> and <strong>RMSE 0.211 t/ha</strong>. Weather adds no detectable skill: the best weather model changes RMSE by under 0.1%, and shuffling weather between districts does as well as the real thing. The live model now uses a smoothed yield level that treats each new figure as partly noise (<strong>R² 93.6%</strong>, weather weight 0), and misses <strong>5.3% of production</strong>, against 5.5% for last year's production. None of the other factors cut the error by even 1%, so none is used.</dd></div><div><dt class="mono">Limits</dt><dd>Monthly weather at district centroids cannot see floods or cyclones. Daily flood indicators, coastal wind and satellite NDVI did not help either, partly because flood losses show up in BBS harvested area rather than yield. The test covers four harvest years.</dd></div><div><dt class="mono">Next</dt><dd>About 85% of the year-to-year change in district production is planted area, so area is the part to improve. After that, try information closer to the field, such as inundation maps or harvested area, for the seasons where persistence misses most.</dd></div></dl>
+<p class="sheet__lead">CropPred started as a weather-driven yield model. Once I rebuilt it on official BBS yearbook yields, the honest question became whether weather adds anything to last season's figure. My first answer was a small, consistent 1.6% gain. On a closer look, the weather model had only learned that yields rise each year, and once the baseline included that rise, the gain was gone. Since then the live site has added production forecasts and an out-of-sample test of every other likely driver. It publishes forecasts to 2029, and a check in CI fails the build if rerunning the pipeline changes the published data.</p>
           <div class="viz" data-reveal>
             <div class="viz__head">
               <span class="mono viz__kicker">Inside the model</span>
@@ -780,7 +780,7 @@
               <figure class="viz__card">
                 <figcaption><b>Test on real yields</b><span>Trained 2010–2021, scored 2022–2025 · 64 districts · 632 rows</span></figcaption>
                 <ul class="vz-bench">
-                  <li class=""><span class="vz-bench__lab">Manuscript base (blend)</span><span class="vz-bench__bar" style="--w:84.9%"><i></i></span><span class="vz-bench__val"><b>94.0%</b> R² · 0.211 t/ha</span></li>
+                  <li class=""><span class="vz-bench__lab">Persistence-with-drift and trend blend</span><span class="vz-bench__bar" style="--w:84.9%"><i></i></span><span class="vz-bench__val"><b>94.0%</b> R² · 0.211 t/ha</span></li>
                   <li class=""><span class="vz-bench__lab">Last year's yield + yearly rise</span><span class="vz-bench__bar" style="--w:84.3%"><i></i></span><span class="vz-bench__val"><b>93.7%</b> R² · 0.215 t/ha</span></li>
                   <li class="is-model"><span class="vz-bench__lab">Live model (smoothed level)</span><span class="vz-bench__bar" style="--w:84.1%"><i></i></span><span class="vz-bench__val"><b>93.6%</b> R² · 0.217 t/ha</span></li>
                   <li class=""><span class="vz-bench__lab">Last year's yield</span><span class="vz-bench__bar" style="--w:82.4%"><i></i></span><span class="vz-bench__val"><b>92.9%</b> R² · 0.228 t/ha</span></li>
@@ -859,7 +859,7 @@
 </ol>
 </div>
         </article>
-        <p class="bridge" data-reveal><span class="bridge__text">Along the way, the work went into a poster, a report, two co-authored papers and two manuscripts of my own.</span> <a href="#research">Publications <span aria-hidden="true">↓</span></a></p>
+        <p class="bridge" data-reveal><span class="bridge__text">Along the way, the work went into a poster, a report and two co-authored papers.</span> <a href="#research">Publications <span aria-hidden="true">↓</span></a></p>
       </div>
     </section>
 
@@ -869,26 +869,10 @@
         <header class="section__head">
           <span class="section__label mono">Publications</span>
         </header>
-        <h2 class="display display--sm" data-split>Papers, drafts, a poster and <em>my thesis.</em></h2>
-        <p class="pubs__note" data-reveal>Full citations as published, with my name in bold. Two manuscripts are in preparation. Also on <a href="https://www.researchgate.net/profile/Tahmid-Hassan-Khan-2" target="_blank" rel="noopener">ResearchGate ↗</a></p>
+        <h2 class="display display--sm" data-split>Papers, a poster and <em>my thesis.</em></h2>
+        <p class="pubs__note" data-reveal>Full citations as published, with my name in bold. Also on <a href="https://www.researchgate.net/profile/Tahmid-Hassan-Khan-2" target="_blank" rel="noopener">ResearchGate ↗</a></p>
 
         <ul class="pubs">
-          <li>
-            <a class="pub" href="#awd">
-              <span class="pub__year mono">Draft</span>
-              <span class="pub__title">Design rules for automated alternate wetting and drying in Boro rice: a four-sensor ultrasonic controller tested by prototype calibration and simulation</span>
-              <span class="pub__venue"><span class="pub__tag mono">Journal manuscript · First author · In preparation</span><span class="pub__cite"><b>Khan, M. T. H.</b> (in preparation). <i>Design rules for automated alternate wetting and drying in Boro rice: A four-sensor ultrasonic controller tested by prototype calibration and simulation.</i></span></span>
-              <span class="pub__arrow" aria-hidden="true">↓</span>
-            </a>
-          </li>
-          <li>
-            <a class="pub" href="#croppred">
-              <span class="pub__year mono">Draft</span>
-              <span class="pub__title">Does gridded weather add skill beyond persistence? An out-of-sample test on official district rice yields in Bangladesh</span>
-              <span class="pub__venue"><span class="pub__tag mono">Journal manuscript · First author · In preparation</span><span class="pub__cite"><b>Khan, M. T. H.</b> (in preparation). <i>Does gridded weather add skill beyond persistence? An out-of-sample test on official district rice yields in Bangladesh.</i></span></span>
-              <span class="pub__arrow" aria-hidden="true">↓</span>
-            </a>
-          </li>
           <li>
             <a class="pub" href="https://www.researchgate.net/publication/389261751_Automated_Irrigation_for_Rice_Fields_A_Sustainable_Solution_for_Efficient_Water_Management_System_Design_Acknowledgement" target="_blank" rel="noopener">
               <span class="pub__year mono">2025</span>
