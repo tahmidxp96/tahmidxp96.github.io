@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@500&display=swap&text=%20%E0%A6%85%E0%A6%86%E0%A6%87%E0%A6%89%E0%A6%8F%E0%A6%95%E0%A6%96%E0%A6%97%E0%A6%98%E0%A6%9A%E0%A6%9B%E0%A6%9C%E0%A6%9D%E0%A6%9E%E0%A6%9F%E0%A6%A0%E0%A6%A1%E0%A6%A2%E0%A6%A4%E0%A6%A5%E0%A6%A6%E0%A6%A7%E0%A6%A8%E0%A6%AA%E0%A6%AB%E0%A6%AC%E0%A6%AD%E0%A6%AE%E0%A6%AF%E0%A6%B0%E0%A6%B2%E0%A6%B6%E0%A6%B7%E0%A6%B8%E0%A6%B9%E0%A6%BE%E0%A6%BF%E0%A7%8D" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=202612040100">
+  <link rel="stylesheet" href="assets/css/style.css?v=202612260500">
 </head>
 <body>
   <div class="grain" aria-hidden="true"></div>
@@ -496,7 +496,7 @@
         </header>
         <div class="projects__intro">
           <h2 class="display display--sm" data-split>Where the thesis <em>went next.</em></h2>
-          <p class="projects__lede" data-reveal>The rig left two questions it could not answer on its own. The simulator and CropPred take them on, in my own time and in the open. The third project is a Kindle dictionary I wanted as a reader. All three are on <a href="https://github.com/tahmidxp96" target="_blank" rel="noopener">GitHub</a>.</p>
+          <p class="projects__lede" data-reveal>The rig left two questions it could not answer on its own. The simulator and CropPred take them on, in my own time and in the open. Both are on <a href="https://github.com/tahmidxp96" target="_blank" rel="noopener">GitHub</a>.</p>
         </div>
 
         <article class="proj proj--flip proj--awd" id="awd" data-reveal>
@@ -817,34 +817,41 @@
         </article>
 
 
-        <article class="proj proj--flip" data-reveal>
-          <div class="proj__visual proj__visual--glyph" aria-hidden="true">
+        <div class="hobby" id="hobby">
+          <header class="section__head">
+            <span class="section__label mono">Hobby projects</span>
+          </header>
+          <div class="projects__intro">
+            <h2 class="display display--sm" data-split>Built for <em>myself.</em></h2>
+            <p class="projects__lede" data-reveal>Nothing to do with rice. These are things I wanted for myself: a dictionary for my Kindle, software for my keyboard and a way to put my Mac on the TV. All three are free, with the code on GitHub.</p>
+          </div>
+          <div class="hobby__grid">
+          <article class="hob" id="shobdo-vandar" data-reveal>
+            <div class="proj__visual proj__visual--glyph" aria-hidden="true">
             <div class="glyph-drift"><i style="--x:13%;--y:11%;--s:0.60;--b:2px;--t:9s;--dl:-0.0s" lang="bn">অ</i><i style="--x:50%;--y:64%;--s:0.95;--b:4px;--t:11s;--dl:-1.3s">k</i><i style="--x:87%;--y:33%;--s:1.30;--b:6px;--t:13s;--dl:-2.6s" lang="bn">শ</i><i style="--x:32%;--y:86%;--s:1.65;--b:2px;--t:15s;--dl:-3.9s">w</i><i style="--x:69%;--y:55%;--s:0.60;--b:4px;--t:17s;--dl:-5.2s" lang="bn">ক</i><i style="--x:14%;--y:24%;--s:0.95;--b:6px;--t:9s;--dl:-6.5s" lang="bn">ব</i><i style="--x:51%;--y:77%;--s:1.30;--b:2px;--t:11s;--dl:-7.8s">e</i><i style="--x:88%;--y:46%;--s:1.65;--b:4px;--t:13s;--dl:-9.1s" lang="bn">ভ</i><i style="--x:33%;--y:15%;--s:0.60;--b:6px;--t:15s;--dl:-10.4s">n</i><i style="--x:70%;--y:68%;--s:0.95;--b:2px;--t:17s;--dl:-11.7s" lang="bn">দ</i><i style="--x:15%;--y:37%;--s:1.30;--b:4px;--t:9s;--dl:-13.0s">g</i><i style="--x:52%;--y:6%;--s:1.65;--b:6px;--t:11s;--dl:-14.3s" lang="bn">স</i><i style="--x:89%;--y:59%;--s:0.60;--b:2px;--t:13s;--dl:-15.6s">a</i><i style="--x:34%;--y:28%;--s:0.95;--b:4px;--t:15s;--dl:-16.9s" lang="bn">ধ</i></div>
             <div class="glyph-stage" data-glyph data-pairs="শব্দ:word|ভাষা:language|অভিধান:dictionary|জ্ঞান:knowledge|বই:book|অর্থ:meaning">
               <span class="glyph" lang="bn" data-text="শব্দ">শব্দ</span>
               <span class="glyph-trans mono"><span lang="bn">bn</span> → en · <b>word</b></span>
             </div>
-            <span class="proj__badge mono">145K+ entries</span>
-          </div>
-          <div class="proj__body">
-            <span class="proj__num mono">Python</span>
-            <h3>Shobdo Vandar <span class="proj__bn" lang="bn">শব্দ ভান্ডার</span></h3>
-            <p class="proj__tagline">An open-source Bengali–English dictionary for Kindle, with more than 145,000 entries.</p>
-            <ul class="chips chips--quiet"><li>Python</li><li>SQLite</li><li>GitHub Actions</li><li>Kindle / MOBI</li></ul>
-            <div class="proj__links">
-              <button class="btn btn--more" type="button" data-sheet="d-sv">How it's built <span class="more__plus" aria-hidden="true">+</span></button>
-              <a class="btn" href="https://github.com/tahmidxp96/Shobdo-Vandar" target="_blank" rel="noopener">Source <span aria-hidden="true">↗</span></a>
             </div>
-          </div>
-          <div class="sheet-src" id="d-sv" hidden data-seq="projects" data-kicker="Shobdo Vandar" data-title="How the dictionary is built">
-<div class="verdict"><b class="mono">Verdict</b><p>More than <strong>145,000 entries</strong> in one Kindle dictionary, rebuilt automatically on every change. The repository also works as a guide to making Kindle dictionaries for any language pair.</p></div>
-<p class="sheet__lead">A Python pipeline merges and deduplicates several open lexicons into one database, writes Kindle-compliant XHTML and OPF files, and compiles them with KindleGen. GitHub Actions builds a fresh .mobi whenever something changes.</p>
+            <span class="proj__num mono">Kindle dictionary</span>
+            <h3>Shobdo Vandar <span class="proj__bn" lang="bn">শব্দ ভান্ডার</span></h3>
+            <p class="hob__tag">English and Bangla dictionaries for Kindle. Tap a word in a book and read its meaning without leaving the page.</p>
+            <p class="hob__note">182,441 entries across two dictionaries.</p>
+            <ul class="chips chips--quiet"><li>Python</li><li>SQLite</li><li>GitHub Actions</li></ul>
+            <div class="proj__links">
+              <a class="btn btn--solid" href="https://tahmidxp96.github.io/Shobdo-Vandar/" target="_blank" rel="noopener">Visit site <span aria-hidden="true">↗</span></a>
+              <a class="btn" href="https://github.com/tahmidxp96/Shobdo-Vandar" target="_blank" rel="noopener">Code <span aria-hidden="true">↗</span></a>
+              <button class="btn btn--more" type="button" data-sheet="d-sv" aria-label="How Shobdo Vandar works">How it works <span class="more__plus" aria-hidden="true">+</span></button>
+            </div>
+            <div class="sheet-src" id="d-sv" hidden data-seq="hobby" data-kicker="Shobdo Vandar" data-title="How the dictionary is built">
+<p class="sheet__lead">I wanted a good dictionary for reading Bangla literature on my Kindle, and a reason to learn Python and automated releases. It has grown into two dictionaries, English to Bangla and Bangla to both languages, with <strong>182,441 entries</strong> between them.</p>
 <figure class="svf">
   <figcaption class="mono">The pipeline</figcaption>
-  <div class="svf__flow"><div class="svf__n svf__n--src" style="--i:0"><span class="mono">Input</span><b>Open lexicons</b><small>Several Bengali–English word lists</small></div><span class="svf__arrow" aria-hidden="true"><i></i></span><div class="svf__n " style="--i:1"><span class="mono">Python</span><b>Merge and dedupe</b><small>One clean list of headwords</small></div><span class="svf__arrow" aria-hidden="true"><i></i></span><div class="svf__n svf__n--db" style="--i:2"><span class="mono">SQLite</span><b>One database</b><small>145,000+ entries</small></div><span class="svf__arrow" aria-hidden="true"><i></i></span><div class="svf__n " style="--i:3"><span class="mono">Python</span><b>XHTML + OPF</b><small>Kindle-compliant source files</small></div><span class="svf__arrow" aria-hidden="true"><i></i></span><div class="svf__n " style="--i:4"><span class="mono">KindleGen</span><b>Compile</b><small>A single .mobi dictionary</small></div><span class="svf__arrow" aria-hidden="true"><i></i></span><div class="svf__n svf__n--out" style="--i:5"><span class="mono">Kindle</span><b>Look up any word</b><small>From inside any book</small></div></div>
+  <div class="svf__flow"><div class="svf__n svf__n--src" style="--i:0"><span class="mono">Input</span><b>Word lists</b><small>Merged from open and community sources</small></div><span class="svf__arrow" aria-hidden="true"><i></i></span><div class="svf__n svf__n--db" style="--i:1"><span class="mono">SQLite</span><b>Merge</b><small>One set of entries for each dictionary</small></div><span class="svf__arrow" aria-hidden="true"><i></i></span><div class="svf__n" style="--i:2"><span class="mono">Python</span><b>Add endings</b><small>ভাতের and ভাতে both open ভাত</small></div><span class="svf__arrow" aria-hidden="true"><i></i></span><div class="svf__n" style="--i:3"><span class="mono">KindleGen</span><b>Compile</b><small>Two .mobi files, about 14 MB each</small></div><span class="svf__arrow" aria-hidden="true"><i></i></span><div class="svf__n" style="--i:4"><span class="mono">Check</span><b>Test lookups</b><small>A failed lookup stops the release</small></div><span class="svf__arrow" aria-hidden="true"><i></i></span><div class="svf__n svf__n--out" style="--i:5"><span class="mono">Kindle</span><b>Tap any word</b><small>From inside any book</small></div></div>
   <div class="svf__ci">
     <span class="svf__loop" aria-hidden="true"></span>
-    <div class="svf__ci-steps"><span class="mono">On every change</span><b>git push</b><span class="svf__ci-a" aria-hidden="true">→</span><b>GitHub Actions rebuilds</b><span class="svf__ci-a" aria-hidden="true">→</span><b>Fresh .mobi to download</b></div>
+    <div class="svf__ci-steps"><span class="mono">On every new version</span><b>Version number merged</b><span class="svf__ci-a" aria-hidden="true">→</span><b>GitHub Actions builds and checks</b><span class="svf__ci-a" aria-hidden="true">→</span><b>Release published</b></div>
   </div>
   <div class="svf__kindle" aria-label="Example: tapping a Bengali word on a Kindle shows its English meaning">
     <div class="svf__page"><p>… সে একটি নতুন <mark lang="bn">শব্দ</mark> শিখল এবং …</p><p class="svf__ghost">— — — — — — — — —<br>— — — — — — —</p></div>
@@ -852,14 +859,102 @@
   </div>
 </figure>
 <ol class="how how--compact">
-  <li><h3>Open lexicons in</h3><p>Several open Bengali–English word lists are merged and deduplicated into one SQLite database.</p></li>
-  <li><h3>Kindle-ready files</h3><p>The pipeline writes Kindle-compliant XHTML and OPF files, with lookups that work from inside any book.</p></li>
-  <li><h3>KindleGen compiles</h3><p>KindleGen turns the files into a single .mobi dictionary.</p></li>
-  <li><h3>GitHub Actions</h3><p>Every change triggers a fresh build, so the download is always current.</p></li>
+  <li><h3>One tap, both languages</h3><p>Kindle allows one dictionary per language, so the Bangla one carries English meanings and Bangla definitions together.</p></li>
+  <li><h3>Endings come loose</h3><p>Bangla words usually carry endings. Tapping an inflected form opens the word it comes from.</p></li>
+  <li><h3>Fuller entries</h3><p>Many English words also show pronunciation, examples and opposites. Many Bangla words show numbered senses and origins.</p></li>
+  <li><h3>A worked example</h3><p>The repository explains Kindle dictionary markup for anyone building one in another language.</p></li>
 </ol>
+<p class="hob__credit">First written with an AI pair programmer. The sources and their licences are listed in the repository.</p>
 </div>
-        </article>
-        <p class="bridge" data-reveal><span class="bridge__text">Along the way, the work went into a poster, a report, two co-authored papers and two manuscripts of my own.</span> <a href="#research">Publications <span aria-hidden="true">↓</span></a></p>
+          </article>
+          <article class="hob" id="aula-s75" data-reveal>
+            <div class="proj__visual" aria-hidden="true">
+            <svg class="kb" viewBox="0 0 500 400">
+              <rect class="kb-case" x="22" y="98" width="453" height="195" rx="16"/>
+              <g class="kb-keys"><rect x="34" y="112" width="24" height="24" rx="4"/><rect x="67.75" y="112" width="24" height="24" rx="4"/><rect x="94.75" y="112" width="24" height="24" rx="4"/><rect x="121.75" y="112" width="24" height="24" rx="4"/><rect x="148.75" y="112" width="24" height="24" rx="4"/><rect x="182.5" y="112" width="24" height="24" rx="4"/><rect x="209.5" y="112" width="24" height="24" rx="4"/><rect x="236.5" y="112" width="24" height="24" rx="4"/><rect x="263.5" y="112" width="24" height="24" rx="4"/><rect x="297.25" y="112" width="24" height="24" rx="4"/><rect x="324.25" y="112" width="24" height="24" rx="4"/><rect x="351.25" y="112" width="24" height="24" rx="4"/><rect x="378.25" y="112" width="24" height="24" rx="4"/><rect x="412" y="112" width="24" height="24" rx="4"/><rect x="34" y="147" width="24" height="24" rx="4"/><rect x="61" y="147" width="24" height="24" rx="4"/><rect x="88" y="147" width="24" height="24" rx="4"/><rect x="115" y="147" width="24" height="24" rx="4"/><rect x="142" y="147" width="24" height="24" rx="4"/><rect x="169" y="147" width="24" height="24" rx="4"/><rect x="196" y="147" width="24" height="24" rx="4"/><rect x="223" y="147" width="24" height="24" rx="4"/><rect x="250" y="147" width="24" height="24" rx="4"/><rect x="277" y="147" width="24" height="24" rx="4"/><rect x="304" y="147" width="24" height="24" rx="4"/><rect x="331" y="147" width="24" height="24" rx="4"/><rect x="358" y="147" width="24" height="24" rx="4"/><rect x="385" y="147" width="51" height="24" rx="4"/><rect x="439" y="147" width="24" height="24" rx="4"/><rect x="34" y="174" width="37.5" height="24" rx="4"/><rect x="74.5" y="174" width="24" height="24" rx="4"/><rect x="101.5" y="174" width="24" height="24" rx="4"/><rect x="128.5" y="174" width="24" height="24" rx="4"/><rect x="155.5" y="174" width="24" height="24" rx="4"/><rect x="182.5" y="174" width="24" height="24" rx="4"/><rect x="209.5" y="174" width="24" height="24" rx="4"/><rect x="236.5" y="174" width="24" height="24" rx="4"/><rect x="263.5" y="174" width="24" height="24" rx="4"/><rect x="290.5" y="174" width="24" height="24" rx="4"/><rect x="317.5" y="174" width="24" height="24" rx="4"/><rect x="344.5" y="174" width="24" height="24" rx="4"/><rect x="371.5" y="174" width="24" height="24" rx="4"/><rect x="398.5" y="174" width="37.5" height="24" rx="4"/><rect x="439" y="174" width="24" height="24" rx="4"/><rect x="34" y="201" width="44.25" height="24" rx="4"/><rect x="81.25" y="201" width="24" height="24" rx="4"/><rect x="108.25" y="201" width="24" height="24" rx="4"/><rect x="135.25" y="201" width="24" height="24" rx="4"/><rect x="162.25" y="201" width="24" height="24" rx="4"/><rect x="189.25" y="201" width="24" height="24" rx="4"/><rect x="216.25" y="201" width="24" height="24" rx="4"/><rect x="243.25" y="201" width="24" height="24" rx="4"/><rect x="270.25" y="201" width="24" height="24" rx="4"/><rect x="297.25" y="201" width="24" height="24" rx="4"/><rect x="324.25" y="201" width="24" height="24" rx="4"/><rect x="351.25" y="201" width="24" height="24" rx="4"/><rect x="378.25" y="201" width="57.75" height="24" rx="4"/><rect x="34" y="228" width="57.75" height="24" rx="4"/><rect x="94.75" y="228" width="24" height="24" rx="4"/><rect x="121.75" y="228" width="24" height="24" rx="4"/><rect x="148.75" y="228" width="24" height="24" rx="4"/><rect x="175.75" y="228" width="24" height="24" rx="4"/><rect x="202.75" y="228" width="24" height="24" rx="4"/><rect x="229.75" y="228" width="24" height="24" rx="4"/><rect x="256.75" y="228" width="24" height="24" rx="4"/><rect x="283.75" y="228" width="24" height="24" rx="4"/><rect x="310.75" y="228" width="24" height="24" rx="4"/><rect x="337.75" y="228" width="24" height="24" rx="4"/><rect x="364.75" y="228" width="44.25" height="24" rx="4"/><rect x="412" y="228" width="24" height="24" rx="4"/><rect x="34" y="255" width="30.75" height="24" rx="4"/><rect x="67.75" y="255" width="30.75" height="24" rx="4"/><rect x="101.5" y="255" width="30.75" height="24" rx="4"/><rect x="135.25" y="255" width="165.75" height="24" rx="4"/><rect x="304" y="255" width="24" height="24" rx="4"/><rect x="331" y="255" width="24" height="24" rx="4"/><rect x="358" y="255" width="24" height="24" rx="4"/><rect x="385" y="255" width="24" height="24" rx="4"/><rect x="412" y="255" width="24" height="24" rx="4"/><rect x="439" y="255" width="24" height="24" rx="4"/></g>
+              <g class="kb-lit" style="--i:0;--c:#6FA7A0"><rect x="34" y="112" width="24" height="24" rx="4"/><rect x="34" y="147" width="24" height="24" rx="4"/><rect x="34" y="174" width="37.5" height="24" rx="4"/><rect x="34" y="201" width="44.25" height="24" rx="4"/><rect x="34" y="255" width="30.75" height="24" rx="4"/></g><g class="kb-lit" style="--i:1;--c:#7DB199"><rect x="67.75" y="112" width="24" height="24" rx="4"/><rect x="61" y="147" width="24" height="24" rx="4"/><rect x="34" y="228" width="57.75" height="24" rx="4"/><rect x="67.75" y="255" width="30.75" height="24" rx="4"/></g><g class="kb-lit" style="--i:2;--c:#8BBB92"><rect x="94.75" y="112" width="24" height="24" rx="4"/><rect x="88" y="147" width="24" height="24" rx="4"/><rect x="74.5" y="174" width="24" height="24" rx="4"/><rect x="81.25" y="201" width="24" height="24" rx="4"/><rect x="94.75" y="228" width="24" height="24" rx="4"/></g><g class="kb-lit" style="--i:3;--c:#99C58B"><rect x="121.75" y="112" width="24" height="24" rx="4"/><rect x="115" y="147" width="24" height="24" rx="4"/><rect x="101.5" y="174" width="24" height="24" rx="4"/><rect x="108.25" y="201" width="24" height="24" rx="4"/><rect x="121.75" y="228" width="24" height="24" rx="4"/><rect x="101.5" y="255" width="30.75" height="24" rx="4"/></g><g class="kb-lit" style="--i:4;--c:#A7CF84"><rect x="148.75" y="112" width="24" height="24" rx="4"/><rect x="142" y="147" width="24" height="24" rx="4"/><rect x="128.5" y="174" width="24" height="24" rx="4"/><rect x="135.25" y="201" width="24" height="24" rx="4"/><rect x="148.75" y="228" width="24" height="24" rx="4"/></g><g class="kb-lit" style="--i:5;--c:#B5D97D"><rect x="169" y="147" width="24" height="24" rx="4"/><rect x="155.5" y="174" width="24" height="24" rx="4"/><rect x="162.25" y="201" width="24" height="24" rx="4"/><rect x="175.75" y="228" width="24" height="24" rx="4"/></g><g class="kb-lit" style="--i:6;--c:#C3E376"><rect x="182.5" y="112" width="24" height="24" rx="4"/><rect x="196" y="147" width="24" height="24" rx="4"/><rect x="182.5" y="174" width="24" height="24" rx="4"/><rect x="189.25" y="201" width="24" height="24" rx="4"/><rect x="202.75" y="228" width="24" height="24" rx="4"/><rect x="135.25" y="255" width="165.75" height="24" rx="4"/></g><g class="kb-lit" style="--i:7;--c:#D1ED6F"><rect x="209.5" y="112" width="24" height="24" rx="4"/><rect x="223" y="147" width="24" height="24" rx="4"/><rect x="209.5" y="174" width="24" height="24" rx="4"/><rect x="216.25" y="201" width="24" height="24" rx="4"/><rect x="229.75" y="228" width="24" height="24" rx="4"/></g><g class="kb-lit" style="--i:8;--c:#D9EE6B"><rect x="236.5" y="112" width="24" height="24" rx="4"/><rect x="250" y="147" width="24" height="24" rx="4"/><rect x="236.5" y="174" width="24" height="24" rx="4"/><rect x="243.25" y="201" width="24" height="24" rx="4"/><rect x="256.75" y="228" width="24" height="24" rx="4"/></g><g class="kb-lit" style="--i:9;--c:#DBE66C"><rect x="263.5" y="112" width="24" height="24" rx="4"/><rect x="277" y="147" width="24" height="24" rx="4"/><rect x="263.5" y="174" width="24" height="24" rx="4"/><rect x="270.25" y="201" width="24" height="24" rx="4"/><rect x="283.75" y="228" width="24" height="24" rx="4"/></g><g class="kb-lit" style="--i:10;--c:#DDDE6D"><rect x="297.25" y="112" width="24" height="24" rx="4"/><rect x="304" y="147" width="24" height="24" rx="4"/><rect x="290.5" y="174" width="24" height="24" rx="4"/><rect x="297.25" y="201" width="24" height="24" rx="4"/><rect x="310.75" y="228" width="24" height="24" rx="4"/><rect x="304" y="255" width="24" height="24" rx="4"/></g><g class="kb-lit" style="--i:11;--c:#DFD66E"><rect x="324.25" y="112" width="24" height="24" rx="4"/><rect x="331" y="147" width="24" height="24" rx="4"/><rect x="317.5" y="174" width="24" height="24" rx="4"/><rect x="324.25" y="201" width="24" height="24" rx="4"/><rect x="337.75" y="228" width="24" height="24" rx="4"/><rect x="331" y="255" width="24" height="24" rx="4"/></g><g class="kb-lit" style="--i:12;--c:#E1CD6F"><rect x="351.25" y="112" width="24" height="24" rx="4"/><rect x="358" y="147" width="24" height="24" rx="4"/><rect x="344.5" y="174" width="24" height="24" rx="4"/><rect x="351.25" y="201" width="24" height="24" rx="4"/><rect x="358" y="255" width="24" height="24" rx="4"/></g><g class="kb-lit" style="--i:13;--c:#E3C570"><rect x="378.25" y="112" width="24" height="24" rx="4"/><rect x="371.5" y="174" width="24" height="24" rx="4"/><rect x="378.25" y="201" width="57.75" height="24" rx="4"/><rect x="364.75" y="228" width="44.25" height="24" rx="4"/><rect x="385" y="255" width="24" height="24" rx="4"/></g><g class="kb-lit" style="--i:14;--c:#E5BD71"><rect x="412" y="112" width="24" height="24" rx="4"/><rect x="385" y="147" width="51" height="24" rx="4"/><rect x="398.5" y="174" width="37.5" height="24" rx="4"/><rect x="412" y="228" width="24" height="24" rx="4"/><rect x="412" y="255" width="24" height="24" rx="4"/></g><g class="kb-lit" style="--i:15;--c:#E7B572"><rect x="439" y="147" width="24" height="24" rx="4"/><rect x="439" y="174" width="24" height="24" rx="4"/><rect x="439" y="255" width="24" height="24" rx="4"/></g>
+              <circle class="kb-knob" cx="451" cy="124" r="12"/><path class="kb-knob-l" d="M451 115v6"/>
+              <rect class="kb-screen" x="439" y="201" width="24" height="51" rx="4"/>
+              <g class="kb-face"><rect x="445" y="218" width="3.5" height="8" rx="1.7"/><rect x="453.5" y="218" width="3.5" height="8" rx="1.7"/></g><path class="kb-smile" d="M446 233q5 5 10 0"/>
+            </svg>
+            </div>
+            <span class="proj__num mono">Browser app</span>
+            <h3>AULA S75 Pro Web Driver</h3>
+            <p class="hob__tag">Set up the keyboard’s lighting, keys, macros and little screen from a browser tab.</p>
+            <p class="hob__note">Unofficial. For Chrome, Edge and Opera on a computer.</p>
+            <ul class="chips chips--quiet"><li>TypeScript</li><li>WebHID</li><li>Preact</li></ul>
+            <div class="proj__links">
+              <a class="btn btn--solid" href="https://tahmidxp96.github.io/aula-s75-pro-web-driver/" target="_blank" rel="noopener">Open app <span aria-hidden="true">↗</span></a>
+              <a class="btn" href="https://github.com/tahmidxp96/aula-s75-pro-web-driver" target="_blank" rel="noopener">Code <span aria-hidden="true">↗</span></a>
+              <button class="btn btn--more" type="button" data-sheet="d-aula" aria-label="How AULA S75 Pro Web Driver works">How it works <span class="more__plus" aria-hidden="true">+</span></button>
+            </div>
+            <div class="sheet-src" id="d-aula" hidden data-seq="hobby" data-kicker="AULA S75 Pro Web Driver" data-title="A keyboard driver in a browser tab">
+<p class="sheet__lead">AULA makes its S75 Pro software for Windows only, and I use a Mac. This page talks to the keyboard straight from the browser, so there is nothing to install. You can look around with a pretend keyboard if you don't own one.</p>
+<figure class="svf">
+  <figcaption class="mono">From a click to the keyboard</figcaption>
+  <div class="svf__flow"><div class="svf__n svf__n--src" style="--i:0"><span class="mono">Browser</span><b>Pick a setting</b><small>Lighting, keys, macros or a GIF</small></div><span class="svf__arrow" aria-hidden="true"><i></i></span><div class="svf__n" style="--i:1"><span class="mono">TypeScript</span><b>Encode</b><small>Settings become the keyboard’s own commands</small></div><span class="svf__arrow" aria-hidden="true"><i></i></span><div class="svf__n svf__n--db" style="--i:2"><span class="mono">WebHID</span><b>Send</b><small>Straight from the page, with no driver</small></div><span class="svf__arrow" aria-hidden="true"><i></i></span><div class="svf__n" style="--i:3"><span class="mono">Link</span><b>USB or 2.4 GHz</b><small>Bluetooth has no settings channel</small></div><span class="svf__arrow" aria-hidden="true"><i></i></span><div class="svf__n" style="--i:4"><span class="mono">Keyboard</span><b>Apply</b><small>Lights and keys change on the board</small></div><span class="svf__arrow" aria-hidden="true"><i></i></span><div class="svf__n svf__n--out" style="--i:5"><span class="mono">Screen</span><b>Play a GIF</b><small>135 × 240 pixels, over USB</small></div></div>
+  <div class="svf__ci">
+    <span class="svf__loop" aria-hidden="true"></span>
+    <div class="svf__ci-steps"><span class="mono">On every push</span><b>Lint and unit tests</b><span class="svf__ci-a" aria-hidden="true">→</span><b>Build</b><span class="svf__ci-a" aria-hidden="true">→</span><b>Live on GitHub Pages</b></div>
+  </div>
+</figure>
+<ol class="how how--compact">
+  <li><h3>Lighting</h3><p>Every built-in effect, with a preview before you apply it. Per-key colours and lighting that follows music or the screen are experimental.</p></li>
+  <li><h3>Keys and macros</h3><p>Remap keys on the base and Fn layers, record macros, and save layouts as files.</p></li>
+  <li><h3>The little screen</h3><p>Put any GIF on it, draw your own frames, or choose from 158 original animations.</p></li>
+  <li><h3>Diagnostics</h3><p>A switch tester, a rollover test and a polling rate check that work with any keyboard.</p></li>
+</ol>
+<p class="hob__credit">Unofficial and not affiliated with AULA. Tested on macOS in Chrome so far. Built with AI assistance under my direction and tested on my own keyboard, using protocol notes from the <a href="https://github.com/paulcoding810/open-aula" target="_blank" rel="noopener">open-aula</a> and <a href="https://github.com/euriconicacio/aula-s75-macos" target="_blank" rel="noopener">aula-s75-macos</a> projects.</p>
+</div>
+          </article>
+          <article class="hob" id="tellybeam" data-reveal>
+            <div class="proj__visual" aria-hidden="true">
+            <svg class="tb" viewBox="0 0 500 400">
+              <rect class="tb-shell" x="176" y="52" width="296" height="172" rx="9"/>
+              <svg x="184" y="60" width="280" height="156" viewBox="0 0 160 90" preserveAspectRatio="none"><rect class="tb-bg" width="160" height="90"/><path class="tb-hill" d="M0 66Q34 44 70 62T160 52V90H0Z"/><path class="tb-hill2" d="M0 78Q50 62 96 76T160 72V90H0Z"/>
+                <g class="tb-win"><rect class="tb-paper" x="18" y="16" width="58" height="42" rx="3"/><circle cx="23" cy="21" r="1.3" class="tb-dot"/><circle cx="27.5" cy="21" r="1.3" class="tb-dot"/><path class="tb-txt" d="M24 30h34M24 36h44M24 42h40M24 48h22"/></g>
+                <path class="tb-cur" d="M0 0v11l3-2.6 2 4.6 2-.9-2-4.5h4Z"/></svg>
+              <path class="tb-stand" d="M262 224l-10 16M386 224l10 16"/>
+              <g class="tb-waves"><path d="M150 236a22 22 0 0 0-22-22" style="--i:0"/><path d="M166 236a38 38 0 0 0-38-38" style="--i:1"/><path d="M182 236a54 54 0 0 0-54-54" style="--i:2"/></g>
+              <rect class="tb-shell" x="40" y="250" width="168" height="98" rx="8"/>
+              <svg x="46" y="256" width="156" height="86" viewBox="0 0 160 90" preserveAspectRatio="none"><rect class="tb-bg" width="160" height="90"/><path class="tb-hill" d="M0 66Q34 44 70 62T160 52V90H0Z"/><path class="tb-hill2" d="M0 78Q50 62 96 76T160 72V90H0Z"/>
+                <g class="tb-win"><rect class="tb-paper" x="18" y="16" width="58" height="42" rx="3"/><circle cx="23" cy="21" r="1.3" class="tb-dot"/><circle cx="27.5" cy="21" r="1.3" class="tb-dot"/><path class="tb-txt" d="M24 30h34M24 36h44M24 42h40M24 48h22"/></g>
+                <path class="tb-cur" d="M0 0v11l3-2.6 2 4.6 2-.9-2-4.5h4Z"/></svg>
+              <path class="tb-base" d="M22 348h204l-8 11H30Z"/>
+            </svg>
+            </div>
+            <span class="proj__num mono">Mac app</span>
+            <h3>TellyBeam</h3>
+            <p class="hob__tag">Cast a Mac’s screen and sound to a TV through the TV’s own web browser. No cable, no dongle.</p>
+            <p class="hob__note">For macOS 14 or later.</p>
+            <ul class="chips chips--quiet"><li>Swift</li><li>ScreenCaptureKit</li><li>WebSocket</li></ul>
+            <div class="proj__links">
+              <a class="btn btn--solid" href="https://tahmidxp96.github.io/tellybeam/" target="_blank" rel="noopener">Visit site <span aria-hidden="true">↗</span></a>
+              <a class="btn" href="https://github.com/tahmidxp96/tellybeam" target="_blank" rel="noopener">Code <span aria-hidden="true">↗</span></a>
+              <button class="btn btn--more" type="button" data-sheet="d-tb" aria-label="How TellyBeam works">How it works <span class="more__plus" aria-hidden="true">+</span></button>
+            </div>
+            <div class="sheet-src" id="d-tb" hidden data-seq="hobby" data-kicker="TellyBeam" data-title="How the picture reaches the TV">
+<p class="sheet__lead">Most TVs have a web browser. TellyBeam uses it as the receiver: the Mac serves a page on the home network, the TV opens it, and the Mac's screen and sound appear. The picture never goes through the internet.</p>
+<figure class="svf">
+  <figcaption class="mono">From the Mac to the TV</figcaption>
+  <div class="svf__flow"><div class="svf__n svf__n--src" style="--i:0"><span class="mono">Mac</span><b>Screen and sound</b><small>Mirrored, or as a second screen</small></div><span class="svf__arrow" aria-hidden="true"><i></i></span><div class="svf__n" style="--i:1"><span class="mono">Auto mode</span><b>Working or watching?</b><small>Mouse and keyboard use decides</small></div><span class="svf__arrow" aria-hidden="true"><i></i></span><div class="svf__n" style="--i:2"><span class="mono">Quick</span><b>While you work</b><small>Only the changed squares are sent</small></div><span class="svf__arrow" aria-hidden="true"><i></i></span><div class="svf__n" style="--i:3"><span class="mono">Smooth</span><b>While you watch</b><small>H.264 video with matched sound</small></div><span class="svf__arrow" aria-hidden="true"><i></i></span><div class="svf__n svf__n--db" style="--i:4"><span class="mono">Wi-Fi</span><b>Adjust quality</b><small>From 1080p down to 540p and back</small></div><span class="svf__arrow" aria-hidden="true"><i></i></span><div class="svf__n svf__n--out" style="--i:5"><span class="mono">TV</span><b>Open a web page</b><small>Nothing to install on it</small></div></div>
+  <div class="svf__ci">
+    <span class="svf__loop" aria-hidden="true"></span>
+    <div class="svf__ci-steps"><span class="mono">The first time a TV connects</span><b>TV shows a number</b><span class="svf__ci-a" aria-hidden="true">→</span><b>Mac shows the same number</b><span class="svf__ci-a" aria-hidden="true">→</span><b>You click Allow</b></div>
+  </div>
+</figure>
+<ol class="how how--compact">
+  <li><h3>Works with the remote</h3><p>The TV page has its own menu, made for the arrows and OK.</p></li>
+  <li><h3>Second screen</h3><p>The TV can also extend the desktop, so you can drag windows onto it.</p></li>
+  <li><h3>You decide who watches</h3><p>A new TV waits until you allow it on the Mac, and you can disconnect it at any time.</p></li>
+  <li><h3>Known limits</h3><p>The stream is not encrypted, so it is for networks you trust. Protected video such as Netflix stays black.</p></li>
+</ol>
+<p class="hob__credit">Needs macOS 14 or later. Tested so far on a Sony Android TV and an Android TV box.</p>
+</div>
+          </article>
+          </div>
+        </div>
+        <p class="bridge" data-reveal><span class="bridge__text">Back to the research: it has gone into a poster, a report, two co-authored papers and two manuscripts of my own.</span> <a href="#research">Publications <span aria-hidden="true">↓</span></a></p>
       </div>
     </section>
 
@@ -1346,7 +1441,7 @@
     <div class="container">
       <nav class="footer__nav" aria-label="Footer">
         <div><span class="mono">Research</span><a href="#about">Research</a><a href="#skills">Skills</a><a href="#next">Next steps</a></div>
-        <div><span class="mono">Work</span><a href="#work">Thesis</a><a href="#projects">Projects</a><a href="#research">Publications</a></div>
+        <div><span class="mono">Work</span><a href="#work">Thesis</a><a href="#projects">Projects</a><a href="#hobby">Hobby projects</a><a href="#research">Publications</a></div>
         <div><span class="mono">Background</span><a href="#experience">Experience</a><a href="#awards">Awards</a><a href="#toolkit">Education</a><a href="#volunteering">Leadership</a></div>
         <div><span class="mono">Elsewhere</span><a href="https://www.linkedin.com/in/tahmidxp96/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/tahmidxp96" target="_blank" rel="noopener">GitHub ↗</a><a href="https://www.researchgate.net/profile/Tahmid-Hassan-Khan-2" target="_blank" rel="noopener">ResearchGate ↗</a><a href="mailto:tahmidxp96@gmail.com?subject=CV%20request">Request CV →</a></div>
       </nav>
@@ -1358,6 +1453,6 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=202612040100" defer></script>
+  <script src="assets/js/main.js?v=202612260500" defer></script>
 </body>
 </html>
